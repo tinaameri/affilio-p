@@ -23,7 +23,7 @@ export default function Categories({
   return (
     categories && (
       <Bounce>
-        <Box px='sm'  display={categoriesTab}>
+        <Box  display={categoriesTab}>
           <Flex align="center" justify="center" direction="column">
             <List
               listStyleType="none"

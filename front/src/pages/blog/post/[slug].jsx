@@ -17,7 +17,7 @@ import {
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 import Link from 'next/link';
-import { IconChevronLeft } from '@tabler/icons-react';
+//import { IconChevronLeft } from '@tabler/icons-react';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import { ArticleJsonLd, NextSeo } from 'next-seo';
 import { useRouter } from 'next/router';
@@ -249,11 +249,12 @@ export default function Post({ post, allPosts }) {
             )}
           </Box>
           <Flex align="center" mt="xl">
-            <Breadcrumbs separator={<IconChevronLeft size="20px" />} mt="xs">
+            <Breadcrumbs separator={<Box mx="sm" mt="2px"><svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
+  <path d="M5 9L1 5L5 1" stroke="#BCC9E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></Box>} mt="xs">
               {items.map((item, index) => (
                 <Text
                   fz="sm"
-                  fw="700"
                   component={Link}
                   href={item?.href}
                   key={index}
@@ -263,11 +264,12 @@ export default function Post({ post, allPosts }) {
                 </Text>
               ))}
             </Breadcrumbs>
-            <Box m="18px 3px 0 3px">
-              <IconChevronLeft size="20px" />
-            </Box>
+            <Box m="15px 12px 0 13px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
+  <path d="M5 9L1 5L5 1" stroke="#BCC9E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></Box>          
 
-            <Text color="primary.1" fz="sm" mt="xs" fw="700" lineClamp={1}>
+            <Text color="primary.1" fz="sm" mt="xs" lineClamp={1}>
               {post?.title || null}
             </Text>
           </Flex>

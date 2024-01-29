@@ -127,6 +127,15 @@ config {
                 caption
               }
             }
+          } 
+          icon_hover {
+            data {
+              id
+              attributes {
+                url
+                caption
+              }
+            }
           }
 
         }
