@@ -66,10 +66,16 @@ export default function TopImageCard(props) {
                                 {header}
 
                             </Title>     */}
-              <Title order={5} color={text_color} >
+              <Title order={5} color={text_color}>
                 {title}
               </Title>
-              <Text component="p" color={text_color} mih="120px" mah="170px" mt='xl'>
+              <Text
+                component="p"
+                color={text_color}
+                mih="120px"
+                mah="170px"
+                mt="xl"
+              >
                 {/* {textSplitter({ text: description, style: { pt: "xl" } })} */}
                 {description}
               </Text>

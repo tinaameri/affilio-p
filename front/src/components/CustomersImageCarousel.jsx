@@ -15,7 +15,7 @@ export default function CustomersCarousel({ customers, heading_title }) {
       fluid
       bgFluid={pages?.bg_caroucel_image}
       sxFluid={{ position: 'relative', zIndex: '-1' }}
-      py='xl'
+      py="xl"
     >
       <Heading title={heading_title} />
       <Grid.Col xs={12}>

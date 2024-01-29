@@ -37,11 +37,9 @@ const useStyles = createStyles((theme) => ({
     textDecoration: 'none',
     color: theme.colors.gray[2],
 
-    '&:hover':{
+    '&:hover': {
       color: theme.colors.primary[0],
-
-
-    }
+    },
   },
 
   active: {

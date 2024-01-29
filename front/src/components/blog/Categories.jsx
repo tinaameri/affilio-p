@@ -1,5 +1,4 @@
-import { Container, List, Flex, Loader, Box } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
+import { List, Flex, Loader, Box } from '@mantine/core';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Bounce } from 'react-reveal';
@@ -19,11 +18,10 @@ export default function Categories({
       setcategoryLoader(false);
     }, 2000);
   };
-  const largerLgScreen = useMediaQuery('(min-width: 75em)');
   return (
     categories && (
       <Bounce>
-        <Box  display={categoriesTab}>
+        <Box display={categoriesTab}>
           <Flex align="center" justify="center" direction="column">
             <List
               listStyleType="none"
@@ -35,7 +33,7 @@ export default function Categories({
                 alignItems: 'center',
               }}
             >
-              <List.Item mx="2px" >
+              <List.Item mx="2px">
                 <Link href={`/blog/`} passHref>
                   <a aria-label={allPosts?.title}>
                     {/* <Button
@@ -67,7 +65,11 @@ export default function Categories({
                 if (!uniqueCategories.has(category?.attributes?.slug)) {
                   uniqueCategories.add(category?.attributes?.slug);
                   return (
-                    <List.Item key={category?.attributes?.slug} mx="2px" mt="10px!important">
+                    <List.Item
+                      key={category?.attributes?.slug}
+                      mx="2px"
+                      mt="10px!important"
+                    >
                       <button
                         // loading={loadingStates[index]}
                         // onClick={() => toggleLoader(index)}

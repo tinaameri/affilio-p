@@ -203,7 +203,7 @@ export default function Post({ post, allPosts }) {
         bgFluid={pages?.header_blog}
         mt={smallerXsScreen ? '78px' : smallerLgScreen ? '90px' : '97px'}
         pt={smallerLgScreen ? '40px' : '60px'}
-        >
+      >
         <Grid.Col xs={12}>
           <Title
             order={1}
@@ -249,9 +249,28 @@ export default function Post({ post, allPosts }) {
             )}
           </Box>
           <Flex align="center" mt="xl">
-            <Breadcrumbs separator={<Box mx="sm" mt="2px"><svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
-  <path d="M5 9L1 5L5 1" stroke="#BCC9E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></Box>} mt="xs">
+            <Breadcrumbs
+              separator={
+                <Box mx="sm" mt="2px">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="6"
+                    height="10"
+                    viewBox="0 0 6 10"
+                    fill="none"
+                  >
+                    <path
+                      d="M5 9L1 5L5 1"
+                      stroke="#BCC9E2"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </Box>
+              }
+              mt="xs"
+            >
               {items.map((item, index) => (
                 <Text
                   fz="sm"
@@ -265,9 +284,22 @@ export default function Post({ post, allPosts }) {
               ))}
             </Breadcrumbs>
             <Box m="15px 12px 0 13px">
-            <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
-  <path d="M5 9L1 5L5 1" stroke="#BCC9E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></Box>          
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="6"
+                height="10"
+                viewBox="0 0 6 10"
+                fill="none"
+              >
+                <path
+                  d="M5 9L1 5L5 1"
+                  stroke="#BCC9E2"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </Box>
 
             <Text color="primary.1" fz="sm" mt="xs" lineClamp={1}>
               {post?.title || null}

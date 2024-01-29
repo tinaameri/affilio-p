@@ -33,8 +33,7 @@ export default function Posts({
   return (
     <>
       {router.pathname !== '/blog' && (
-        <Box pt='78px'>
-
+        <Box pt="78px">
           <Search button={button} input_placeholder={input_placeholder} />
         </Box>
       )}

@@ -697,19 +697,19 @@ export default function ThemeProvider(props) {
 
                   '.menu-link': {
                     position: 'relative',
-                    transition:'.3s',
+                    transition: '.3s',
                     '&:hover,.active': {
-                      transition:'.3s',
+                      transition: '.3s',
 
                       '.link-section': {
-                        transition:'.3s',
+                        transition: '.3s',
 
                         color: `${theme.colors.secondary[0]}!important`,
                       },
                       color: `${theme.colors.secondary[0]}!important`,
 
                       '&:before,&:after': {
-                        transition:'.3s',
+                        transition: '.3s',
 
                         content: '""',
                         position: 'absolute',
@@ -722,15 +722,14 @@ export default function ThemeProvider(props) {
 
                         backgroundColor: 'white',
                         right: 'calc(50% - 7.5px)',
-                        transition:'.3s',
-
+                        transition: '.3s',
                       },
                       '&:after': {
                         width: '7px',
                         height: '7px',
                         bottom: '-3px',
                         right: 'calc(50% - 3.5px)',
-                        transition:'.3s',
+                        transition: '.3s',
 
                         backgroundColor: theme.colors.secondary[0],
                       },
@@ -937,11 +936,9 @@ export default function ThemeProvider(props) {
                       color: theme.colors.error[1],
                     },
 
-                  '.newsletter-input .mantine-rtl-Input-input[data-invalid] ':
-                    {
-                      borderBottom: `unset`,
-
-                    },
+                  '.newsletter-input .mantine-rtl-Input-input[data-invalid] ': {
+                    borderBottom: `unset`,
+                  },
                   '.login .mantine-rtl-Input-wrapper .mantine-rtl-Input-input[data-invalid] ':
                     {
                       border: `1px solid ${theme.colors.error[1]}`,
@@ -1115,22 +1112,20 @@ export default function ThemeProvider(props) {
                     },
                   },
 
-                  '.icon-right,.icon-bottom':
-                    {
-                      position: 'relative',
-                      paddingRight: '40px!important',
-                      ':before': {
-                        content: "''",
-                        position: 'absolute',
-                        height: '26px',
-                        width: '29px',
-                        right: '0',
-                        bottom: 'calc(50% - 13px)',
-                        background:
-                          'url("/assets/images/heading.svg") no-repeat',
-                        backgroundSize: 'cover',
-                      },
+                  '.icon-right,.icon-bottom': {
+                    position: 'relative',
+                    paddingRight: '40px!important',
+                    ':before': {
+                      content: "''",
+                      position: 'absolute',
+                      height: '26px',
+                      width: '29px',
+                      right: '0',
+                      bottom: 'calc(50% - 13px)',
+                      background: 'url("/assets/images/heading.svg") no-repeat',
+                      backgroundSize: 'cover',
                     },
+                  },
                   '.icon-bottom': {
                     paddingBottom: '60px!important',
                     paddingRight: '0!important',

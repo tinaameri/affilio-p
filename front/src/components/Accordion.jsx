@@ -53,7 +53,6 @@ export default function AccordionComponent({ content }) {
   const { classes } = useStyles();
   return (
     <>
-    
       <Accordion
         defaultValue={content[0].title}
         classNames={{

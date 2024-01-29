@@ -31,7 +31,6 @@ export default function TopHeader({
               component="p"
               color="primary.3"
               my={smallerLgScreen ? 'xs' : 'xl'}
-
             >
               {heading_description}
             </Text>

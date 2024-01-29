@@ -73,7 +73,7 @@ export default function NewsletterInput({ source, newsletter }) {
             //label={demo?.company_email?.title}
             placeholder={newsletter?.email_placeholder}
             {...form.getInputProps('email')}
-            className='newsletter-input'
+            className="newsletter-input"
           />
 
           <ButtonComponent

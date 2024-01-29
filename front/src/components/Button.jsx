@@ -119,13 +119,13 @@ export default function ButtonComponent({
             '&:hover': {
               border: `1px solid ${theme.colors.primary[0]}`,
               color:
-              actionType !== 'submit' && (
-                type === 'primaryArrow' || type === 'primary'
+                actionType !== 'submit' &&
+                (type === 'primaryArrow' || type === 'primary'
                   ? theme.colors.primary[0]
                   : 'white'),
               background:
-              actionType !== 'submit' &&
-               ( type === 'primaryArrow' || type === 'primary'
+                actionType !== 'submit' &&
+                (type === 'primaryArrow' || type === 'primary'
                   ? 'white!important'
                   : theme.colors.primary[7]),
             },

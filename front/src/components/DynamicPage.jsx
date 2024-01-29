@@ -251,7 +251,6 @@ export default function DynamicPage({ data, config, seo, posts }) {
               ) : section?.__typename ===
                 'ComponentPageSectionVerticalCardList' ? (
                 <>
-
                   <TopImageCardItems
                     imageHeight={274}
                     imageWidth={299}

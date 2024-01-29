@@ -215,7 +215,6 @@ export function CardItem(props) {
                         mt="md"
                         fw="800"
                         color="primary.4"
-
                       >
                         {item?.title}
                       </Title>

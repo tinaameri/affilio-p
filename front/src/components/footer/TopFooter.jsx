@@ -65,7 +65,12 @@ export default function TopFooter({ links, trust, logo, newsletter }) {
                         )}
                         {(subItem?.link === null ||
                           subItem?.type === 'disable') && (
-                          <Text component="span" color="gray.2" fz="md" fw="800">
+                          <Text
+                            component="span"
+                            color="gray.2"
+                            fz="md"
+                            fw="800"
+                          >
                             {subItem?.title}
                           </Text>
                         )}
