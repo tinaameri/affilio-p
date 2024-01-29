@@ -30,13 +30,16 @@ const CounterAnimation = ({ content }) => {
                 fz="36px"
                 c={colorArray[index % colorArray.length]}
               >
-                <Text component="span" fw="900">
+                <Text component="span" fw="600">
                   +
                 </Text>
-                <Text component="span" fw="900">
+                <Text component="span" fw="600">
                   {item?.unit}
                 </Text>
-                <CountUp end={item?.count} enableScrollSpy />
+                <Text component='span' fw="600">
+
+                <CountUp  end={item?.count} enableScrollSpy />
+                </Text>
               </Flex>
 
               <Text component="p" fz="sm" c="primary.6" pr="xl">

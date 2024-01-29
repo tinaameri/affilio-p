@@ -200,9 +200,10 @@ export default function Post({ post, allPosts }) {
       />
       <Layout
         fluid
-        bgFluid={pages?.blur_left}
-        mt={smallerXsScreen ? '78px' : smallerLgScreen ? '90px' : '109px'}
-      >
+        bgFluid={pages?.header_blog}
+        mt={smallerXsScreen ? '78px' : smallerLgScreen ? '90px' : '97px'}
+        pt={smallerLgScreen ? '40px' : '60px'}
+        >
         <Grid.Col xs={12}>
           <Title
             order={1}

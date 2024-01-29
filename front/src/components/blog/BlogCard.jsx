@@ -59,6 +59,12 @@ export default function BlogCard(props) {
             border: `1px solid ${theme.colors.secondary[0]}`,
             opacity: '0.93',
             boxShadow: '-10px 10px 30px 0px #FDE1D7',
+            '.categories':{
+
+                  color: theme.colors.primary[0],
+
+
+            }
           },
         })}
       >
@@ -131,7 +137,7 @@ export default function BlogCard(props) {
                             display={dateDisplay}
                             c="gray.3"
                             fz="xs"
-                            fw="700"
+                            fw="800"
                           >
                             {postDate}
                           </Text>
@@ -139,9 +145,12 @@ export default function BlogCard(props) {
                         <a> */}
                           <Text
                             component="span"
-                            c="primary.0"
+                            c="#1B52B0"
                             fz="xs"
-                            fw="normal"
+                            fw="800"
+                            className='categories'
+
+                  
                           >
                             {categories?.length > 0 ? categories : ''}
                           </Text>

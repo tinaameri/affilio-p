@@ -213,7 +213,9 @@ export function CardItem(props) {
                               : 3
                         }
                         mt="md"
-                        fw="400"
+                        fw="800"
+                        color="primary.4"
+
                       >
                         {item?.title}
                       </Title>
@@ -223,6 +225,7 @@ export function CardItem(props) {
                       py="10px"
                       mt="40px"
                       fz={largerSmallScreen ? '18px' : '16px'}
+                      color="primary.3"
                     >
                       <Markdown text={item?.description} />
                     </Text>

@@ -152,7 +152,7 @@ export default function ThemeProvider(props) {
                       root: {
                         '&:is(h1),&:is(h2),&:is(h3),&:is(h4),&:is(h5),&:is(h6)':
                           {
-                            fontWeight: 'bold',
+                            fontWeight: 800,
                             lineHeight: 'normal',
                             margin: '0',
                             padding: '0',
@@ -161,7 +161,7 @@ export default function ThemeProvider(props) {
                             },
                           },
                         '&:is(h2),&:is(h3),&:is(h4),&:is(h5),&:is(h6)': {
-                          fontWeight: 700,
+                          fontWeight: 800,
                           lineHeight: 'normal',
                         },
 
@@ -697,14 +697,20 @@ export default function ThemeProvider(props) {
 
                   '.menu-link': {
                     position: 'relative',
-
+                    transition:'.3s',
                     '&:hover,.active': {
+                      transition:'.3s',
+
                       '.link-section': {
+                        transition:'.3s',
+
                         color: `${theme.colors.secondary[0]}!important`,
                       },
                       color: `${theme.colors.secondary[0]}!important`,
 
                       '&:before,&:after': {
+                        transition:'.3s',
+
                         content: '""',
                         position: 'absolute',
                         borderRadius: '50%',
@@ -716,12 +722,15 @@ export default function ThemeProvider(props) {
 
                         backgroundColor: 'white',
                         right: 'calc(50% - 7.5px)',
+                        transition:'.3s',
+
                       },
                       '&:after': {
                         width: '7px',
                         height: '7px',
                         bottom: '-3px',
                         right: 'calc(50% - 3.5px)',
+                        transition:'.3s',
 
                         backgroundColor: theme.colors.secondary[0],
                       },
@@ -927,6 +936,12 @@ export default function ThemeProvider(props) {
                       marginTop: '1px',
                       color: theme.colors.error[1],
                     },
+
+                  '.newsletter-input .mantine-rtl-Input-input[data-invalid] ':
+                    {
+                      borderBottom: `unset`,
+
+                    },
                   '.login .mantine-rtl-Input-wrapper .mantine-rtl-Input-input[data-invalid] ':
                     {
                       border: `1px solid ${theme.colors.error[1]}`,
@@ -1100,7 +1115,7 @@ export default function ThemeProvider(props) {
                     },
                   },
 
-                  '.article-post h2,.article-post h3,.article-post h4,.article-post h5,.article-post h5,.icon-right,.icon-bottom':
+                  '.icon-right,.icon-bottom':
                     {
                       position: 'relative',
                       paddingRight: '40px!important',

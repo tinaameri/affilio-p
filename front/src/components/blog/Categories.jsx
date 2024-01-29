@@ -23,7 +23,7 @@ export default function Categories({
   return (
     categories && (
       <Bounce>
-        <Container size={largerLgScreen ? 'md' : 'xl'} display={categoriesTab}>
+        <Box px='sm'  display={categoriesTab}>
           <Flex align="center" justify="center" direction="column">
             <List
               listStyleType="none"
@@ -31,11 +31,11 @@ export default function Categories({
               sx={{
                 flexWrap: 'wrap',
                 minHeight: '110px',
-                justifyContent: 'center',
+                justifyContent: 'flex-start',
                 alignItems: 'center',
               }}
             >
-              <List.Item mx="2px">
+              <List.Item mx="2px" >
                 <Link href={`/blog/`} passHref>
                   <a aria-label={allPosts?.title}>
                     {/* <Button
@@ -67,7 +67,7 @@ export default function Categories({
                 if (!uniqueCategories.has(category?.attributes?.slug)) {
                   uniqueCategories.add(category?.attributes?.slug);
                   return (
-                    <List.Item key={category?.attributes?.slug} mx="2px">
+                    <List.Item key={category?.attributes?.slug} mx="2px" mt="10px!important">
                       <button
                         // loading={loadingStates[index]}
                         // onClick={() => toggleLoader(index)}
@@ -95,7 +95,7 @@ export default function Categories({
             </List>
             <Box h="20px">{categoryLoader && <Loader mr="sm" size="xs" />}</Box>
           </Flex>
-        </Container>
+        </Box>
       </Bounce>
     )
   );

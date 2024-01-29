@@ -49,6 +49,7 @@ export default function Category({
   config,
 }) {
   const logo = config?.logo?.header?.data?.attributes?.url;
+  const header = config?.top_header_blog;
   return (
     <>
       <Box mt="80px">
@@ -94,6 +95,8 @@ export default function Category({
           currentPage={currentPage}
           categories={categories}
           currentCategory={currentCategory}
+          input_placeholder={header?.input_placeholder}
+          button={header?.button}
         />
       </Box>
     </>

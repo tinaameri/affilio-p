@@ -19,19 +19,19 @@ export default function TopHeader({
       <Container fluid bg={header_bg} pb={smallerLgScreen ? '30px' : '80px'}>
         <Layout
           mt={smallerXsScreen ? '66px' : smallerLgScreen ? '80px' : '70px'}
-          pt={smallerLgScreen ? '40px' : '90px'}
+          pt={smallerLgScreen ? '40px' : '60px'}
         >
           <Grid.Col xs={12} ta="center">
-            <Title order={1} className="icon-bottom" color="#252D31">
+            <Title order={1} className="icon-bottom" color="primary.4">
               {heading_title}
             </Title>
           </Grid.Col>
           <Grid.Col xs={12} sm={12} md={12} lg={9} mx="auto" ta="center">
             <Text
               component="p"
-              sx={{ opacity: '0.8' }}
-              color="#252D31"
+              color="primary.3"
               my={smallerLgScreen ? 'xs' : 'xl'}
+
             >
               {heading_description}
             </Text>

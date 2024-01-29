@@ -99,7 +99,7 @@ export const content = {
 export const pages = {
   // background
   header_icon: `${IMAGES}/heading.svg`,
-  header_blog: `url(${IMAGES}/bg/bg-blur-header-blog.svg) bottom/cover 
+  header_blog: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 
   no-repeat`,
   blur_left: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat`,
   blog_section_bg: `url('${IMAGES}/bg/bg-blur-right-white.svg') left no-repeat`,

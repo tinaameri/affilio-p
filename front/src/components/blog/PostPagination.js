@@ -21,7 +21,7 @@ const useStyles = createStyles((theme) => ({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: '50px',
-    fontWeight: 'bold',
+    fontWeight: '800',
   },
   paginationButton: {
     margin: '0 5px',
@@ -35,7 +35,13 @@ const useStyles = createStyles((theme) => ({
     width: '35px',
     height: '35px',
     textDecoration: 'none',
-    color: theme.colors.primary[0],
+    color: theme.colors.gray[2],
+
+    '&:hover':{
+      color: theme.colors.primary[0],
+
+
+    }
   },
 
   active: {

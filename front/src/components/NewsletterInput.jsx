@@ -63,7 +63,7 @@ export default function NewsletterInput({ source, newsletter }) {
         {newsletter?.title}
       </Text>
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <Text component="p" c="gray.2" mt="xl">
+        <Text component="p" c="gray.2" mt="xl" fw="800">
           {newsletter?.caption}
         </Text>
         <Box className="newsletter-section">
@@ -73,6 +73,7 @@ export default function NewsletterInput({ source, newsletter }) {
             //label={demo?.company_email?.title}
             placeholder={newsletter?.email_placeholder}
             {...form.getInputProps('email')}
+            className='newsletter-input'
           />
 
           <ButtonComponent

@@ -33,7 +33,10 @@ export default function Posts({
   return (
     <>
       {router.pathname !== '/blog' && (
-        <Search button={button} input_placeholder={input_placeholder} />
+        <Box pt='78px'>
+
+          <Search button={button} input_placeholder={input_placeholder} />
+        </Box>
       )}
       <Layout pb="40px">
         <Grid.Col xs={12} mt="lg">

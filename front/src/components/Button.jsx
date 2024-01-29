@@ -114,13 +114,20 @@ export default function ButtonComponent({
                 ? 'white'
                 : ''
           }
-          sx={() => ({
+          sx={(theme) => ({
             cursor: !href && !onClick && actionType !== 'submit' && 'unset',
             '&:hover': {
-              backgroundColor:
+              border: `1px solid ${theme.colors.primary[0]}`,
+              color:
+              actionType !== 'submit' && (
                 type === 'primaryArrow' || type === 'primary'
-                  ? 'white'
-                  : 'primary.3',
+                  ? theme.colors.primary[0]
+                  : 'white'),
+              background:
+              actionType !== 'submit' &&
+               ( type === 'primaryArrow' || type === 'primary'
+                  ? 'white!important'
+                  : theme.colors.primary[7]),
             },
           })}
           rightIcon={

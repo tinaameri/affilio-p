@@ -31,7 +31,7 @@ export default function TopFooter({ links, trust, logo, newsletter }) {
             <Grid columns={5}>
               {links.map((item, idx) => (
                 <Grid.Col key={idx} md={2} lg={1}>
-                  <Text component="span" color="white" fw="700">
+                  <Text component="span" color="white" fw="800">
                     {item.title}
                   </Text>
                   <List listStyleType="none" size="sm" mt="lg">
@@ -51,6 +51,7 @@ export default function TopFooter({ links, trust, logo, newsletter }) {
                                 component="span"
                                 color="gray.2"
                                 fz="md"
+                                fw="800"
                                 sx={(theme) => ({
                                   '&:hover': {
                                     color: theme.colors.secondary[0],
@@ -64,7 +65,7 @@ export default function TopFooter({ links, trust, logo, newsletter }) {
                         )}
                         {(subItem?.link === null ||
                           subItem?.type === 'disable') && (
-                          <Text component="span" color="gray.2" fz="md">
+                          <Text component="span" color="gray.2" fz="md" fw="800">
                             {subItem?.title}
                           </Text>
                         )}
