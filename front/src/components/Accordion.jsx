@@ -51,7 +51,6 @@ const useStyles = createStyles((theme) => ({
 }));
 export default function AccordionComponent({ content }) {
   const { classes } = useStyles();
-
   return (
     <>
       <Accordion
