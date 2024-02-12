@@ -109,6 +109,7 @@ export const pages = {
   bg_caroucel_image:
     'url("/assets/images/bg/bg-blur-caroucel.png") left/cover no-repeat',
   bg_card: '/assets/images/bg/bg-blur-card.svg',
+  bg_form:`url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
   newsletter: {
     empty_validate: 'ایمیل خود را وارد کنید',
     validate: 'ایمیل خود را به صورت صحیح وارد کنید',
@@ -196,7 +197,11 @@ export const pages = {
             'برای رشد و بهبود ارتباط با کاربران و مشتریان کسب‌وکارتان آماده‌اید؟',
           desc: `پس از درخواست مشاوره، تمام اطلاعات مورد نیاز شما را در اختیارتان قرار می‌دهیم. هدف ما، ارائه بهترین راهکار بر اساس نیاز کسب و کار شماست تا مسیر رشدتان را هموارتر کنیم. به همین دلیل تیمی متخصص، از لحظه اول در کنار شما هستند تا با استفاده از  تجربه و مهارت‌هایشان، بهترین راهکار را به شما ارائه کنند.<br/>منتظرتان هستیم!`,
 
-          first_name: {
+          full_name: {
+            title: 'نام و نام‌خانوادگی',
+            validate: 'نام شما باید بیشتر از دو حرف باشد.',
+          }, 
+           first_name: {
             title: 'نام',
             validate: 'نام شما باید بیشتر از دو حرف باشد.',
           },
@@ -215,13 +220,13 @@ export const pages = {
           },
           //company_placeholder: 'E.g., ABC Company',
           company_email: {
-            title: 'ایمیل سازمانی',
+            title: 'ایمیل ',
             placeholder: 'example@gmail.com',
             validate: 'ایمیل خود را درست وارد کنید',
           },
 
           contact_number: {
-            title: 'شماره تماس *',
+            title: 'شماره تماس',
             validate: 'لطفا شماره همراه خود را وارد کنید',
           },
           industry: {
@@ -252,13 +257,13 @@ export const pages = {
             ],
           },
           country: 'کشور',
-          tell_us_more: 'توضیحات تکمیلی',
+          message: {title:'پیام شما',placeholder:'نظر، سوالات و پیشنهادات شما ...',validate:'پیام خود را وارد کنید'},
           dropdown: {
             placeholder: 'انتخاب',
             validate: 'یک گزینه را انتخاب کنید',
           },
           agree: 'می‌خواهم از آپدیت ها و پیشنهادات اسمارتک باخبر شوم.',
-          submit: 'درخواست مشاوره',
+          submit: 'ارسال پیام',
           submission_modal: {
             header: 'ارسال شد',
             description:

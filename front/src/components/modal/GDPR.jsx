@@ -8,10 +8,11 @@ import {
   Box,
   Modal,
   Collapse,
+  Image,
 } from '@mantine/core';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import { useContext, useEffect } from 'react';
-import Image from 'next/image';
+//import Image from 'next/image';
 
 import { IconChevronDown } from '@tabler/icons-react';
 import { useDisclosure } from '@mantine/hooks';

@@ -6,18 +6,26 @@ import { Box, Grid } from '@mantine/core';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import 'swiper/css/free-mode';
 import Heading from '@/components/Heading';
-import { pages } from 'public/assets/contentJson';
+//import { pages } from 'public/assets/contentJson';
 import Layout from './LayoutComponent';
+import { useRouter } from 'next/router';
 
-export default function CustomersCarousel({ customers, heading_title }) {
+export default function CustomersCarousel({
+  customers,
+  heading_title,
+  bg,
+  heading_color,
+}) {
+  const router = useRouter();
+  const home = router.asPath === '/';
   return (
     <Layout
       fluid
-      bgFluid={pages?.bg_caroucel_image}
+      bgFluid={bg}
       sxFluid={{ position: 'relative', zIndex: '-1' }}
       py="xl"
     >
-      <Heading title={heading_title} />
+      <Heading title={heading_title} heading_color={heading_color} />
       <Grid.Col xs={12}>
         <Box>
           <Swiper
@@ -39,12 +47,12 @@ export default function CustomersCarousel({ customers, heading_title }) {
                 slidesPerView: 3,
                 //spaceBetween: 40,
               },
-              887: {
+              991: {
                 slidesPerView: 4,
                 //spaceBetween: 40,
               },
               1024: {
-                slidesPerView: 6,
+                slidesPerView: home ? 6 : 4,
                 //spaceBetween: 40,
               },
             }}
@@ -54,8 +62,12 @@ export default function CustomersCarousel({ customers, heading_title }) {
           >
             {customers?.map((item, index) => (
               <SwiperSlide key={index}>
-                <Box pb="50px" h="150px" className="flex-center">
-                  <figure className="flex-center customer-box">
+                <Box pb="50px" h="160px" className="flex-center">
+                  <figure
+                    className={`flex-center customer-box ${
+                      home && 'customer-box-mini'
+                    } `}
+                  >
                     <img
                       height="auto"
                       width="75%"

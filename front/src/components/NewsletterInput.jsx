@@ -44,7 +44,6 @@ export default function NewsletterInput({ source, newsletter }) {
           source: 'affilio',
         },
       });
-
       form.reset();
       setSend(false);
     } catch (error) {
@@ -53,8 +52,8 @@ export default function NewsletterInput({ source, newsletter }) {
       setSend(true);
       const sending = setInterval(() => {
         setSend(false);
+        clearInterval(sending);
       }, 1500);
-      clearTimeout(sending);
     }
   };
   return (

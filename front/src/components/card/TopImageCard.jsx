@@ -6,6 +6,8 @@ import { IMAGES_BASE_UR } from '@/api/clinet';
 import ButtonComponent from '../Button';
 import Heading from '../Heading';
 import Bubble from './Bubble';
+import classes from '@/components/card/card.module.scss';
+import { DotLottiePlayer } from '@dotlottie/react-player';
 
 export default function TopImageCard(props) {
   const {
@@ -14,10 +16,12 @@ export default function TopImageCard(props) {
     description,
     //imageHeight,
     //imageWidth,
+    lottie,
     textAlign,
     button,
     three_column,
     text_color,
+    step_number,
   } = props;
 
   return (
@@ -30,8 +34,11 @@ export default function TopImageCard(props) {
         xl={three_column ? 4 : 6}
         mb="xl"
         mx="auto"
+        className={step_number && classes.step}
       >
         <Fade top distance="10%" duration={1000}>
+          {/* <span className={classes.dashed}></span> */}
+
           <Grid>
             <Grid.Col
               xs={12}
@@ -42,15 +49,33 @@ export default function TopImageCard(props) {
               m="auto"
               align="center"
             >
-              <figure className={three_column && 'back-mini-img flex-center'}>
-                <img
-                  src={src}
-                  loading="lazy"
-                  alt={title}
-                  height={three_column ? '32px' : 'auto'}
-                  width="100%"
-                />
-              </figure>
+              {lottie ? (
+                <>
+                  <Box pos="relative" h="195px" w="100%">
+                    <DotLottiePlayer
+                      autoplay
+                      loop
+                      mode="normal"
+                      src={src}
+                      style={{ height: '100%', width: '100%', zIndex: '999' }}
+                    />
+                  </Box>
+                </>
+              ) : (
+                <figure
+                  className={
+                    !step_number && three_column && 'back-mini-img flex-center'
+                  }
+                >
+                  <img
+                    src={src}
+                    loading="lazy"
+                    alt={title}
+                    height={!step_number && three_column ? '32px' : 'auto'}
+                    width="100%"
+                  />
+                </figure>
+              )}
             </Grid.Col>
 
             <Grid.Col
@@ -66,7 +91,14 @@ export default function TopImageCard(props) {
                                 {header}
 
                             </Title>     */}
+
               <Title order={5} color={text_color}>
+                {step_number && (
+                  <Text component="span" color="primary.0" pr="2px">
+                    {step_number}
+                  </Text>
+                )}
+
                 {title}
               </Title>
               <Text
@@ -109,6 +141,8 @@ export function TopImageCardItems({
   imageWidth,
   imageHeight,
   bgSection,
+  heading_color,
+  text_color,
 }) {
   return (
     <Layout pb="40px" fluid bgFluid={bgSection}>
@@ -116,7 +150,7 @@ export function TopImageCardItems({
         <Heading
           title={content?.heading_title}
           description={content?.heading_description}
-          text_light={content?.text_light && 'text-white'}
+          heading_color={heading_color}
         />
       )}
       {Object?.values(cardContent).map((card, index) => (
@@ -128,10 +162,14 @@ export function TopImageCardItems({
           src={`${IMAGES_BASE_UR}${card?.image?.data?.attributes?.url}`}
           imageWidth={imageWidth}
           imageHeight={imageHeight}
-          textAlign={content?.three_column ? 'center' : 'right'}
+          textAlign={
+            !card?.step_number && content?.three_column ? 'center' : 'right'
+          }
           button={card?.button}
           three_column={content?.three_column}
-          text_color={content?.text_light ? 'primary.6' : 'primary.4'}
+          text_color={text_color}
+          step_number={card?.step_number}
+          lottie={card?.lottie_image_animation}
           // button_1_title={card?.button_1_title}
           // button_1_link={card?.button_1_link}
           // button_1_newPage={card?.button_1_newPage}

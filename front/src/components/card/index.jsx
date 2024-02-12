@@ -357,7 +357,7 @@ export function CardList(props) {
       multiText={card?.multi_text}
       btns={card.buttons}
       src={card?.img}
-      lottie={card?.lottie}
+      lottie={card?.lottie_image_animation}
       value={card?.value}
       contentAlign={props.contentAlign}
       imgHeight={card?.imgHeight}
@@ -452,6 +452,7 @@ export const Card = (props) => {
       mobileOrder={props.mobileOrder}
       height={props.height}
       mt={props.mt}
+      lottie={props?.content?.lottie_image_animation}
     />
   );
 };

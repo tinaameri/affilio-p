@@ -169,6 +169,7 @@ export async function getSinglePage(slug) {
                   newPage
                   type
                 }
+                lottie_image_animation
                 image{
                   data{
                     attributes{
@@ -191,6 +192,7 @@ export async function getSinglePage(slug) {
               ... on ComponentPageSectionImageCarousel{
                 id
                 heading_title
+                carouselBackground: background
                 images{
                   data{
                     attributes{
@@ -227,13 +229,14 @@ export async function getSinglePage(slug) {
                 id
                 heading_title
                 heading_description
-                text_light
+                
                 verticalCardBackground: background
                 three_column
                 cards{
                   id
                   title
                   description
+                  step_number
                   
 button{
   title
@@ -241,6 +244,8 @@ button{
   newPage
   type
 }
+lottie_image_animation
+
                   image{
                     data{
                       attributes{

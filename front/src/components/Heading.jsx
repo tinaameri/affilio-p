@@ -1,7 +1,12 @@
 import { Title, Grid, Text } from '@mantine/core';
 import { Fade } from 'react-reveal';
 
-export default function Heading({ title, description, text_light, className }) {
+export default function Heading({
+  title,
+  description,
+  heading_color,
+  className,
+}) {
   return (
     <>
       <Grid.Col
@@ -24,7 +29,7 @@ export default function Heading({ title, description, text_light, className }) {
               <Title
                 order={2}
                 ta="center"
-                color={text_light ? 'primary.6' : 'primary.4'}
+                color={heading_color ?? 'primary.4'}
                 className="icon-bottom"
               >
                 {title}
@@ -39,7 +44,7 @@ export default function Heading({ title, description, text_light, className }) {
             component="p"
             fz="lg"
             ta="center"
-            color={text_light ? 'primary.6' : 'primary.4'}
+            color={heading_color ?? 'primary.4'}
           >
             {description}
           </Text>

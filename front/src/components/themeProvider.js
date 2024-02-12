@@ -238,13 +238,11 @@ export default function ThemeProvider(props) {
                   },
                   InputWrapper: {
                     styles: (theme) => ({
-                      root: {
-                        height: '61px',
-                        backgroundColor: 'transparent',
-                        outline: 'none',
-                        border: 'none',
-                        borderBottom: '1px solid #8D92A8',
-                        caretColor: theme.colors.primary[4],
+                      wrapper: {
+                        height: '50px',
+                        //outline: 'none',
+
+                        caretColor: theme.colors.error[0],
                       },
                       label: {
                         color: '#252D31',
@@ -254,6 +252,9 @@ export default function ThemeProvider(props) {
                       },
                       input: {
                         paddingLeft: 0,
+                        border: '5px solid #F2F6FE',
+                        borderRadius: '10px',
+                        backgroundColor: 'white',
                       },
                       required: {
                         color: theme.colors.primary[4],
@@ -928,6 +929,26 @@ export default function ThemeProvider(props) {
                   '.login button svg': {
                     color: theme.colors.gray[5],
                   },
+                  '.contact-form': {
+                    '.email-input input': {
+                      textAlign: 'left',
+                      paddingTop: '4px',
+                    },
+                    '.mantine-rtl-Textarea-input::placeholder': {
+                      color: theme.colors.gray[2],
+                    },
+                    '.mantine-rtl-InputWrapper-required': {
+                      color: theme.colors.error[1],
+                      fontSize: '18px',
+                    },
+                    '.mantine-rtl-Input-input': {
+                      backgroundColor: 'white',
+
+                      height: '50px',
+                      border: '1px solid #BCC9E2',
+                      borderRadius: '10px',
+                    },
+                  },
 
                   '.mantine-rtl-Input-wrapper .mantine-rtl-Input-input[data-invalid] ':
                     {
@@ -1232,13 +1253,22 @@ export default function ThemeProvider(props) {
                     },
                   },
                   '.customer-box': {
-                    width: '133px',
+                    width: '200px',
                     height: '110px',
                     borderRadius: '20px',
                     border: '1px solid  #EAEEF6',
                     opacity: '0.93',
                     background: 'white',
                     boxShadow: '-15px 15px 25px -15px rgba(27, 82, 176, 0.12)',
+                    [theme.fn.smallerThan('lg')]: {
+                      width: '190px',
+                    },
+                    [theme.fn.smallerThan('md')]: {
+                      width: '190px',
+                    },
+                    '&-mini': {
+                      width: '133px',
+                    },
                   },
 
                   '.img-responsive': {

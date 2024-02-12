@@ -16,6 +16,7 @@ import {
   VERTICAL_CARD_BACKGROUNDS,
   COLOR,
   INFO_COLOR,
+  BACKGROUNDS,
 } from '@/utils/constants';
 
 import Banner from '@/components/Banner';
@@ -37,6 +38,7 @@ import { TopImageCardItems } from '@/components/card/TopImageCard';
 import BlogSection from '@/components/blog/BlogSection';
 import Markdown from './Markdown';
 import AccordionComponent from './accordion/Accordion';
+import { getKeyByValue } from '@/utils/helpers';
 export default function DynamicPage({ data, config, seo, posts }) {
   const router = useRouter();
   const logo = config?.logo?.header?.data?.attributes?.url;
@@ -200,6 +202,12 @@ export default function DynamicPage({ data, config, seo, posts }) {
                     wordsAnimation={section?.words_animation}
                     lottie={section?.lottie_image_animation}
                     alt={`${IMAGES_BASE_UR}${section?.media?.data?.attributes?.alternativeText}`}
+                    color={
+                      getKeyByValue(
+                        HERO_BACKGROUNDS,
+                        HERO_BACKGROUNDS[section?.heroBackground],
+                      ) === 'blue' && 'primary.6'
+                    }
                   />
                 </>
               ) : section?.__typename === 'ComponentPageSectionInfo' ? (
@@ -225,6 +233,15 @@ export default function DynamicPage({ data, config, seo, posts }) {
                     customers={section?.images?.data}
                     heading_title={section?.heading_title}
                     className="white-images"
+                    bg={BACKGROUNDS[section?.carouselBackground]}
+                    heading_color={
+                      getKeyByValue(
+                        BACKGROUNDS,
+                        BACKGROUNDS[section?.carouselBackground],
+                      ) === 'darkCircle'
+                        ? 'white'
+                        : 'primary.4'
+                    }
                   />
                 </>
               ) : section.__typename === 'ComponentPageSectionBanner' ? (
@@ -258,6 +275,26 @@ export default function DynamicPage({ data, config, seo, posts }) {
                     content={section}
                     bgSection={
                       VERTICAL_CARD_BACKGROUNDS[section?.verticalCardBackground]
+                    }
+                    heading_color={
+                      getKeyByValue(
+                        VERTICAL_CARD_BACKGROUNDS,
+                        VERTICAL_CARD_BACKGROUNDS[
+                          section?.verticalCardBackground
+                        ],
+                      ) === 'dark'
+                        ? 'white'
+                        : 'primary.4'
+                    }
+                    text_color={
+                      getKeyByValue(
+                        VERTICAL_CARD_BACKGROUNDS,
+                        VERTICAL_CARD_BACKGROUNDS[
+                          section?.verticalCardBackground
+                        ],
+                      ) === 'dark'
+                        ? 'white'
+                        : 'primary.4'
                     }
                   />
                 </>

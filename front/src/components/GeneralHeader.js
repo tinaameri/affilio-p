@@ -355,10 +355,10 @@ export default function GeneralHeader({
               px="md"
             >
               <ButtonComponent
-                type={button?.type}
-                href={button?.link}
-                title={button?.title}
-                targetBlank={button?.newPage}
+                type={button?.MainButton?.type}
+                href={button?.MainButton?.link}
+                title={button?.MainButton?.title}
+                targetBlank={button?.MainButton?.newPage}
               />
             </Flex>
           </ScrollArea>

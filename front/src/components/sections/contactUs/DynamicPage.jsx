@@ -3,6 +3,8 @@ import RequestDemo from '@/components/RequestDemo';
 import { NextSeo } from 'next-seo';
 import React from 'react';
 import ContactInfo from '@/components/ContactInfo';
+import { pages } from 'public/assets/contentJson';
+import Bubble from './Bubble';
 
 export default function DynamicPage({ contactForm, content }) {
   return (
@@ -25,7 +27,7 @@ export default function DynamicPage({ contactForm, content }) {
           ],
         }}
       />
-      <Container fluid className="w-100" size="xl" p="0">
+      <Container fluid className="w-100" size="xl" p="0" pos="relative">
         <ContactInfo content={content} />
 
         {content?.show_contact_us_form &&
@@ -39,11 +41,13 @@ export default function DynamicPage({ contactForm, content }) {
                     form_description={content?.form_description}
                     source="contact-us"
                     py="40px"
+                    bg={pages?.bg_form}
                   />
                 </>
               ) : null}
             </React.Fragment>
           ))}
+        <Bubble />
       </Container>
     </>
   );

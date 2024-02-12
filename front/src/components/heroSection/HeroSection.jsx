@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Text, Box, Col, Flex, Skeleton } from '@mantine/core';
+import { Text, Box, Col, Flex, Skeleton, Title } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 //import Image from 'next/image';
@@ -9,6 +9,7 @@ import ButtonComponent from '@/components/Button';
 //import { ModalWithReducer } from '@/context/ModalProvider';
 import classes from '@/components/heroSection/HeroSection.module.scss';
 import Bubble from '@/components/heroSection/Bubble';
+import { useRouter } from 'next/router';
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
 export default function HeroSection(props) {
@@ -24,10 +25,8 @@ export default function HeroSection(props) {
     topTitleColor,
     bg,
     // pyContent,
-    titleColor,
-    topSubtitleColor,
-    subtitleColor,
     lottie,
+    color,
     // beforeSymbol,
     // afterSymbol,
   } = props;
@@ -59,6 +58,8 @@ export default function HeroSection(props) {
     };
   }, []);
   //const { dispatch } = useContext(ModalWithReducer);
+  const router = useRouter();
+  const home = router.pathname === '/';
 
   // const openDemoRequest = () => {
   //   dispatch({ type: 'DEMO' });
@@ -72,9 +73,9 @@ export default function HeroSection(props) {
         bgFluid={bg}
         mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '80px' : '85px'}
         ptFluid="xl"
-        pbFluid="300px"
+        pbFluid={home ? '300px' : '50px'}
       >
-        <Col span={12} lg={6}>
+        <Col span={12} lg={6} px="0">
           <Box className={classes.content}>
             {topTitle && (
               <Text
@@ -84,16 +85,16 @@ export default function HeroSection(props) {
                 <Markdown text={topTitle} />
               </Text>
             )}
-            <Text mx="auto" w="100%" color={titleColor ?? 'primary.4'}>
+            <Title order={1} mx="auto" w="100%" color={color ?? 'primary.4'}>
               <Markdown text={title} />
-            </Text>
+            </Title>
             {top_subtitle && (
               <Text
                 component="p"
                 mt="xl"
                 fw="700"
                 fz={largerSmallScreen ? 'lg' : 'sm'}
-                color={topSubtitleColor}
+                color={color}
               >
                 {top_subtitle}
               </Text>
@@ -102,7 +103,7 @@ export default function HeroSection(props) {
               <Text
                 w={{ lg: '90%', md: '90%', sm: '78%', xs: '98%' }}
                 my={smallerXsScreen ? 'xs' : 'xl'}
-                color={subtitleColor}
+                color={color}
                 fz={largerSmallScreen ? 'lg' : 'md'}
                 fw="400"
               >
@@ -129,7 +130,7 @@ export default function HeroSection(props) {
           {image === undefined ? (
             <Skeleton height={'400px'} mt={6} width="100%" radius="1rem" />
           ) : lottie === true ? (
-            <Box mih={400}>
+            <Box h={smallerLgScreen ? '400px' : '506px'}>
               <DotLottiePlayer
                 autoplay
                 loop

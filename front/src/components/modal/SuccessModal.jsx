@@ -1,9 +1,10 @@
-import { Container, Title, Text, Button, Box, Modal } from '@mantine/core';
+import { Container, Title, Text, Box, Modal } from '@mantine/core';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import { useContext } from 'react';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import { pages } from 'public/assets/contentJson';
 import { textSplitter } from '@/utils/helpers';
+import ButtonComponent from '../Button';
 
 export default function SuccessModal() {
   const submission = pages?.contact_us?.sections[1]?.data?.submission_modal;
@@ -32,16 +33,18 @@ export default function SuccessModal() {
             {submission?.header}
           </Title>
           <Box my="xl">
-            <Text color="primary.1" fw="700">
+            <Text color="primary.4" fw="700">
               {textSplitter({
                 text: submission?.description,
                 style: { pt: 'md' },
               })}
             </Text>
           </Box>
-          <Button bg="secondary.0" color="secondary.2" onClick={handleClose}>
-            {submission?.ok}
-          </Button>
+          <ButtonComponent
+            type="primary"
+            title={submission?.ok}
+            onClick={handleClose}
+          />
         </Box>
       </Container>
     </Modal>

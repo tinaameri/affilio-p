@@ -1,24 +1,26 @@
 import React, { useContext } from 'react';
 import Layout from '@/components/LayoutComponent';
 import { useForm, isNotEmpty } from '@mantine/form';
-import { useId, useMediaQuery } from '@mantine/hooks';
+import { useId } from '@mantine/hooks';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import {
   Grid,
-  Title,
-  Text,
+  //Title,
+  //Text,
   Input,
   TextInput,
   Box,
-  Select,
+  //Select,
+  Textarea,
 } from '@mantine/core';
 // import PhoneInput from "react-phone-input-2";
 import 'react-phone-input-2/lib/style.css';
-import { Fade } from 'react-reveal';
+//import { Fade } from 'react-reveal';
 // import { IconArrowLeft } from '@tabler/icons-react';
 import { IMaskInput } from 'react-imask';
 import ButtonComponent from '@/components/Button';
-import Markdown from '@/components/Markdown';
+//import Markdown from '@/components/Markdown';
+import Heading from './Heading';
 
 //import Image from 'next/image';
 
@@ -34,7 +36,7 @@ const convertNumbers2English = function (string) {
 
 export default function RequestDemo({
   source,
-  bgColor,
+  bg,
   pLayout,
   py,
   demo,
@@ -49,33 +51,40 @@ export default function RequestDemo({
 
   const form = useForm({
     initialValues: {
-      firstName: '',
-      lastName: '',
-      jobTitle: '',
-      companyName: '',
+      fullName: '',
+      // firstName: '',
+      // lastName: '',
+      // jobTitle: '',
+      // companyName: '',
       companyEmail: '',
       contactNumber: '',
-      industry: '',
-      country: '',
-      monthlyActiveUser: '',
-      hearAbout: '',
-      tellUsMore: '',
+      // industry: '',
+      // country: '',
+      // monthlyActiveUser: '',
+      // hearAbout: '',
+      message: '',
       //agree: false,
 
-      validateInputOnChange: true,
+      //validateInputOnChange: true,
     },
     // functions will be used to validate values at corresponding key
     validate: {
-      firstName: (value) =>
-        value.length < 2 ? `${demo?.first_name?.validate}` : null,
-      lastName: (value) =>
-        value.length < 2 ? `${demo?.last_name?.validate}` : null,
-      jobTitle: (value) =>
-        value.length < 2 ? `${demo?.job_title?.validate}` : null,
-      companyName: (value) =>
-        value.length < 1 ? `${demo?.company_name?.validate}` : null,
+      fullName: (value) =>
+        value.length < 2 ? `${demo?.full_name?.validate}` : null,
+      message: (value) => {
+        if (!value) {
+          return demo?.message?.validate;
+        }
+      },
+      //  firstName: (value) =>
+      // value.length < 2 ? `${demo?.first_name?.validate}` : null,
+      // lastName: (value) =>
+      //   value.length < 2 ? `${demo?.last_name?.validate}` : null,
+      // jobTitle: (value) =>
+      //   value.length < 2 ? `${demo?.job_title?.validate}` : null,
+      // companyName: (value) =>
+      //   value.length < 1 ? `${demo?.company_name?.validate}` : null,
       companyEmail: (value) => {
-        if (!value) return null;
         if (
           !value
             .toLowerCase()
@@ -98,48 +107,49 @@ export default function RequestDemo({
     },
   });
 
-  const smallerScreen = useMediaQuery('(max-width: 600px)');
+  //const smallerScreen = useMediaQuery('(max-width: 600px)');
 
   const handleSubmit = (values) => {
     const userId = convertNumbers2English(values.contactNumber).replace(0, '');
     const userDetails = {
       userId: userId,
-      firstName: values.firstName,
-      lastName: values.lastName,
+      // firstName: values.firstName,
+      // lastName: values.lastName,
+      fullName: values.fullName,
       email: values.companyEmail,
       phone: `+98${userId}`,
+      message: values.message,
+
       //country: values.country,
-      company: values.companyName,
+      //company: values.companyName,
       // smsOptIn: values.agree,
       // emailOptIn: values.agree,
       // pushOptIn: values.agree,
       // webPushOptIn: values.agree,
       attributes: {
-        monthlyActiveUser: values.monthlyActiveUser,
-        industry: values.industry,
-        //tellUsMore: values.tellUsMore,
-        jobTitle: values.jobTitle,
-        hearAbout: values.hearAbout,
+        //monthlyActiveUser: values.monthlyActiveUser,
+        //industry: values.industry,
+        //jobTitle: values.jobTitle,
+        //hearAbout: values.hearAbout,
         affilio: true,
       },
     };
 
     window?.Intk('login', userDetails);
     window?.Intk('sendEvent', {
-      eventName: 'demo-request',
+      eventName: 'contactUs-message',
       eventData: {
         'site-position': source,
         source: 'affilio',
       },
     });
     dispatch({ type: 'SUCCESS' });
-
     form.reset();
   };
 
   return (
     <Box
-      bg={bgColor ?? 'gray.0'}
+      bg={bg}
       pos="relative"
       py={py ?? '70px'}
       sx={{
@@ -151,43 +161,29 @@ export default function RequestDemo({
     >
       {/* <Image src="/assets/images/Bubble-Demo.svg" alt='bubble-usermost' display={displayBg} width={258} height={687} pos='absolute' right='0' bottom='0px' /> */}
       <Layout py={pLayout}>
-        <Grid.Col
-          xs={12}
-          sm={12}
-          md={12}
-          lg={6}
-          xl={6}
-          py={smallerScreen ? '20px' : '48px'}
-          px="xl"
-        >
-          <Fade right>
-            <Title order={3} fz="36px" color="primary.4">
-              {form_title}
-            </Title>
-            <Text color="primary.4" mt="xl">
-              <Markdown text={form_description} />
-            </Text>
-          </Fade>
-        </Grid.Col>
-        <Grid.Col xs={12} sm={12} md={12} lg={6} xl={6}>
-          <Box pos="relative">
+        <Heading title={form_title} description={form_description} />
+        <Grid.Col xs={12}>
+          <Box pos="relative" className="contact-form">
             <form
-              onSubmit={form.onSubmit(handleSubmit)}
-              // onSubmit={(e)=>{
-              //     e.preventDefault();
-              //     form.validate()
-              //     console.log(form.validate.'form.validate')
-              //     // form.onSubmit((values)=>(values))
-              //     console.log("original values", form)
-              //     handleSubmit(form.values)
-
-              // }
-              // }
+              //onSubmit={form.onSubmit(handleSubmit)}
+              onSubmit={(e) => {
+                e.preventDefault();
+                form.validate();
+                //console.log(form.validate.'form.validate')
+                // form.onSubmit((values)=>(values))
+                console.log('original values', form.values);
+                handleSubmit(form.values);
+              }}
               // onSubmit={form.onSubmit((values) => { setSubmittedValues(values)})}
             >
-              <Grid gutter="xs">
-                <Grid.Col xs={12} sm={12} md={6} lg={6} xl={6}>
+              <Grid gutter="xl">
+                <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   <TextInput
+                    label={demo?.full_name?.title}
+                    {...form.getInputProps('fullName')}
+                    withAsterisk
+                  />
+                  {/* <TextInput
                     mb="xl"
                     label={demo?.first_name?.title}
                     {...form.getInputProps('firstName')}
@@ -198,8 +194,8 @@ export default function RequestDemo({
                     label={demo?.last_name?.title}
                     {...form.getInputProps('lastName')}
                     withAsterisk
-                  />
-                  <TextInput
+                  /> */}
+                  {/* <TextInput
                     mb="xl"
                     label={demo?.job_title?.title}
                     {...form.getInputProps('jobTitle')}
@@ -210,9 +206,9 @@ export default function RequestDemo({
                     label={demo?.company_name?.title}
                     {...form.getInputProps('companyName')}
                     withAsterisk
-                  />
+                  /> */}
                 </Grid.Col>
-                <Grid.Col xs={12} sm={12} md={6} lg={6} xl={6}>
+                <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   {/* <NumberInput
                                         mb='xl'
                                         label="Contact Number"
@@ -227,13 +223,13 @@ export default function RequestDemo({
                     id={id}
                     label={demo?.contact_number?.title}
                     error={form.getInputProps('contactNumber').error}
+                    required
                   >
                     <Input
                       dir="ltr"
                       component={IMaskInput}
                       mask="{\0}**********"
                       skipInvalid={false}
-                      // required
                       {...form.getInputProps('contactNumber')}
                       id={id}
                     />
@@ -249,7 +245,7 @@ export default function RequestDemo({
 
                                         /> */}
                   </Input.Wrapper>
-                  <Select
+                  {/* <Select
                     mt="xl"
                     data={demo?.industry?.option}
                     label={demo?.industry?.title}
@@ -257,7 +253,7 @@ export default function RequestDemo({
                     {...form.getInputProps('industry')}
                     withAsterisk
                     placeholder={demo?.dropdown?.placeholder}
-                  />
+                  /> */}
                   {/* <Select
                                         mt="xl"
                                         data={options}
@@ -266,36 +262,42 @@ export default function RequestDemo({
                                         {...form.getInputProps('country')}
 
                                     /> */}
-                  <Select
+                  {/* <Select
                     mt="xl"
                     data={demo?.active_user?.option}
                     label={demo?.active_user?.title}
                     defaultValue="Up Top 10k"
                     {...form.getInputProps('monthlyActiveUser')}
                     placeholder={demo?.dropdown?.placeholder}
-                  />
+                  /> */}
+                </Grid.Col>
+                <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   <TextInput
-                    mt="xl"
+                    sx={{ textAlign: 'left' }}
+                    className="email-input"
+                    withAsterisk
                     label={demo?.company_email?.title}
                     placeholder={demo?.company_email?.placeholder}
                     {...form.getInputProps('companyEmail')}
                   />
                 </Grid.Col>
-                <Grid.Col xs={12}>
-                  {/* <Textarea
-                                        label={demo.tell_us_more}
-                                        autosize
-                                        minRows={1}
-                                        {...form.getInputProps('tellUsMore')}
 
-                                    /> */}
-                  <Select
+                <Grid.Col xs={12}>
+                  <Textarea
+                    label={demo?.message?.title}
+                    autosize
+                    minRows={10}
+                    withAsterisk
+                    placeholder={demo?.message?.placeholder}
+                    {...form.getInputProps('message')}
+                  />
+                  {/* <Select
                     px="0"
                     data={demo?.hear_about?.option}
                     label={demo?.hear_about?.title}
                     {...form.getInputProps('hearAbout')}
                     placeholder={demo?.dropdown?.placeholder}
-                  />
+                  /> */}
                 </Grid.Col>
                 {/* <Grid.Col xs={12} my='32px'>
                                     <Checkbox
@@ -305,10 +307,10 @@ export default function RequestDemo({
 
                                     />
                                 </Grid.Col> */}
-                <Grid.Col xs={12} py="30px">
+                <Grid.Col xs={12} py="30px" align="center">
                   <ButtonComponent
                     className="cursor-pointer"
-                    type="primaryOutline"
+                    type="primary"
                     actionType="submit"
                     title={demo?.submit}
                   />

@@ -4,6 +4,8 @@ import { Box, Flex, Grid, Text } from '@mantine/core';
 import classes from '@/components/counterAnimation/CounterAnimation.module.scss';
 import Bubble from '@/components/counterAnimation/Bubble';
 import { pages } from 'public/assets/contentJson';
+import { useRouter } from 'next/router';
+
 const CounterAnimation = ({ content }) => {
   useCountUp({
     ref: 'counter',
@@ -11,24 +13,32 @@ const CounterAnimation = ({ content }) => {
     enableScrollSpy: true,
     scrollSpyDelay: 1000,
   });
-  const colorArray = ['social.5', 'social.3', 'social.4', 'social.2'];
+  const homeColorArray = ['social.5', 'social.3', 'social.4', 'social.2'];
+  const colorArray = ['social.2', 'social.3', 'social.4'];
+  const router = useRouter();
+  const home = router.asPath === '/';
   return (
     <>
+      {console.log(home, 'home')}
       <Layout
         fluid
-        bgFluid={'#F2F6FE'}
-        className={classes.wrapper}
-        containerClassName={`${classes.container} radius-xl`}
-        bgLayout={pages?.counter_bg}
-        pb="30px"
+        bgFluid={home ? '#F2F6FE' : 'primary.6'}
+        className={home && classes.wrapper}
+        containerClassName={`${home && classes.homeContainer} radius-xl`}
+        bgLayout={home && pages?.counter_bg}
+        py="30px"
       >
         {content?.map((item, index) => (
-          <Grid.Col sx={12} md={6} lg={3} key={index} mb="xl">
+          <Grid.Col sx={12} md={6} lg={home ? 3 : 4} key={index} mb="xl">
             <Box>
               <Flex
                 fw="900"
                 fz="36px"
-                c={colorArray[index % colorArray.length]}
+                c={
+                  home
+                    ? homeColorArray[index % homeColorArray.length]
+                    : colorArray[index % colorArray.length]
+                }
               >
                 <Text component="span" fw="600">
                   +
@@ -41,7 +51,13 @@ const CounterAnimation = ({ content }) => {
                 </Text>
               </Flex>
 
-              <Text component="p" fz="sm" c="primary.6" pr="xl">
+              <Text
+                component="p"
+                fw="800"
+                fz="sm"
+                c={home ? 'primary.6' : 'primary.4'}
+                pr="xl"
+              >
                 {item?.title}
               </Text>
             </Box>
