@@ -9,6 +9,7 @@ import { Fade } from 'react-reveal';
 import Social from '@/components/Social';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import { DotLottiePlayer } from '@dotlottie/react-player';
+import { pages } from 'public/assets/contentJson';
 
 export default function ContactInfo({ content }) {
   //const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
@@ -19,7 +20,7 @@ export default function ContactInfo({ content }) {
   // const instagram = content?.contact_us?.social?.instagram
   // const linkedin = content?.contact_us?.social?.linkedin
   return (
-    <Container fluid size="xl" p="0">
+    <Container fluid size="xl" p="0" bg={pages?.bg_contactUs}>
       <Layout pt="100px" pb="xl">
         <Heading
           py="70px"
@@ -57,7 +58,7 @@ export default function ContactInfo({ content }) {
                       <Box>
                         <Flex align="start" key={index} mt="xs">
                           <Text mr="8px" fw="700" fz="md">
-                            {item?.title} :
+                            {item?.title}: 
                           </Text>
                           {/* <Link passHref prefetch={false} > */}
                           <Text
@@ -80,7 +81,7 @@ export default function ContactInfo({ content }) {
               <Text component="strong" fz="lg" fw="900">
                 {content?.social_title}
               </Text>
-              <Text component="p" fw="400" mt="xs">
+              <Text component="p" fw="400" mt="xs" mb="xs">
                 {content?.social_description}
               </Text>
               <Social social={content?.social_media} position="page" />

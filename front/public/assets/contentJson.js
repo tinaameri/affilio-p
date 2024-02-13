@@ -110,6 +110,8 @@ export const pages = {
     'url("/assets/images/bg/bg-blur-caroucel.png") left/cover no-repeat',
   bg_card: '/assets/images/bg/bg-blur-card.svg',
   bg_form:`url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
+  bg_contactUs: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 
+  no-repeat`,
   newsletter: {
     empty_validate: 'ایمیل خود را وارد کنید',
     validate: 'ایمیل خود را به صورت صحیح وارد کنید',

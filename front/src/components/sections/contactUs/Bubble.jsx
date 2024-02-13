@@ -9,20 +9,23 @@ const useStyles = createStyles((theme) => ({
     transform: 'translateZ(0)',
     perspectiveOrigin: '150% 50%',
     zIndex: '3',
+    [theme.fn.smallerThan('md')]: {
+display:'none'
+    },
     '&:nth-of-type(1)': {
       width: '75px',
       height: '75px',
       top: '70%',
       backgroundColor: theme.colors.primary[0],
       opacity: '0.15',
-      left: '5%',
+      left: '3%',
     },
     '&:nth-of-type(2)': {
       width: '48px',
       height: '48px',
       top: '90%',
       background: theme.colors.secondary[0],
-      left: '10%',
+      left: '8%',
       opacity: '0.26',
     },
 
