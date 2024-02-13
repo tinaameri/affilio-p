@@ -36,11 +36,12 @@ export default function NewsletterInput({ source, newsletter }) {
       },
     };
     try {
-      await window?.Intk('login', userDetails);
+      await window?.Intk('updateProfile', userDetails);
       await window?.Intk('sendEvent', {
         eventName: 'newsletter',
         eventData: {
           'site-position': source,
+          email: values.email,
           source: 'affilio',
         },
       });
