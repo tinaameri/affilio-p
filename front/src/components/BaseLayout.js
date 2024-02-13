@@ -48,11 +48,11 @@ const initAnalytics = () => {
     window.dataLayer.push(arguments);
   }
   gtag('js', new Date());
-  gtag('config', 'GTM-52KXVG8', {
+  gtag('config', 'GTM-NW3BSKV', {
     page_path: window.location.pathname,
   });
   const script = document.createElement('script');
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=$GTM-52KXVG8';
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=$GTM-NW3BSKV';
   script.async = true;
   document.head.appendChild(script);
 
