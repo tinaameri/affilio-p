@@ -58,7 +58,7 @@ export default function ContactInfo({ content }) {
                       <Box>
                         <Flex align="start" key={index} mt="xs">
                           <Text mr="8px" fw="700" fz="md">
-                            {item?.title}: 
+                            {item?.title}:
                           </Text>
                           {/* <Link passHref prefetch={false} > */}
                           <Text

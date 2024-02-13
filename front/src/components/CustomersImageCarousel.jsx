@@ -70,7 +70,7 @@ export default function CustomersCarousel({
                   >
                     <img
                       height="auto"
-                      width='50%'
+                      width="50%"
                       loading="lazy"
                       //className="white-images"
                       alt={item?.attributes?.alt}

@@ -10,7 +10,7 @@ const useStyles = createStyles((theme) => ({
     perspectiveOrigin: '150% 50%',
     zIndex: '3',
     [theme.fn.smallerThan('md')]: {
-display:'none'
+      display: 'none',
     },
     '&:nth-of-type(1)': {
       width: '75px',

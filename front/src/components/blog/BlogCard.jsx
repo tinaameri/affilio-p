@@ -83,7 +83,11 @@ export default function BlogCard(props) {
                 <Center
                   mb="20px"
                   h="100%"
-                  sx={{ overflow: 'hidden', borderRadius: '10px',boxShadow: '1px 1px 16px 2px rgba(27, 82, 176, 0.12)' }}
+                  sx={{
+                    overflow: 'hidden',
+                    borderRadius: '10px',
+                    boxShadow: '1px 1px 16px 2px rgba(27, 82, 176, 0.12)',
+                  }}
                   //className='object-fit-blog-card'
                 >
                   {loadingPost && (
