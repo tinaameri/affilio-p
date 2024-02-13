@@ -18,7 +18,10 @@
       "multiple": false,
       "required": true,
       "allowedTypes": [
-        "images"
+        "images",
+        "videos",
+        "audios",
+        "files"
       ]
     },
     "buttons": {
@@ -33,7 +36,13 @@
     "background": {
       "type": "enumeration",
       "enum": [
-        "blur"
+        "blueRightBgBlueBlur",
+        "blueLeftBlur",
+        "blueRightBlur",
+        "blueRightBottomBlur",
+        "orangeLeftBlur"
+        
+        
       ],
       "default": "white"
     },
@@ -41,6 +50,10 @@
       "type": "component",
       "repeatable": true,
       "component": "page-element.content"
+    },
+    "lottie_image_animation": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

@@ -333,8 +333,10 @@ export interface PageElementVerticalCard extends Schema.Component {
   attributes: {
     title: Attribute.String;
     description: Attribute.RichText;
+    step_number: Attribute.String;
     image: Attribute.Media;
     button: Attribute.Component<'page-element.button', true>;
+    lottie_image_animation: Attribute.Boolean & Attribute.DefaultTo<false>;
   };
 }
 
@@ -361,8 +363,18 @@ export interface PageSection2ColWithImage extends Schema.Component {
     image: Attribute.Media & Attribute.Required;
     buttons: Attribute.Component<'page-element.button', true>;
     reverse: Attribute.Boolean & Attribute.DefaultTo<false>;
-    background: Attribute.Enumeration<['blur']> & Attribute.DefaultTo<'white'>;
+    background: Attribute.Enumeration<
+      [
+        'blueRightBgBlueBlur',
+        'blueLeftBlur',
+        'blueRightBlur',
+        'blueRightBottomBlur',
+        'orangeLeftBlur'
+      ]
+    > &
+      Attribute.DefaultTo<'white'>;
     content: Attribute.Component<'page-element.content', true>;
+    lottie_image_animation: Attribute.Boolean & Attribute.DefaultTo<false>;
   };
 }
 
@@ -501,9 +513,10 @@ export interface PageSectionHero extends Schema.Component {
       }>;
     action: Attribute.Component<'page-element.button', true>;
     image: Attribute.Media;
-    background: Attribute.Enumeration<['blur']> & Attribute.DefaultTo<'green'>;
+    background: Attribute.Enumeration<['blur', 'blue']> &
+      Attribute.DefaultTo<'green'>;
     words_animation: Attribute.Component<'page-element.words-animation', true>;
-    lottie_image_animation: Attribute.Boolean & Attribute.DefaultTo<false>;
+    lottie_image_animation: Attribute.Boolean & Attribute.DefaultTo<true>;
   };
 }
 
@@ -517,6 +530,7 @@ export interface PageSectionImageCarousel extends Schema.Component {
   attributes: {
     images: Attribute.Media & Attribute.Required;
     heading_title: Attribute.String;
+    background: Attribute.Enumeration<['darkCircle', 'blur']>;
   };
 }
 
@@ -556,6 +570,16 @@ export interface PageSectionSimpleText extends Schema.Component {
   };
   attributes: {
     body: Attribute.RichText;
+  };
+}
+
+export interface PageSectionSteps extends Schema.Component {
+  collectionName: 'components_page_section_steps';
+  info: {
+    displayName: 'steps';
+  };
+  attributes: {
+    title: Attribute.String;
   };
 }
 
@@ -622,8 +646,7 @@ export interface PageSectionVerticalCardList extends Schema.Component {
     heading_title: Attribute.String;
     heading_description: Attribute.RichText;
     three_column: Attribute.Boolean;
-    text_light: Attribute.Boolean & Attribute.DefaultTo<false>;
-    background: Attribute.Enumeration<['blur', 'dark']>;
+    background: Attribute.Enumeration<['blur', 'dark', 'blurWhiteBg']>;
     cards: Attribute.Component<'page-element.vertical-card', true>;
   };
 }
@@ -753,6 +776,7 @@ declare module '@strapi/types' {
       'page-section.info': PageSectionInfo;
       'page-section.seller-carousel': PageSectionSellerCarousel;
       'page-section.simple-text': PageSectionSimpleText;
+      'page-section.steps': PageSectionSteps;
       'page-section.tabs': PageSectionTabs;
       'page-section.testimonial': PageSectionTestimonial;
       'page-section.timeline-section': PageSectionTimelineSection;

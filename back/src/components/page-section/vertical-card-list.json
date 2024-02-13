@@ -15,15 +15,12 @@
     "three_column": {
       "type": "boolean"
     },
-    "text_light": {
-      "type": "boolean",
-      "default": false
-    },
     "background": {
       "type": "enumeration",
       "enum": [
         "blur",
-        "dark"
+        "dark",
+        "blurWhiteBg"
       ]
     },
     "cards": {

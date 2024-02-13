@@ -17,6 +17,13 @@
     },
     "heading_title": {
       "type": "string"
+    },
+    "background": {
+      "type": "enumeration",
+      "enum": [
+        "darkCircle",
+        "blur"
+      ]
     }
   }
 }

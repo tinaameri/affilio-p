@@ -38,7 +38,8 @@
     "background": {
       "type": "enumeration",
       "enum": [
-        "blur"
+        "blur",
+        "blue"
       ],
       "default": "green"
     },
@@ -49,7 +50,7 @@
     },
     "lottie_image_animation": {
       "type": "boolean",
-      "default": false
+      "default": true
     }
   }
 }
