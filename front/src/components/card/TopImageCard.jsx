@@ -8,6 +8,7 @@ import Heading from '../Heading';
 import Bubble from './Bubble';
 import classes from '@/components/card/card.module.scss';
 import { DotLottiePlayer } from '@dotlottie/react-player';
+import { useEffect, useState } from 'react';
 
 export default function TopImageCard(props) {
   const {
@@ -23,6 +24,16 @@ export default function TopImageCard(props) {
     text_color,
     step_number,
   } = props;
+  const [media, setMedia] = useState(src);
+
+  useEffect(() => {
+    if (src !== media) {
+      setMedia(null);
+      setTimeout(() => {
+        setMedia(src);
+      }, 500);
+    }
+  }, [src]);
 
   return (
     <>
@@ -49,14 +60,14 @@ export default function TopImageCard(props) {
               m="auto"
               align="center"
             >
-              {lottie ? (
+              {media && lottie ? (
                 <>
                   <Box pos="relative" h="195px" w="100%">
                     <DotLottiePlayer
                       autoplay
                       loop
                       mode="normal"
-                      src={src}
+                      src={media}
                       style={{ height: '100%', width: '100%', zIndex: '999' }}
                     />
                   </Box>
@@ -68,7 +79,7 @@ export default function TopImageCard(props) {
                   }
                 >
                   <img
-                    src={src}
+                    src={media}
                     loading="lazy"
                     alt={title}
                     height={!step_number && three_column ? '32px' : 'auto'}

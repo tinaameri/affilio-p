@@ -40,6 +40,16 @@ export default function HeroSection(props) {
 
   // eslint-disable-next-line no-unused-vars
   const [showComponent, setShowComponent] = useState(true);
+  const [media, setMedia] = useState(src);
+
+  useEffect(() => {
+    if (src !== media) {
+      setMedia(null);
+      setTimeout(() => {
+        setMedia(src);
+      }, 500);
+    }
+  }, [src]);
   useEffect(() => {
     const handleResize = () => {
       //setShowComponent(true);
@@ -129,20 +139,20 @@ export default function HeroSection(props) {
         <Col span={12} lg={6} sx={{ alignSelf: 'center' }}>
           {image === undefined ? (
             <Skeleton height={'400px'} mt={6} width="100%" radius="1rem" />
-          ) : lottie === true ? (
+          ) : media && lottie === true ? (
             <Box h={smallerLgScreen ? '400px' : '506px'}>
               <DotLottiePlayer
                 autoplay
                 loop
                 mode="normal"
-                src={src}
+                src={media}
                 style={{ height: '100%', width: '100%', zIndex: '999' }}
               />
             </Box>
           ) : (
             <figure className={classes.image}>
               <img
-                src={src}
+                src={media}
                 width="auto"
                 height="auto"
                 loading="lazy"

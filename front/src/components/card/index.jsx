@@ -20,6 +20,7 @@ import Heading from '@/components/Heading';
 import ButtonComponent from '@/components/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import Bubble from './BubbleCard';
+import { useEffect, useState } from 'react';
 const useStyles = createStyles((theme) => ({
   box: {
     height: 50,
@@ -89,6 +90,16 @@ export function CardItem(props) {
   //       onClick;
   //     }
   //   };
+  const [media, setMedia] = useState(src);
+  useEffect(() => {
+    if (src !== media) {
+      setMedia(null);
+      setTimeout(() => {
+        setMedia(src);
+      }, 500);
+    }
+  }, [src]);
+
   return (
     <Box
       bg={bgSection}
@@ -121,13 +132,13 @@ export function CardItem(props) {
             //         lg={btns?.length < 2 ? 6 : 5}
             //          xl={btns?.length < 2 ? 6 : 5}
           >
-            {lottie === true ? (
+            {media && lottie === true ? (
               <Box pos="relative" h="460px" w="100%">
                 <DotLottiePlayer
                   autoplay
                   loop
                   mode="normal"
-                  src={src}
+                  src={media}
                   style={{ height: '100%', width: '100%', zIndex: '999' }}
                 />
               </Box>
@@ -140,7 +151,7 @@ export function CardItem(props) {
                     loading="lazy"
                     //layout="fill"
                     //objectFit="contain"
-                    src={src}
+                    src={media}
                     alt={title}
                   />
                 </figure>

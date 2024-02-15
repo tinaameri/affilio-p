@@ -109,7 +109,7 @@ export const pages = {
   bg_caroucel_image:
     'url("/assets/images/bg/bg-blur-caroucel.png") left/cover no-repeat',
   bg_card: '/assets/images/bg/bg-blur-card.svg',
-  bg_form:`url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
+  bg_form: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
   bg_contactUs: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 
   no-repeat`,
   newsletter: {
@@ -202,8 +202,8 @@ export const pages = {
           full_name: {
             title: 'نام و نام‌خانوادگی',
             validate: 'نام شما باید بیشتر از دو حرف باشد.',
-          }, 
-           first_name: {
+          },
+          first_name: {
             title: 'نام',
             validate: 'نام شما باید بیشتر از دو حرف باشد.',
           },
@@ -259,7 +259,11 @@ export const pages = {
             ],
           },
           country: 'کشور',
-          message: {title:'پیام شما',placeholder:'نظر، سوالات و پیشنهادات شما ...',validate:'پیام خود را وارد کنید'},
+          message: {
+            title: 'پیام شما',
+            placeholder: 'نظر، سوالات و پیشنهادات شما ...',
+            validate: 'پیام خود را وارد کنید',
+          },
           dropdown: {
             placeholder: 'انتخاب',
             validate: 'یک گزینه را انتخاب کنید',
