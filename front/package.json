@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "sitemap": "next-sitemap --config next-sitemap.config.js",
     "start": "next start",
     "lint": "next lint"
   },
@@ -60,6 +61,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^13.4.12",
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "next-sitemap": "^4.2.3"
   }
 }

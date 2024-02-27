@@ -1,0 +1,14 @@
+# *
+User-agent: *
+Allow: /
+
+# black-listed-bot
+User-agent: black-listed-bot
+Disallow: /api/admin
+Disallow: /admin
+
+# Host
+Host: https://affilio.ir
+
+# Sitemaps
+Sitemap: https://affilio.ir/sitemap.xml

@@ -1,10 +1,10 @@
 import { Tabs, Box, Title, Text, Flex, Grid } from '@mantine/core';
-import { IconWallet, IconShoppingCart, IconPlane } from '@tabler/icons-react';
+//import { IconWallet, IconShoppingCart, IconPlane } from '@tabler/icons-react';
 import { useRouter } from 'next/router';
-import Customers from '@/components/Customers';
-import Banner from '@/components/Banner';
+//import Customers from '@/components/Customers';
+//import Banner from '@/components/Banner';
 import Markdown from '@/components/Markdown';
-import { IMAGES_BASE_UR } from '@/api/clinet';
+//import { IMAGES_BASE_UR } from '@/api/clinet';
 import { useState, useEffect } from 'react';
 import Layout from '../LayoutComponent';
 import Heading from '../Heading';
@@ -18,18 +18,18 @@ export default function TabsTopImg({
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState(null);
-  const getIconForTab = (icon) => {
-    switch (icon) {
-      case 'plane':
-        return <IconPlane size="40px" />;
-      case 'wallet':
-        return <IconWallet size="40px" />;
-      case 'shopping':
-        return <IconShoppingCart size="40px" />;
-      default:
-        return null;
-    }
-  };
+  // const getIconForTab = (icon) => {
+  //   switch (icon) {
+  //     case 'plane':
+  //       return <IconPlane size="40px" />;
+  //     case 'wallet':
+  //       return <IconWallet size="40px" />;
+  //     case 'shopping':
+  //       return <IconShoppingCart size="40px" />;
+  //     default:
+  //       return null;
+  //   }
+  // };
   useEffect(() => {
     const hashValue = router.asPath.split('#')[1];
     if (hashValue) {
