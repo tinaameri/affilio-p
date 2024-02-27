@@ -878,7 +878,8 @@ export interface ApiStaticPageStaticPage extends Schema.CollectionType {
         'page-section.top-banner',
         'page-section.counter',
         'page-section.vertical-card-list',
-        'page-section.blog-section'
+        'page-section.blog-section',
+        'page-section.steps-tabs'
       ]
     >;
     slug: Attribute.UID<'api::static-page.static-page', 'title'> &

@@ -267,6 +267,19 @@ export interface PageElementSocial extends Schema.Component {
   };
 }
 
+export interface PageElementStepTab extends Schema.Component {
+  collectionName: 'components_page_element_step_tabs';
+  info: {
+    displayName: 'StepTab';
+  };
+  attributes: {
+    step_number: Attribute.String & Attribute.Required;
+    title: Attribute.String & Attribute.Required;
+    description: Attribute.RichText;
+    menuLink: Attribute.String;
+  };
+}
+
 export interface PageElementTab extends Schema.Component {
   collectionName: 'components_page_element_tabs';
   info: {
@@ -573,6 +586,20 @@ export interface PageSectionSimpleText extends Schema.Component {
   };
 }
 
+export interface PageSectionStepsTabs extends Schema.Component {
+  collectionName: 'components_page_section_steps_tabs';
+  info: {
+    displayName: 'StepsTabs';
+    description: '';
+  };
+  attributes: {
+    step: Attribute.Component<'page-element.step-tab', true>;
+    background: Attribute.Enumeration<['blueLeftBlur']>;
+    heading_title: Attribute.String;
+    heading_description: Attribute.Text;
+  };
+}
+
 export interface PageSectionSteps extends Schema.Component {
   collectionName: 'components_page_section_steps';
   info: {
@@ -756,6 +783,7 @@ declare module '@strapi/types' {
       'page-element.seller': PageElementSeller;
       'page-element.slide': PageElementSlide;
       'page-element.social': PageElementSocial;
+      'page-element.step-tab': PageElementStepTab;
       'page-element.tab': PageElementTab;
       'page-element.timeline-item': PageElementTimelineItem;
       'page-element.top-header-blog': PageElementTopHeaderBlog;
@@ -776,6 +804,7 @@ declare module '@strapi/types' {
       'page-section.info': PageSectionInfo;
       'page-section.seller-carousel': PageSectionSellerCarousel;
       'page-section.simple-text': PageSectionSimpleText;
+      'page-section.steps-tabs': PageSectionStepsTabs;
       'page-section.steps': PageSectionSteps;
       'page-section.tabs': PageSectionTabs;
       'page-section.testimonial': PageSectionTestimonial;

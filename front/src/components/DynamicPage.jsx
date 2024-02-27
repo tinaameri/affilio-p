@@ -39,6 +39,7 @@ import BlogSection from '@/components/blog/BlogSection';
 import Markdown from './Markdown';
 import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
+import Tabs from '@/components/tabs/StepsTabs';
 export default function DynamicPage({ data, config, seo, posts }) {
   const router = useRouter();
   const logo = config?.logo?.header?.data?.attributes?.url;
@@ -327,6 +328,16 @@ export default function DynamicPage({ data, config, seo, posts }) {
                   image={`${IMAGES_BASE_UR}${section?.image?.data?.attributes?.url}`}
                   image_height={section?.image?.data?.attributes?.height}
                 />
+              ) : section?.__typename === 'ComponentPageSectionStepsTabs' ? (
+                <>
+                  <Tabs
+                    heading_title={section?.heading_title}
+                    heading_description={section?.heading_description}
+                    tabsContent={section?.step}
+                    background={CARD_BACKGROUNDS[section?.backgroundStepsTabs]}
+                    type="steps"
+                  />
+                </>
               ) : section.__typename === 'ComponentPageSectionTestimonial' ? (
                 <>
                   <Testimonial

@@ -151,7 +151,6 @@ export async function getSinglePage(slug) {
                 }
                 
               }
-              
               ... on ComponentPageSection2ColWithImage{
                 id
                 heading_title
@@ -290,6 +289,20 @@ lottie_image_animation
                 }
               }
             }
+            ... on ComponentPageSectionStepsTabs{
+              id
+              heading_title
+              heading_description
+              backgroundStepsTabs:background
+              step{
+                id
+                step_number
+                title
+                description
+                menuLink
+                
+              }
+            } 
 
             ... on ComponentPageSectionSimpleText{
               id

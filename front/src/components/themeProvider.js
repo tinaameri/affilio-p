@@ -1232,15 +1232,84 @@ export default function ThemeProvider(props) {
                   '.icon-primary svg': {
                     stroke: '#252D31',
                   },
+                  '.stepsTap': {
+                    '.mantine-rtl-Tabs-tabsList': {
+                      position: 'relative',
+                      height: '50px',
+                      borderBottom: 'unset',
+                      '&:before': {
+                        content: "''",
+                        width: '90%',
+                        position: 'absolute',
+                        bottom: '60%',
+                        height: '0px',
+                        borderBottom: '2px dashed #D9E1EF',
+
+                        [`@media (max-width: ${em(600)})`]: {
+                          width: '88%',
+                        },
+                      },
+                    },
+                    '.mantine-rtl-Tabs-tab': {
+                      height: '40px',
+                      border: 'unset',
+                      borderColor: 'unset',
+                      '&:nth-of-type(1)': {
+                        justifyContent: 'flex-start',
+                      },
+                      '&:nth-last-of-type(1)': {
+                        justifyContent: 'flex-end',
+                      },
+                      '.mantine-rtl-Text-root , .mantine-rtl-Text-root:not([data-active]) ':
+                        {
+                          width: '40px',
+                          height: '40px',
+
+                          borderRadius: '50%',
+                          color: 'white',
+                          fontWeight: 900,
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          background: theme.colors.secondary[0],
+                          boxShadow: '0px 0px 0px 10px #FDE1D7',
+
+                          [`@media (max-width: ${em(600)})`]: {
+                            width: '25px',
+                            height: '25px',
+                            fontSize: '12px',
+                            boxShadow: '0px 0px 0px 7px #dfecee',
+                          },
+                        },
+                      '&:hover': {
+                        backgroundColor: 'unset',
+                      },
+
+                      '&:not([data-active]) ': {
+                        border: 'unset',
+
+                        '.mantine-rtl-Text-root': {
+                          background: '#DCE7FF',
+                          color: '#2C6CF6',
+                          boxShadow: 'unset',
+                        },
+                      },
+                    },
+                  },
+
                   '.mantine-rtl-Tabs-tab': {
                     marginBottom: '-1.5px',
                     '&:not([data-active]) ': {
                       color: theme.colors.gray[3],
                     },
+                    '.mantine-rtl-Text-root': {
+                      paddingTop: '2px',
+                    },
                   },
                   '.mantine-rtl-Tabs-tabsList': {
                     borderBottom: `1px solid ${theme.colors.gray[4]}`,
                   },
+
                   '.split span': {
                     '&:first-of-type': {
                       position: 'relative',

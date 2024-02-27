@@ -9,7 +9,7 @@ export default function Heading({
 }) {
   return (
     <>
-      <Grid.Col
+      {title && <Grid.Col
         xs={12}
         pt="50px"
         mb={!description ? '50px' : '10px'}
@@ -26,6 +26,7 @@ export default function Heading({
               m="auto"
               align="center"
             >
+            
               <Title
                 order={2}
                 ta="center"
@@ -37,7 +38,7 @@ export default function Heading({
             </Grid.Col>
           </Grid>
         </Fade>
-      </Grid.Col>
+      </Grid.Col>}
       {description && (
         <Grid.Col xs={12} mt="xl" mb="50px">
           <Text
