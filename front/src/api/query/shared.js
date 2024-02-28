@@ -213,6 +213,32 @@ export const SEO_QUERY = gql`
       }
 
 `;
+export const SLUG_QUERY = gql`
+blogPosts(pagination:{pageSize:100}){
+  data{
+    attributes{
+      slug: title
+      
+    }
+  }
+}
+staticPages{
+  data{
+    attributes{      
+      slug: title
+       }
+}}
+`;
+export async function getSlug() {
+  const QUERY = gql`
+    {
+      ${SLUG_QUERY}
+    }
+  `;
+  const response = await strapiClient.request(QUERY);
+
+  return response;
+}
 export async function getConfig() {
   const QUERY = gql`
     {

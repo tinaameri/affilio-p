@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 export default function LineScrollAnimation() {
   const [maxHeight, setMaxHeight] = useState();
 
-  console.log(`${maxHeight}px`, 'max');
+  //console.log(`${maxHeight}px`, 'max');
 
   useEffect(() => {
     const body = document.body,
@@ -31,18 +31,18 @@ export default function LineScrollAnimation() {
 
       dashoffset = l - (window.scrollY * l) / (e.scrollHeight - e.clientHeight);
 
-      console.log(
-        'window.scrollY',
-        window.scrollY,
-        'scrollTop',
-        e.scrollTop,
-        'scrollHeight',
-        e.scrollHeight,
-        'clientHeight',
-        e.clientHeight,
-        'dash-offset',
-        dashoffset,
-      );
+      // console.log(
+      //   'window.scrollY',
+      //   window.scrollY,
+      //   'scrollTop',
+      //   e.scrollTop,
+      //   'scrollHeight',
+      //   e.scrollHeight,
+      //   'clientHeight',
+      //   e.clientHeight,
+      //   'dash-offset',
+      //   dashoffset,
+      // );
 
       theFill.setAttributeNS(null, 'stroke-dashoffset', dashoffset);
     };

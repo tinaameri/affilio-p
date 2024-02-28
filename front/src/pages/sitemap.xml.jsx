@@ -1,15 +1,15 @@
 const EXTERNAL_DATA_URL = 'https://affilio.ir';
 import { requestPosts } from '@/api/query/blogPosts';
+import { getSlug, getConfig } from '@/api/query/shared';
 
-function generateSiteMap(posts) {
-  const getSlug = (title) => {
+function generateSiteMap(posts, pages) {
+  const getPostSlug = (title) => {
     if (title) {
       return title.replace(/ /g, '_');
     }
   };
   return `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-     <!--We manually set the two URLs we know already-->
      <url>
        <loc>${EXTERNAL_DATA_URL}</loc>
      </url>
@@ -20,15 +20,25 @@ function generateSiteMap(posts) {
        <loc>${EXTERNAL_DATA_URL}/blog</loc>
      </url>
      ${posts
-       .map(({ post }) => {
-         const slug = getSlug(post?.attributes?.slug);
+       ?.map((post) => {
+         const slug = getPostSlug(post?.attributes?.slug);
          return `
-       <url>
-           <loc>${`${EXTERNAL_DATA_URL}/${slug}`}</loc>
-       </url>
-     `;
+      <url>
+          <loc>${EXTERNAL_DATA_URL}/blog/post/${slug}</loc>
+      </url>
+    `;
        })
-       .join('')}
+       .join('')} 
+       ${pages
+         ?.map((page) => {
+           const slug = page?.attributes?.slug;
+           return `
+      <url>
+          <loc>${EXTERNAL_DATA_URL}/pages/${slug}</loc>
+      </url>
+    `;
+         })
+         .join('')}
    </urlset>
  `;
 }
@@ -38,11 +48,11 @@ function SiteMap() {
 }
 
 export async function getServerSideProps({ res }) {
-  // We make an API call to gather the URLs for our site
-  const response = await requestPosts({});
+  const response = await getSlug();
+
   const posts = response?.blogPosts?.data;
-  // We generate the XML sitemap with the posts data
-  const sitemap = generateSiteMap(posts);
+  const pages = response?.staticPages?.data;
+  const sitemap = generateSiteMap(posts, pages);
 
   res.setHeader('Content-Type', 'text/xml');
   // we send the XML to the browser
@@ -51,7 +61,6 @@ export async function getServerSideProps({ res }) {
 
   return {
     props: {
-      posts,
     },
   };
 }
