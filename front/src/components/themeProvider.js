@@ -682,7 +682,7 @@ export default function ThemeProvider(props) {
                   '.wrapperHeader .menu-link a,.wrapperHeader .menu-link span':
                     {
                       color: theme.colors.primary[4],
-                      fontWeight: 700,
+                      fontWeight: 800,
                     },
                   '.wrapperHeader .mantine-rtl-Burger-burger,.wrapperHeader .mantine-rtl-Burger-burger::before,.wrapperHeader .mantine-rtl-Burger-burger::after':
                     {
@@ -699,7 +699,7 @@ export default function ThemeProvider(props) {
                   '.menu-link': {
                     position: 'relative',
                     transition: '.3s',
-                    '&:hover,.active': {
+                    '.active': {
                       transition: '.3s',
 
                       '.link-section': {
@@ -733,6 +733,25 @@ export default function ThemeProvider(props) {
                         transition: '.3s',
 
                         backgroundColor: theme.colors.secondary[0],
+                      },
+                    },
+                    '&:hover': {
+                      '.link-section': {
+                        backgroundImage: `linear-gradient(
+                          to left,
+                          ${theme.colors.secondary[0]},
+                          ${theme.colors.secondary[0]} 50%,
+                          ${theme.colors.primary[4]} 50%
+                        )`,
+                        backgroundSize: '200% 100%',
+                        backgroundPosition: '-100%',
+                        //display: 'inline-block',
+                        position: 'relative',
+                        '-webkit-background-clip': 'text',
+                        '-webkit-text-fill-color': 'transparent',
+                        transition: 'all 0.4s ease-in-out',
+
+                        color: `${theme.colors.secondary[0]}!important`,
                       },
                     },
                   },

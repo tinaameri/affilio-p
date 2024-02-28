@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "sitemap": "next-sitemap --config next-sitemap.config.js",
+    "export": "next build && next export",
     "start": "next start",
     "lint": "next lint"
   },

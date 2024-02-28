@@ -4,8 +4,6 @@ import BlogCard from './BlogCard';
 import { useMediaQuery } from '@mantine/hooks';
 import { pages } from 'public/assets/contentJson';
 import Bubble from '@/components/blog/Bubble';
-import { IMAGES_BASE_UR } from '@/api/clinet';
-
 const BlogCardItem = ({
   post,
   latestImg,
@@ -23,7 +21,7 @@ const BlogCardItem = ({
     title={post?.title}
     slug={post?.slug}
     date={post?.date}
-    img={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
+    img={post?.featuredImage?.data?.attributes?.url}
     categories={post.categories?.data[0]?.attributes?.title || []}
     latestTxt={latestTxt}
     latestImg={latestImg}

@@ -136,7 +136,7 @@ export default function Post({ post, allPosts }) {
   let relatedPosts = allPosts?.filter(
     (item) =>
       item?.attributes?.categories?.data[0]?.attributes?.slug ===
-      currentCategory.attributes.slug,
+      currentCategory?.attributes?.slug,
   );
   let relatedPostsData = relatedPosts?.filter(
     (item) => item?.attributes?.slug !== post?.slug,
@@ -157,7 +157,7 @@ export default function Post({ post, allPosts }) {
       <ArticleJsonLd
         type="Article"
         useAppDir={false}
-        url={`${IMAGES_BASE_UR}${router.asPath}`}
+        url={`${IMAGES_BASE_UR}${router?.asPath}`}
         title={post?.title}
         images={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
         datePublished={post?.publishedAt}

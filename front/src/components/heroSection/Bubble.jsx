@@ -9,6 +9,8 @@ const useStyles = createStyles((theme) => ({
     transform: 'translateZ(0)',
     perspectiveOrigin: '150% 50%',
     '&:nth-of-type(1)': {
+      animation: 'moveAroundReverse 4s linear infinite',
+
       width: '46px',
       height: '46px',
       top: '60%',
@@ -26,6 +28,8 @@ const useStyles = createStyles((theme) => ({
     },
 
     '&:nth-of-type(3)': {
+      animation: 'moveAroundReverse 4s linear infinite',
+
       width: '65px',
       height: '65px',
       top: '80%',
@@ -36,19 +40,40 @@ const useStyles = createStyles((theme) => ({
 
     '@keyframes moveAround': {
       '0%': {
+        transform: 'translate(25px, 25px)',
+      },
+
+      '25%': {
+        transform: 'translate(0, -25px)',
+      },
+
+      '50%': {
+        transform: 'translate(0px, 0px)',
+      },
+
+      '75%': {
+        transform: 'translate(25px, 0)',
+      },
+
+      '100%': {
+        transform: 'translate(25px, 25px)',
+      },
+    },
+    '@keyframes moveAroundReverse': {
+      '0%': {
         transform: 'translate(0, 0)',
       },
 
       '25%': {
-        transform: 'translate(25px, 0)',
+        transform: 'translate(-25px, 0)',
       },
 
       '50%': {
-        transform: 'translate(25px, 25px)',
+        transform: 'translate(-25px, -25px)',
       },
 
       '75%': {
-        transform: 'translate(0, 25px)',
+        transform: 'translate(0, -25px)',
       },
 
       '100%': {
