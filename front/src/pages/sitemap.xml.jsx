@@ -1,6 +1,5 @@
 const EXTERNAL_DATA_URL = 'https://affilio.ir';
-import { requestPosts } from '@/api/query/blogPosts';
-import { getSlug, getConfig } from '@/api/query/shared';
+import { getSlug } from '@/api/query/shared';
 
 function generateSiteMap(posts, pages) {
   const getPostSlug = (title) => {
@@ -60,8 +59,7 @@ export async function getServerSideProps({ res }) {
   res.end();
 
   return {
-    props: {
-    },
+    props: {},
   };
 }
 
