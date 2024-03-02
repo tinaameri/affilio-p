@@ -98,6 +98,11 @@ export default function DynamicPage({ data, config, seo, posts }) {
       },
     );
   }
+
+  // const index = null;
+  // const noIndex = true;
+  // seo?.metaRobots?.follow === false ? false : true,
+  // seo?.metaRobots?.follow === false ? true : false,
   return (
     <>
       <Head>
@@ -113,31 +118,38 @@ export default function DynamicPage({ data, config, seo, posts }) {
       </Head>
 
       <LogoJsonLd logo={`${IMAGES_BASE_UR}${logo}`} url={`${IMAGES_BASE_UR}`} />
-      <NextSeo
-        title={seo?.metaTitle || data?.title}
-        description={seo?.metaDescription}
-        additionalMetaTags={additionalMetaTags}
-        index={seo?.metaRobots?.index}
-        noindex={!seo?.metaRobots?.index}
-        follow={seo?.metaRobots?.follow}
-        nofollow={!seo?.metaRobots?.follow}
-        openGraph={{
-          type: 'website',
-          url: `${IMAGES_BASE_UR}${router.asPath}`,
-          title: seo?.metaTitle || data?.title,
-          description: seo?.metaDescription,
-          canonical: seo?.canonicalURL,
-          images: [
-            {
-              url: `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
-              width: 600,
-              height: 800,
-              alt: data?.metaTitle,
-              type: 'image/png',
-            },
-          ],
-        }}
-      />
+      {!router.asPath.includes('/blog') && (
+        <NextSeo
+          title={seo?.metaTitle || data?.title}
+          description={seo?.metaDescription}
+          additionalMetaTags={additionalMetaTags}
+          // index={false}
+          // noindex={true}
+          // follow={false}
+          // nofollow={true}
+          // // follow={seo?.metaRobots?.follow === false ? false : true}
+          // // nofollow={true}
+          openGraph={{
+            type: 'website',
+            url: `${IMAGES_BASE_UR}${router.asPath}`,
+            title: seo?.metaTitle || data?.title,
+            description: seo?.metaDescription,
+            canonical: seo?.canonicalURL,
+            images: [
+              {
+                url:
+                  seo?.metaImage?.data?.attributes?.url === undefined
+                    ? `${IMAGES_BASE_UR}${logo}`
+                    : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
+                width: 600,
+                height: 700,
+                alt: data?.metaTitle,
+                type: 'image/png',
+              },
+            ],
+          }}
+        />
+      )}
       <LocalBusinessJsonLd
         type="Company"
         id={`${IMAGES_BASE_UR}`}

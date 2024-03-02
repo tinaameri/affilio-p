@@ -78,13 +78,14 @@ export async function getStaticPaths() {
   return data;
 }
 
-export default function Page({ pageData, posts }) {
+export default function Page({ pageData, posts, config }) {
   return (
     <>
       <DynamicPage
         data={pageData?.page_dynamic_sections}
         seo={pageData?.seo}
         posts={posts}
+        config={config}
       />
     </>
   );

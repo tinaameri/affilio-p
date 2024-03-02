@@ -19,7 +19,6 @@ const CounterAnimation = ({ content }) => {
   const home = router.asPath === '/';
   return (
     <>
-      {console.log(home, 'home')}
       <Layout
         fluid
         bgFluid={home ? '#F2F6FE' : 'primary.6'}

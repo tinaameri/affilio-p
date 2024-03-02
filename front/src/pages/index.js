@@ -18,13 +18,14 @@ export async function getStaticProps() {
   };
 }
 
-export default function Home({ pageData, posts }) {
+export default function Home({ pageData, posts, config }) {
   return (
     <>
       <DynamicPage
         data={pageData?.page_dynamic_sections}
         seo={pageData?.seo}
         posts={posts}
+        config={config}
       />
     </>
   );

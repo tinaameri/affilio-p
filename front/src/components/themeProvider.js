@@ -1276,8 +1276,12 @@ export default function ThemeProvider(props) {
                       '&:nth-of-type(1)': {
                         justifyContent: 'flex-start',
                       },
+
                       '&:nth-last-of-type(1)': {
                         justifyContent: 'flex-end',
+                      },
+                      '&:first-of-type': {
+                        justifyContent: 'flex-start',
                       },
                       '.mantine-rtl-Text-root , .mantine-rtl-Text-root:not([data-active]) ':
                         {

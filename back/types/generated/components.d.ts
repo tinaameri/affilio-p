@@ -756,7 +756,6 @@ export interface SharedSeo extends Schema.Component {
     keywords: Attribute.Text;
     structuredData: Attribute.JSON;
     canonicalURL: Attribute.String;
-    metaRobots: Attribute.Component<'page-element.meta-robots', true>;
   };
 }
 

@@ -190,10 +190,10 @@ export const SEO_QUERY = gql`
             },
           }
         }
-        metaRobots{
-          index
-          follow
-        }
+        # metaRobots{
+        #   index
+        #   follow
+        # }
         metaDescription
         canonicalURL
         keywords

@@ -174,10 +174,10 @@ export default function Post({ post, allPosts }) {
           },
         ]}
         additionalMetaTags={additionalMetaTags}
-        index={post?.seo?.metaRobots?.index}
-        noindex={!post?.seo?.metaRobots?.index}
-        follow={post?.seo?.metaRobots?.follow}
-        nofollow={!post?.seo?.metaRobots?.follow}
+        // index={post?.seo?.metaRobots?.index ?? true}
+        // noindex={!post?.seo?.metaRobots?.index ?? false}
+        // follow={post?.seo?.metaRobots?.follow ?? true}
+        // nofollow={!post?.seo?.metaRobots?.follow ?? false}
         openGraph={{
           title: post?.seo?.metaTitle || post?.title,
           description: post?.seo?.metaDescription,
@@ -190,9 +190,12 @@ export default function Post({ post, allPosts }) {
           },
           images: [
             {
-              url: `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`,
+              url:
+                post?.seo === null
+                  ? `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`
+                  : `${IMAGES_BASE_UR}${post?.seo?.metaImage?.data?.attributes?.url}`,
               width: 850,
-              height: 650,
+              height: 450,
               alt: post?.title,
             },
           ],

@@ -42,12 +42,6 @@
     },
     "canonicalURL": {
       "type": "string"
-    },
-    "metaRobots": {
-      "displayName": "metaRobots",
-      "type": "component",
-      "repeatable": true,
-      "component": "page-element.meta-robots"
     }
   }
 }
