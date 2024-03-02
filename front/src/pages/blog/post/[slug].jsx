@@ -326,7 +326,7 @@ export default function Post({ post, allPosts }) {
           </article>
         </Grid.Col>
       </Layout>
-      {relatedPosts.length > 0 && (
+      {relatedPostsData.length > 0 && (
         <BlogSection
           background="primary.6"
           posts={relatedPostsData}

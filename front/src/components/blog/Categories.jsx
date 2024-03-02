@@ -33,7 +33,7 @@ export default function Categories({
                 alignItems: 'center',
               }}
             >
-              <List.Item mx="2px">
+              <List.Item mx="2px" mt="10px!important">
                 <Link href={`/blog/`} passHref>
                   <a aria-label={allPosts?.title}>
                     {/* <Button
