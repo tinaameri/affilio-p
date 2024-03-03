@@ -6,7 +6,7 @@ import { Center, Loader } from '@mantine/core';
 
 export default function App(props) {
   const { Component, pageProps } = props;
-  console.log('APP PROPS', pageProps);
+  // console.log('APP PROPS', pageProps);
   return (
     <Providers>
       <Layout config={pageProps?.config} slug={pageProps?.pageData?.slug}>
