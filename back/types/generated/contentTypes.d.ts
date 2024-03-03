@@ -828,6 +828,7 @@ export interface ApiContactUsContactUs extends Schema.SingleType {
     form_description: Attribute.RichText;
     lottie_image_animation: Attribute.Boolean;
     show_contact_us_form: Attribute.Boolean & Attribute.DefaultTo<false>;
+    seo: Attribute.Component<'shared.seo'>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

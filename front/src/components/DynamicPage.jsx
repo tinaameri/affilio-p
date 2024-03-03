@@ -18,7 +18,6 @@ import {
   INFO_COLOR,
   BACKGROUNDS,
 } from '@/utils/constants';
-
 import Banner from '@/components/Banner';
 import Video from '@/components/Video';
 import Testimonial from '@/components/Testimonial';
@@ -40,152 +39,21 @@ import Markdown from './Markdown';
 import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
 import Tabs from '@/components/tabs/StepsTabs';
-export default function DynamicPage({ data, config, seo, posts }) {
-  const router = useRouter();
-  const logo = config?.logo?.header?.data?.attributes?.url;
-  const twitterData =
-    seo?.metaSocial?.find((item) => item?.socialNetwork === 'Twitter') || {};
-  const facebookData =
-    seo?.metaSocial?.find((item) => item?.socialNetwork === 'Facebook') || {};
-  const socialLinks = config?.social_media;
-  const generateSameAsLinks = (socialLinks) => {
-    return socialLinks?.filter((item) => item?.link).map((link) => link?.link);
-  };
-  const sameAsLinks = generateSameAsLinks(socialLinks);
-  const heroImage = data
+import Seo from '@/components/seo/Seo';
+export default function DynamicPage({ data, config, seo, post }) {
+  const localHeroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
     ?.map((item) => item?.media.data?.attributes?.url);
-  const additionalMetaTags = [
-    {
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1',
-    },
-    {
-      name: 'keywords',
-      // eslint-disable-next-line no-undef
-      content: seo?.keywords,
-    },
-  ];
-  if (facebookData?.title) {
-    additionalMetaTags.push(
-      {
-        name: 'facebook:title',
-        content: facebookData.title,
-      },
-      {
-        name: 'facebook:description',
-        content: facebookData.description,
-      },
-      {
-        name: 'facebook:image',
-        content: `${IMAGES_BASE_UR}${facebookData?.image?.data?.attributes?.url}`,
-      },
-    );
-  }
-  if (twitterData?.title) {
-    additionalMetaTags.push(
-      {
-        name: 'twitter:title',
-        content: twitterData?.title,
-      },
-      {
-        name: 'twitter:description',
-        content: twitterData?.description,
-      },
-      {
-        name: 'twitter:image',
-        content: `${IMAGES_BASE_UR}${twitterData?.image?.data?.attributes?.url}`,
-      },
-    );
-  }
 
-  // const index = null;
-  // const noIndex = true;
-  // seo?.metaRobots?.follow === false ? false : true,
-  // seo?.metaRobots?.follow === false ? true : false,
   return (
     <>
-      <Head>
-        {seo?.structuredData !== null && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(seo?.structuredData),
-            }}
-          />
-        )}
-        <link rel="preload" href={`${IMAGES_BASE_UR}${heroImage}`} as="image" />
-      </Head>
-
-      <LogoJsonLd logo={`${IMAGES_BASE_UR}${logo}`} url={`${IMAGES_BASE_UR}`} />
-      {!router.asPath.includes('/blog') && (
-        <NextSeo
-          title={seo?.metaTitle || data?.title}
-          description={seo?.metaDescription}
-          additionalMetaTags={additionalMetaTags}
-          // index={false}
-          // noindex={true}
-          // follow={false}
-          // nofollow={true}
-          // // follow={seo?.metaRobots?.follow === false ? false : true}
-          // // nofollow={true}
-          openGraph={{
-            type: 'website',
-            url: `${IMAGES_BASE_UR}${router.asPath}`,
-            title: seo?.metaTitle || data?.title,
-            description: seo?.metaDescription,
-            canonical: seo?.canonicalURL,
-            images: [
-              {
-                url:
-                  seo?.metaImage?.data?.attributes?.url === undefined
-                    ? `${IMAGES_BASE_UR}${logo}`
-                    : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
-                width: 600,
-                height: 700,
-                alt: data?.metaTitle,
-                type: 'image/png',
-              },
-            ],
-          }}
-        />
-      )}
-      <LocalBusinessJsonLd
-        type="Company"
-        id={`${IMAGES_BASE_UR}`}
-        name={config?.site_name}
-        description={data?.metaDescription}
-        url={`${IMAGES_BASE_UR}`}
-        telephone="021 4300 0086"
-        address={{
-          streetAddress: 'انتهای کوچه ۱۱, پلاک ۱۵',
-          addressLocality: 'شهرک غرب',
-          addressRegion: 'تهران',
-          postalCode: '1465754461',
-          addressCountry: 'ایران',
-        }}
-        geo={{
-          latitude: '35.759507405250496',
-          longitude: '51.3752609875386',
-        }}
-        images={`${IMAGES_BASE_UR}${logo}`}
-        sameAs={sameAsLinks}
-        openingHours={[
-          {
-            opens: '08:00',
-            closes: '20:00',
-            dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'],
-            validFrom: '2019-12-23',
-            validThrough: '2020-04-02',
-          },
-          {
-            opens: '08:00',
-            closes: '20:00',
-            dayOfWeek: 'Saturday',
-            validFrom: '2019-12-23',
-            validThrough: '2020-04-02',
-          },
-        ]}
+      <Seo
+        seo={seo}
+        config={config}
+        localHeroImage={localHeroImage}
+        metaDescription={data?.metaDescription}
+        metaTitle={data?.metaTitle}
+        post={post}
       />
       <Container fluid className="w-100" size="xl" p="0">
         {data?.map((section, idx) => (

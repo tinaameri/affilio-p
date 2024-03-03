@@ -25,6 +25,8 @@ import Head from 'next/head';
 import DynamicPage from '@/components/DynamicPage';
 import { pages } from 'public/assets/contentJson';
 import BlogSection from '@/components/blog/BlogSection';
+import Seo from '@/components/seo/Seo';
+import PostSeo from '@/components/blog/PostSeo';
 
 export async function getStaticPaths() {
   const response = await getCategories();
@@ -58,7 +60,7 @@ export async function getStaticProps({ params }) {
   };
 }
 
-export default function Post({ post, allPosts }) {
+export default function Post({ post, allPosts, config }) {
   const router = useRouter();
 
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
@@ -82,56 +84,6 @@ export default function Post({ post, allPosts }) {
   }
   let options = { year: 'numeric', month: 'long', day: 'numeric' };
   let postDate = new Date(post?.date).toLocaleDateString('fa-IR', options);
-  const twitterData =
-    post?.seo?.metaSocial.find((item) => item.socialNetwork === 'Twitter') ||
-    {};
-  const facebookData =
-    post?.seo?.metaSocial.find((item) => item.socialNetwork === 'Facebook') ||
-    {};
-
-  const additionalMetaTags = [
-    {
-      name: 'viewport',
-      content: 'width=device-width, initial-scale=1',
-    },
-    {
-      name: 'keywords',
-      // eslint-disable-next-line no-undef
-      content: post?.seo?.keywords,
-    },
-  ];
-  if (facebookData?.title) {
-    additionalMetaTags.push(
-      {
-        name: 'facebook:title',
-        content: facebookData.title,
-      },
-      {
-        name: 'facebook:description',
-        content: facebookData.description,
-      },
-      {
-        name: 'facebook:image',
-        content: `${IMAGES_BASE_UR}${facebookData?.image?.data?.attributes?.url}`,
-      },
-    );
-  }
-  if (twitterData?.title) {
-    additionalMetaTags.push(
-      {
-        name: 'twitter:title',
-        content: twitterData?.title,
-      },
-      {
-        name: 'twitter:description',
-        content: twitterData?.description,
-      },
-      {
-        name: 'twitter:image',
-        content: `${IMAGES_BASE_UR}${twitterData?.image?.data?.attributes?.url}`,
-      },
-    );
-  }
 
   let relatedPosts = allPosts?.filter(
     (item) =>
@@ -144,62 +96,13 @@ export default function Post({ post, allPosts }) {
 
   return (
     <>
-      {post?.seo?.structuredData !== null && (
-        <Head>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(post?.seo?.structuredData),
-            }}
-          />
-        </Head>
-      )}
-      <ArticleJsonLd
-        type="Article"
-        useAppDir={false}
-        url={`${IMAGES_BASE_UR}${router?.asPath}`}
-        title={post?.title}
-        images={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
-        datePublished={post?.publishedAt}
-        dateModified={post?.date || post?.publishedAt}
-        description={post?.seo?.metaDescription}
-        isAccessibleForFree={true}
-      />
-      <NextSeo
-        title={post?.seo?.metaTitle || post?.title}
-        description={post?.seo?.metaDescription}
-        images={[
-          {
-            url: `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`,
-          },
-        ]}
-        additionalMetaTags={additionalMetaTags}
-        // index={post?.seo?.metaRobots?.index ?? true}
-        // noindex={!post?.seo?.metaRobots?.index ?? false}
-        // follow={post?.seo?.metaRobots?.follow ?? true}
-        // nofollow={!post?.seo?.metaRobots?.follow ?? false}
-        openGraph={{
-          title: post?.seo?.metaTitle || post?.title,
-          description: post?.seo?.metaDescription,
-          url: `${IMAGES_BASE_UR}${router.asPath}`,
-          type: 'Article',
-          article: {
-            publishedTime: post?.publishedAt,
-            modifiedTime: post?.date || post?.publishedAt,
-            //expirationTime: '2022-12-21T22:04:11Z',
-          },
-          images: [
-            {
-              url:
-                post?.seo === null
-                  ? `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`
-                  : `${IMAGES_BASE_UR}${post?.seo?.metaImage?.data?.attributes?.url}`,
-              width: 850,
-              height: 450,
-              alt: post?.title,
-            },
-          ],
-        }}
+      <PostSeo
+        seo={post?.seo}
+        config={config}
+        post={post}
+        // localHeroImage={localHeroImage}
+        //metaDescription={post?.metaDescription}
+        metaTitle={post?.title}
       />
       <Layout
         fluid

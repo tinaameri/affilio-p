@@ -716,7 +716,9 @@ export interface SharedMetaSocial extends Schema.Component {
     icon: 'project-diagram';
   };
   attributes: {
-    socialNetwork: Attribute.Enumeration<['Facebook', 'Twitter']> &
+    socialNetwork: Attribute.Enumeration<
+      ['Instagram', 'Linkedin', 'Facebook', 'Twitter']
+    > &
       Attribute.Required;
     title: Attribute.String &
       Attribute.Required &

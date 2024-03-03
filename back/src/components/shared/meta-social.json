@@ -9,6 +9,8 @@
     "socialNetwork": {
       "type": "enumeration",
       "enum": [
+        "Instagram",
+        "Linkedin",
         "Facebook",
         "Twitter"
       ],

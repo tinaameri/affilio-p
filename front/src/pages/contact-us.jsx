@@ -6,10 +6,14 @@ import { getConfig } from '@/api/query/shared';
 
 import { REVALIDATE_RATE } from '@/api/clinet';
 
-export default function contactUs({ contactUs, contactForm }) {
+export default function contactUs({ contactUs, contactForm, config }) {
   return (
     <>
-      <DynamicPage contactForm={contactForm?.sections} content={contactUs} />
+      <DynamicPage
+        contactForm={contactForm?.sections}
+        content={contactUs}
+        config={config}
+      />
     </>
   );
 }
@@ -19,6 +23,7 @@ export async function getStaticProps() {
   const res = await getContactUs();
 
   const contactUs = res.contactUs;
+  const seo = res.contactUs?.seo;
   try {
     return {
       props: {

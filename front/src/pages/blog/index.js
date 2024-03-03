@@ -42,7 +42,8 @@ export default function Post({
   for (var i = 1; i <= totalPages; i++) {
     data.push(i);
   }
-  const logo = config?.logo?.header?.data?.attributes?.url;
+  const localLogo = config?.logo?.header?.data?.attributes?.url;
+  const logo = IMAGES_BASE_UR + localLogo;  
   const header = config?.top_header_blog;
   return (
     <>
@@ -50,10 +51,10 @@ export default function Post({
         type="BlogPosting"
         url={`${IMAGES_BASE_UR}/blog`}
         title="اخبار"
-        images={`${IMAGES_BASE_UR}${logo}`}
+        images={logo}
         description="در جریان آخرین اخبار مارکتینگ تکنولوژی باشید"
       />
-      <LogoJsonLd logo={`${IMAGES_BASE_UR}${logo}`} url={`${IMAGES_BASE_UR}`} />
+      <LogoJsonLd logo={logo} url={`${IMAGES_BASE_UR}`} />
       <NextSeo
         title="اخبار"
         description="در جریان آخرین اخبار مارکتینگ تکنولوژی باشید"
@@ -64,13 +65,13 @@ export default function Post({
           },
         ]}
         openGraph={{
-          type: 'website',
+          type: 'BlogPosting',
           url: `${IMAGES_BASE_UR}/blog`,
           title: 'اخبار',
           description: 'در جریان آخرین اخبار مارکتینگ تکنولوژی باشید',
           images: [
             {
-              url: `${IMAGES_BASE_UR}${logo}`,
+              url: logo,
               width: 600,
               height: 800,
               alt: 'اخبار',

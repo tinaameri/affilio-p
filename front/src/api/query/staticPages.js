@@ -27,6 +27,7 @@ export async function getContactUs() {
         data {
           id
           attributes {
+            ${SEO_QUERY}
             form_title
             form_description
             title: heading_title
