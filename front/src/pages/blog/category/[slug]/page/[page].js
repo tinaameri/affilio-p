@@ -87,7 +87,7 @@ export default function Category({
           },
         ]}
         openGraph={{
-          type: 'website',
+          type: 'Blog Category',
           url: `${IMAGES_BASE_UR}/blog`,
           title: `${currentCategory} اخبار`,
           description: 'در جریان آخرین اخبار مارکتینگ تکنولوژی باشید',

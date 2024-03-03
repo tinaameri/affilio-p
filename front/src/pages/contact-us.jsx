@@ -23,7 +23,6 @@ export async function getStaticProps() {
   const res = await getContactUs();
 
   const contactUs = res.contactUs;
-  const seo = res.contactUs?.seo;
   try {
     return {
       props: {

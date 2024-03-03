@@ -58,7 +58,7 @@ export default function Seo({ seo, localHeroImage, config, metaTitle }) {
           }}
         />
       )}
-      {console.log('sameAsLinks({config})',SameAsSocialLink({ config }))}
+      {console.log('sameAsLinks({config})', SameAsSocialLink({ config }))}
       <LocalBusinessJsonLd
         type="Company"
         id={`${IMAGES_BASE_UR}`}

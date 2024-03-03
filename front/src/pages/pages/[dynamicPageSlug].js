@@ -44,7 +44,6 @@ import { REVALIDATE_RATE } from '@/api/clinet';
 
 export async function getStaticProps({ params }) {
   const res = await getSinglePage(params.dynamicPageSlug);
-  const postResponse = await getSinglePost(slug);
 
   if (!res?.pageData) {
     return {
@@ -55,7 +54,6 @@ export async function getStaticProps({ params }) {
     return {
       props: {
         ...res,
-        post: postResponse?.post?.attributes,
       },
       revalidate: REVALIDATE_RATE,
     };

@@ -8,7 +8,6 @@ import { Card } from '@/components/card';
 //import BlogSection from '@/components/blog/BlogSection';
 //import RequestDemo from '@/components/RequestDemo';
 // import Bubble from '@/components/sections/homePage/Bubble'
-import { LocalBusinessJsonLd, LogoJsonLd, NextSeo } from 'next-seo';
 //import { requestPosts, GRAPHQL_QUERY as QUERY } from '@/utils/posts';
 import {
   HERO_BACKGROUNDS,
@@ -30,8 +29,6 @@ import ImageCarousel from '@/components/CustomersImageCarousel';
 import CardBnanner from '@/components/card/CardBanner';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import TimelineComponent from '@/components/timeline/TimelineComponent';
-import { useRouter } from 'next/router';
-import Head from 'next/head';
 import CounterAnimation from '@/components/counterAnimation/CounterAnimation';
 import { TopImageCardItems } from '@/components/card/TopImageCard';
 import BlogSection from '@/components/blog/BlogSection';
@@ -40,7 +37,7 @@ import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
 import Tabs from '@/components/tabs/StepsTabs';
 import Seo from '@/components/seo/Seo';
-export default function DynamicPage({ data, config, seo, post }) {
+export default function DynamicPage({ data, config, seo, posts }) {
   const localHeroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
     ?.map((item) => item?.media.data?.attributes?.url);
@@ -53,7 +50,7 @@ export default function DynamicPage({ data, config, seo, post }) {
         localHeroImage={localHeroImage}
         metaDescription={data?.metaDescription}
         metaTitle={data?.metaTitle}
-        post={post}
+        post={posts}
       />
       <Container fluid className="w-100" size="xl" p="0">
         {data?.map((section, idx) => (

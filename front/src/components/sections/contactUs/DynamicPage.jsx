@@ -25,7 +25,7 @@ export default function DynamicPage({ contactForm, content, config }) {
                     demo={section?.data}
                     form_title={content?.form_title}
                     form_description={content?.form_description}
-                    source="contact-us" 
+                    source="contact-us"
                     py="40px"
                     bg={pages?.bg_form}
                   />

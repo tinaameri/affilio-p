@@ -5,10 +5,10 @@ import { useRouter } from 'next/router';
 import React from 'react';
 import { MetaSocial } from '@/components/seo/MetaSocial';
 
-export default function PostSeo({ post, seo, config }) {
+export default function PostSeo({ post, seo }) {
   const router = useRouter();
-  const localLogo = config?.logo?.header?.data?.attributes?.url;
-  const logo = IMAGES_BASE_UR + localLogo;
+  // const localLogo = config?.logo?.header?.data?.attributes?.url;
+  // const logo = IMAGES_BASE_UR + localLogo;
   return (
     <>
       {seo?.structuredData !== null && (

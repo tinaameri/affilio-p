@@ -43,7 +43,7 @@ export default function Post({
     data.push(i);
   }
   const localLogo = config?.logo?.header?.data?.attributes?.url;
-  const logo = IMAGES_BASE_UR + localLogo;  
+  const logo = IMAGES_BASE_UR + localLogo;
   const header = config?.top_header_blog;
   return (
     <>

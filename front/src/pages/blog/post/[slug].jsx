@@ -19,13 +19,9 @@ import { useMediaQuery } from '@mantine/hooks';
 import Link from 'next/link';
 //import { IconChevronLeft } from '@tabler/icons-react';
 import { IMAGES_BASE_UR } from '@/api/clinet';
-import { ArticleJsonLd, NextSeo } from 'next-seo';
-import { useRouter } from 'next/router';
-import Head from 'next/head';
 import DynamicPage from '@/components/DynamicPage';
 import { pages } from 'public/assets/contentJson';
 import BlogSection from '@/components/blog/BlogSection';
-import Seo from '@/components/seo/Seo';
 import PostSeo from '@/components/blog/PostSeo';
 
 export async function getStaticPaths() {
@@ -61,8 +57,6 @@ export async function getStaticProps({ params }) {
 }
 
 export default function Post({ post, allPosts, config }) {
-  const router = useRouter();
-
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
   // const largerLgScreen = useMediaQuery('(min-width: 75em)');
