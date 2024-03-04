@@ -5,6 +5,7 @@ import {
 } from '@/api/clinet';
 import { getCategories, requestPosts } from '@/api/query/blogPosts';
 import Posts from '@/components/blog/Posts';
+import { getTypeOfImage } from '@/components/seo/Meta';
 import { Box } from '@mantine/core';
 import { ArticleJsonLd, LogoJsonLd, NextSeo } from 'next-seo';
 
@@ -56,6 +57,7 @@ export default function Category({
   config,
 }) {
   const logo = config?.logo?.header?.data?.attributes?.url;
+  const typeOfImage = logo?.split('.').pop();
   const header = config?.top_header_blog;
 
   return (
@@ -97,7 +99,7 @@ export default function Category({
               width: 600,
               height: 800,
               alt: `${currentCategory} اخبار`,
-              type: 'image/png',
+              type: getTypeOfImage(typeOfImage),
             },
           ],
         }}

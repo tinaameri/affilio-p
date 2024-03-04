@@ -3,12 +3,13 @@ import { ArticleJsonLd, NextSeo } from 'next-seo';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import React from 'react';
-import { MetaSocial } from '@/components/seo/MetaSocial';
+import { MetaSocial, getTypeOfImage } from '@/components/seo/Meta';
 
 export default function PostSeo({ post, seo }) {
   const router = useRouter();
-  // const localLogo = config?.logo?.header?.data?.attributes?.url;
-  // const logo = IMAGES_BASE_UR + localLogo;
+  const postImageLocal = post?.featuredImage?.data?.attributes?.url;
+  const postImage = IMAGES_BASE_UR + postImageLocal;
+  const typeOfImage = postImageLocal?.split('.').pop();
   return (
     <>
       {seo?.structuredData !== null && (
@@ -26,7 +27,7 @@ export default function PostSeo({ post, seo }) {
         useAppDir={false}
         url={`${IMAGES_BASE_UR}${router?.asPath}`}
         title={post?.title}
-        images={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
+        images={postImage}
         datePublished={post?.publishedAt}
         dateModified={post?.date || post?.publishedAt}
         description={seo?.metaDescription}
@@ -38,7 +39,7 @@ export default function PostSeo({ post, seo }) {
         canonical={seo?.canonicalURL}
         images={[
           {
-            url: `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`,
+            url: postImage,
           },
         ]}
         additionalMetaTags={MetaSocial({ seo })}
@@ -58,11 +59,12 @@ export default function PostSeo({ post, seo }) {
           images: [
             {
               url:
-                seo === null
-                  ? `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`
+                seo === null || seo?.metaImage?.data === null
+                  ? postImage
                   : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
               width: 850,
               height: 450,
+              type: getTypeOfImage(typeOfImage),
               alt: post?.title,
             },
           ],

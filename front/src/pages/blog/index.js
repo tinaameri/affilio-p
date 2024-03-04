@@ -9,6 +9,7 @@ import {
 } from '@/api/clinet';
 import { requestPosts } from '@/api/query/blogPosts';
 import PostPagination from '@/components/blog/PostPagination';
+import { getTypeOfImage } from '@/components/seo/Meta';
 export async function getStaticProps() {
   const response = await requestPosts({});
   try {
@@ -45,6 +46,7 @@ export default function Post({
   const localLogo = config?.logo?.header?.data?.attributes?.url;
   const logo = IMAGES_BASE_UR + localLogo;
   const header = config?.top_header_blog;
+  const typeOfImage = localLogo.split('.').pop();
   return (
     <>
       <ArticleJsonLd
@@ -72,10 +74,10 @@ export default function Post({
           images: [
             {
               url: logo,
-              width: 600,
-              height: 800,
+              width: 200,
+              height: 100,
               alt: 'اخبار',
-              type: 'image/png',
+              type: getTypeOfImage(typeOfImage),
             },
           ],
         }}

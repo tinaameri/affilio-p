@@ -93,3 +93,20 @@ export function SameAsSocialLink({ config }) {
   const sameAsLinks = generateSameAsLinks(socialLinks);
   return sameAsLinks;
 }
+
+export function getTypeOfImage(type) {
+  switch (type) {
+    case 'png':
+      return 'image/png';
+    case 'jpg':
+      return 'image/jpg';
+    case 'jpeg':
+      return 'image/jpeg';
+    case 'svg':
+      return 'image/svg+xml';
+    case 'gif':
+      return 'image/gif';
+    default:
+      return null;
+  }
+}

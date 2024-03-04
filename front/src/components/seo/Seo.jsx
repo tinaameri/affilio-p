@@ -3,13 +3,18 @@ import { LocalBusinessJsonLd, LogoJsonLd, NextSeo } from 'next-seo';
 import Head from 'next/head';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import { useRouter } from 'next/router';
-import { MetaSocial, SameAsSocialLink } from '@/components/seo/MetaSocial';
+import {
+  MetaSocial,
+  SameAsSocialLink,
+  getTypeOfImage,
+} from '@/components/seo/Meta';
 
 export default function Seo({ seo, localHeroImage, config, metaTitle }) {
   const router = useRouter();
   const localLogo = config?.logo?.header?.data?.attributes?.url;
   const logo = IMAGES_BASE_UR + localLogo;
   const heroImage = IMAGES_BASE_UR + localHeroImage;
+  const typeOfImage = seo?.metaImage?.data?.attributes?.url.split('.').pop();
 
   return (
     <>
@@ -52,7 +57,7 @@ export default function Seo({ seo, localHeroImage, config, metaTitle }) {
                 width: 600,
                 height: 700,
                 alt: metaTitle,
-                type: 'image/png',
+                type: getTypeOfImage(typeOfImage),
               },
             ],
           }}
