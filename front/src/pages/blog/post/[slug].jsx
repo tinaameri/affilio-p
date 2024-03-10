@@ -121,10 +121,11 @@ export default function Post({ post, allPosts, config }) {
             </Text>
           </Flex>
           <Box
-            h={largerSmallScreen ? '420px' : '200px'}
+            h={largerSmallScreen ? '422px' : '200px'}
+
             sx={{
-              boxShadow: '-1px 1px 16px 2px rgba(27, 82, 176, 0.12)',
               borderRadius: '15px',
+              border:'1px solid #e6eaf1'
             }}
           >
             {post?.featuredImage?.data?.attributes?.url === undefined ? (

@@ -64,7 +64,7 @@ export default function Posts({
                     date={post?.attributes?.date}
                     img={post?.attributes?.featuredImage?.data?.attributes?.url}
                     categories={
-                      post?.attributes?.categories?.data[0]?.attributes
+                      post?.attributes?.categories?.data?.[0]?.attributes
                         ?.title || ''
                     }
                   />
@@ -72,7 +72,7 @@ export default function Posts({
               </Grid.Col>
             ))
           ) : (
-            posts?.slice(1)?.map((post) => (
+            posts?.slice(4)?.map((post) => (
               <Grid.Col
                 xs={12}
                 sm={10}

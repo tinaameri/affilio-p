@@ -128,6 +128,7 @@ export default function ThemeProvider(props) {
                     '#BCC9E2',
                     '#96A1B5',
                     '#44587B',
+                    '#e6eaf1',
                     '#44587B',
                     '#44587B',
                     '#44587B',
@@ -1183,7 +1184,7 @@ export default function ThemeProvider(props) {
                     img: {
                       width: '100%',
                       height: '400px',
-                      objectFit: 'contain',
+                      objectFit: 'cover',
                       borderRadius: '15px',
                       margin: '30px 0',
 
