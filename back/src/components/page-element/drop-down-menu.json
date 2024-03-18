@@ -11,10 +11,10 @@
       "repeatable": true,
       "component": "page-element.button"
     },
-    "MainButton": {
+    "login_button": {
       "type": "component",
       "repeatable": false,
-      "component": "page-element.button"
+      "component": "page-element.login-button"
     }
   }
 }

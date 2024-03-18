@@ -5,10 +5,11 @@ import { useMediaQuery } from '@mantine/hooks';
 //import Image from 'next/image';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import Markdown from '@/components/Markdown';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 //import { ModalWithReducer } from '@/context/ModalProvider';
 import classes from '@/components/heroSection/HeroSection.module.scss';
 import Bubble from '@/components/heroSection/Bubble';
+import DarkBubble from '@/components/heroSection/DarkBubble';
 import { useRouter } from 'next/router';
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
@@ -27,6 +28,7 @@ export default function HeroSection(props) {
     // pyContent,
     lottie,
     color,
+    type,
     // beforeSymbol,
     // afterSymbol,
   } = props;
@@ -83,7 +85,7 @@ export default function HeroSection(props) {
         bgFluid={bg}
         mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '80px' : '85px'}
         ptFluid="xl"
-        pbFluid={home ? '300px' : '50px'}
+        pbFluid={home ? '100px' : '50px'}
       >
         <Col span={12} lg={6} px="0">
           <Box className={classes.content}>
@@ -162,7 +164,7 @@ export default function HeroSection(props) {
           )}
         </Col>
       </Layout>
-      <Bubble />
+      {type === 'dark' ? <DarkBubble /> : <Bubble />}
     </>
   );
 }

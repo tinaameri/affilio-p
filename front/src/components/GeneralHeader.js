@@ -28,7 +28,7 @@ import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import NavItem from './NavItem';
 import Logo from '@/components/Logo';
 //import { content } from 'public/assets/contentJson';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import TopBanner from './TopBanner';
 
@@ -232,10 +232,8 @@ export default function GeneralHeader({
                   <Menu shadow="md" width={150} position="bottom">
                     <Menu.Target>
                       <ButtonComponent
-                        type={button?.MainButton?.type}
-                        href={button?.MainButton?.link}
-                        title={button?.MainButton?.title}
-                        targetBlank={button?.MainButton?.newPage}
+                        type={button?.login_button?.type}
+                        title={button?.login_button?.title}
                       />
                     </Menu.Target>
                     {button?.dropDownItem?.length > 0 && (
@@ -354,12 +352,32 @@ export default function GeneralHeader({
               pt="xl"
               px="md"
             >
-              <ButtonComponent
-                type={button?.MainButton?.type}
-                href={button?.MainButton?.link}
-                title={button?.MainButton?.title}
-                targetBlank={button?.MainButton?.newPage}
-              />
+              {button && (
+                <Group className={`${classes.hiddenDesktop} dropDownMenu`}>
+                  <Menu shadow="md" width={150} position="bottom">
+                    <Menu.Target>
+                      <ButtonComponent
+                        type={button?.login_button?.type}
+                        title={button?.login_button?.title}
+                      />
+                    </Menu.Target>
+                    {button?.dropDownItem?.length > 0 && (
+                      <Menu.Dropdown>
+                        {button?.dropDownItem?.map((item, index) => (
+                          <Menu.Item
+                            key={index}
+                            component="a"
+                            href={item?.link}
+                            target={item?.newPage}
+                          >
+                            {item?.title}
+                          </Menu.Item>
+                        ))}
+                      </Menu.Dropdown>
+                    )}
+                  </Menu>
+                </Group>
+              )}
             </Flex>
           </ScrollArea>
         </Drawer>

@@ -7,8 +7,9 @@ import { IMAGES_BASE_UR } from '@/api/clinet';
 import 'swiper/css/free-mode';
 import Heading from '@/components/Heading';
 //import { pages } from 'public/assets/contentJson';
-import Layout from './LayoutComponent';
+import Layout from '../LayoutComponent';
 import { useRouter } from 'next/router';
+import Bubble from '@/components/carousel/Bubble';
 
 export default function CustomersCarousel({
   customers,
@@ -70,7 +71,7 @@ export default function CustomersCarousel({
                   >
                     <img
                       height="auto"
-                      width="50%"
+                      width="70%"
                       loading="lazy"
                       //className="white-images"
                       alt={item?.attributes?.alt}
@@ -83,6 +84,7 @@ export default function CustomersCarousel({
           </Swiper>
         </Box>
       </Grid.Col>
+      {!home && <Bubble />}
     </Layout>
   );
 }

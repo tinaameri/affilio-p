@@ -33,7 +33,7 @@ export const content = {
 
     contact_number: {
       title: 'شماره تماس *',
-      validate: 'لطفا شماره همراه خود را وارد کنید',
+      validate: 'لطفا شماره همراه خود را با صفر وارد کنید',
     },
     industry: {
       title: 'صنعت',
@@ -229,7 +229,7 @@ export const pages = {
 
           contact_number: {
             title: 'شماره تماس',
-            validate: 'لطفا شماره همراه خود را وارد کنید',
+            validate: 'لطفا شماره همراه خود را همراه با صفر وارد کنید',
           },
           industry: {
             title: 'صنعت',

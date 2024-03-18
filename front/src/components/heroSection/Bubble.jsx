@@ -16,7 +16,7 @@ const useStyles = createStyles((theme) => ({
       top: '60%',
       backgroundColor: theme.colors.primary[0],
       opacity: '0.15',
-      right: '10%',
+      right: '5%',
     },
     '&:nth-of-type(2)': {
       width: '30px',
@@ -34,7 +34,7 @@ const useStyles = createStyles((theme) => ({
       height: '65px',
       top: '80%',
       backgroundColor: theme.colors.primary[0],
-      left: '8%',
+      left: '5%',
       opacity: '0.15',
     },
 

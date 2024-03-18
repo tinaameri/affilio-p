@@ -1,0 +1,44 @@
+.button{
+    font-size: 16px!important;
+    text-transform: uppercase;
+    position: relative;
+    overflow-y: hidden;
+    z-index: 1;
+    transition: 0.5s;
+}
+.span {
+    position: absolute;
+    width: 25%;
+    height: 100%;
+    transform: translateY(150%);
+    border-radius: 50%;
+    right: calc((var(--n) - 1) * 25%);
+    transition: 0.3s;
+    transition-delay: calc((var(--n) - 1) * 0.07s);
+    z-index: -1;
+
+}
+
+.button:hover {
+    font-size: 16px;
+}
+
+.button:hover .span {
+    transform: translateY(0) scale(4);
+}
+
+.span:nth-child(1) {
+    --n: 1;
+}
+
+.span:nth-child(2) {
+    --n: 2;
+}
+
+.span:nth-child(3) {
+    --n: 3;
+}
+
+.span:nth-child(4) {
+    --n: 4;
+}

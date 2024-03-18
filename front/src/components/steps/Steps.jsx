@@ -2,7 +2,7 @@ import { Container, SimpleGrid, Box } from '@mantine/core';
 import React from 'react';
 import { useMediaQuery } from '@mantine/hooks';
 import classes from './steps.module.scss';
-import ButtonComponent from '../Button';
+import ButtonComponent from '../button/Button';
 export default function Steps({ step, button }) {
   const midScreen = useMediaQuery('(max-width: 64em) and (min-width: 37.5em)');
 

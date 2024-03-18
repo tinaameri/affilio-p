@@ -59,7 +59,7 @@ export default function AccordionFooter({ links, trust, logo, newsletter }) {
   const { classes } = useStyles();
 
   return (
-    <Box bg={pages?.blue_gradient_bg} py="45px" mih="480px">
+    <Box bg={pages?.blue_gradient_bg} py="45px" mih="480px" px="xl">
       <Container size="xl">
         <Logo position="footer" logo={logo} />
         <Box bg="primary.1">

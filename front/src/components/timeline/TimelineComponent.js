@@ -3,7 +3,7 @@ import { Text, Grid, Box, Image } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import Heading from '@/components/Heading';
 //import Image from 'next/image';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from '@mantine/hooks';
 import { IMAGES_BASE_UR } from '@/api/clinet';

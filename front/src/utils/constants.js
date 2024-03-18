@@ -25,7 +25,7 @@ export const CARD_BACKGROUNDS = {
 export const VERTICAL_CARD_BACKGROUNDS = {
   dark: 'url("/assets/images/top-right-blue.png") no-repeat left top,url("/assets/images/bottom-left-blue.png") no-repeat right bottom,radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',
   blur: `url(${IMAGES}/bg/bg-blur-card.svg) top/cover no-repeat,#F2F6FE`,
-  blurWhiteBg: `url(${IMAGES}/bg/topLeftBlue-rightOrange.svg) 0 42%/cover no-repeat`,
+  blurWhiteBg: `url("/assets/images/bg/bg-blur-caroucel.png") 0px 11px/100% no-repeat`,
 };
 export const BACKGROUNDS = {
   darkCircle:
@@ -35,7 +35,7 @@ export const BACKGROUNDS = {
 export const COLOR = {
   green: '#F4FBEC',
   white: '#FDFDFD',
-  blue: '#DCEAFF',
+  blue: 'primary.6',
 };
 export const INFO_COLOR = {
   white: '#FFF',

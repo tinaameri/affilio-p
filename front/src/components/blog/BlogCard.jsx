@@ -50,7 +50,7 @@ export default function BlogCard(props) {
         radius="20px"
         mt="md"
         onClick={() => toggleLoader()}
-        shadow="-10px 10px 25px 0px rgba(27, 82, 176, 0.12)"
+        shadow="10px 10px 25px 0px rgba(27, 82, 176, 0.12)"
         sx={(theme) => ({
           border: `1px solid ${theme.colors.gray[0]}`,
           borderRadius: '15px',

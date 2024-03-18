@@ -55,7 +55,7 @@ export default function ThemeProvider(props) {
                     '#F2F6FE',
                     'linear-gradient(180deg, #2C6CF6 100%, #255ACC 100%)',
                     '#ffffff',
-                    '#ffffff',
+                    '#EAEEF6',
                     '#ffffff',
                   ],
                   // 'secondary': ['0-main', '1-dark-hover', '2-light2',   '3-deep light',   '4-light' , '5-contrastText' , '6-text', '7-bg', ''],
@@ -78,7 +78,7 @@ export default function ThemeProvider(props) {
                     '#0a66c2',
                     '#ED3976',
                     '#00C6BB',
-                    '#ff9800',
+                    '#FF7346',
                     '#FFD200',
                     '#FFD200',
                     '#FFD200',
@@ -200,7 +200,7 @@ export default function ThemeProvider(props) {
                             fontSize: '24px',
                           },
                           '&:is(h5)': {
-                            fontSize: '20px',
+                            fontSize: '21px',
                           },
                           '&:is(h6)': {
                             fontSize: '18px',
@@ -422,7 +422,7 @@ export default function ThemeProvider(props) {
                     border: 'none',
                     borderRadius: '50px',
                     backgroundColor: theme.colors.primary[0],
-                    fontWeight: 700,
+                    fontWeight: 800,
                     fontFamily: 'Yekan Bakh',
                     cursor: 'pointer',
                     padding: '12px 24px',
@@ -435,44 +435,8 @@ export default function ThemeProvider(props) {
                       background: 'transparent',
                       border: `1px solid ${theme.colors.gray[1]}`,
                       color: theme.colors.primary[3],
-                    },
-                  },
-                  '.mantine-rtl-Burger-root': {
-                    height: '40px',
-                    width: '40px',
-                    //padding: '0 1.875rem',
-                    borderRadius: '10px!important',
-                    fontSize: '16px',
-                    fontWeight: '700',
-                    border: '1px solid #000 !important',
-                    top: '0',
-                    right: '0',
-                    transition: 'all .15s linear 0s',
-                    position: 'relative',
-                    display: 'inline-block',
-                    backgroundColor: 'white',
-
-                    color: theme.colors.primary[4],
-
-                    boxShadow: `-4px 4px 0 ${theme.colors.primary[4]}`,
-                    '&:hover': {
-                      top: ' 3px',
-                      left: '-3px',
-                      boxShadow: `0px 0px 0 ${theme.colors.primary[4]}`,
-                      backgroundColor: theme.colors.primary[0],
-                      color: theme.colors.primary[4],
-                      '&::after': {
-                        top: '1px',
-                        right: '-2px',
-                        width: '4px',
-                        height: '4px',
-                      },
-
-                      '&::before': {
-                        bottom: '-2px',
-                        left: '1px',
-                        width: '4px',
-                        height: '4px',
+                      '&:hover': {
+                        border: `1px solid ${theme.colors.secondary[1]}`,
                       },
                     },
                   },
@@ -542,9 +506,14 @@ export default function ThemeProvider(props) {
                     cursor: 'pointer',
                     borderRadius: '10px',
                     padding: '8px',
+                    a: {
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    },
                     img: {
                       height: '100%',
-                      width: '100%',
+                      width: '80%!important',
                     },
                   },
 
@@ -630,6 +599,9 @@ export default function ThemeProvider(props) {
                   h1: {
                     fontWeight: 'bold',
                   },
+                  h5: {
+                    fontSize: '20px',
+                  },
                   h6: {
                     fontSize: '18px',
                   },
@@ -641,6 +613,9 @@ export default function ThemeProvider(props) {
                     h4: {
                       fontSize: '18px',
                     },
+                    h5: {
+                      fontSize: '20px',
+                    },
                   },
                   [theme.fn.largerThan('md')]: {
                     'h1,h2': {
@@ -651,6 +626,9 @@ export default function ThemeProvider(props) {
                       fontSize: '36px',
                     },
                     h4: {
+                      fontSize: '20px',
+                    },
+                    h5: {
                       fontSize: '20px',
                     },
                   },
@@ -668,7 +646,7 @@ export default function ThemeProvider(props) {
                       fontSize: '24px',
                     },
                     h5: {
-                      fontSize: '20px',
+                      fontSize: '21px',
                     },
                     h6: {
                       fontSize: '18px',
@@ -692,8 +670,8 @@ export default function ThemeProvider(props) {
                   '.dropDownMenu': {
                     position: 'relative',
                     '.mantine-rtl-Menu-dropdown': {
-                      top: '60px!important',
-                      left: '-6px!important',
+                      top: '67px!important',
+                      left: '13px!important',
                     },
                   },
 
@@ -966,7 +944,7 @@ export default function ThemeProvider(props) {
 
                       height: '50px',
                       border: '1px solid #BCC9E2',
-                      borderRadius: '10px',
+                      borderRadius: '15px',
                     },
                   },
 
@@ -1020,7 +998,7 @@ export default function ThemeProvider(props) {
                     },
                   },
 
-                  'cursor-pointer': {
+                  '.cursor-pointer': {
                     cursor: 'pointer!important',
                   },
                   '.mantine-rtl-1avyp1d': {
@@ -1105,16 +1083,20 @@ export default function ThemeProvider(props) {
                     border: `1px solid ${theme.colors.primary[2]}`,
                   },
                   '.border-radius-gray': {
-                    border: `1px solid ${theme.colors.gray[2]}`,
+                    border: `1px solid ${theme.colors.gray[1]}`,
                     borderRadius: '18px',
+                    '.mantine-rtl-Button-label': {
+                      display: 'contents',
+                    },
                   },
                   '.search-input': {
                     svg: {
                       color: theme.colors.secondary[0],
                       transform: 'rotate(90deg)',
                     },
+
                     input: {
-                      width: '128%',
+                      width: '124%',
                       borderRadius: '18px',
 
                       '&::placeholder': {
@@ -1122,6 +1104,7 @@ export default function ThemeProvider(props) {
                       },
                       '&:focus': {
                         borderRadius: '18px',
+                        background: 'transparent',
                       },
                     },
                   },
@@ -1175,7 +1158,7 @@ export default function ThemeProvider(props) {
                       height: '30px',
                       width: '34px',
                       right: 'calc(50% - 14.5px)',
-                      top: '60%',
+                      top: '110%',
                     },
                   },
                   '.article-post': {

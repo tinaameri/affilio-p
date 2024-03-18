@@ -1,12 +1,4 @@
-import {
-  Text,
-  Title,
-  Box,
-  Grid,
-  Flex,
-  createStyles,
-  Image,
-} from '@mantine/core';
+import { Text, Title, Box, Grid, Flex, createStyles } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 
 import Layout from '@/components/LayoutComponent';
@@ -17,7 +9,7 @@ import Fade from 'react-reveal/Fade';
 import Markdown from '@/components/Markdown';
 //import { useThemeContext } from '@/context/theme';
 import Heading from '@/components/Heading';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import Bubble from './BubbleCard';
 import { useEffect, useState } from 'react';
@@ -45,15 +37,10 @@ export function CardItem(props) {
 
     btns,
 
-    sx,
     lottie,
 
     topTitle,
 
-    height,
-    pt,
-    pb,
-    mt,
     contentAlign,
     plContent,
     prContent,
@@ -101,90 +88,83 @@ export function CardItem(props) {
   }, [src]);
 
   return (
-    <Box
-      bg={bgSection}
-      sx={sx}
-      h={height}
-      mt={mt}
-      pt={pt}
-      pb={pb}
-      //className="cover-bottom"
-    >
-      <Fade top distance="10%" duration={1000}>
-        <Layout pt="45px" pb="70px" className="flex-align-center">
-          {heading_title && (
-            <Heading title={heading_title} description={heading_description} />
-          )}
+    <Fade top distance="10%" duration={1000}>
+      <Layout
+        bgFluid={bgSection}
+        //pt="45px"
+        fluid
+        pb="30px"
+        className="flex-align-center"
+      >
+        {heading_title && (
+          <Heading title={heading_title} description={heading_description} />
+        )}
 
-          <Grid.Col
-            //order={mobileOrder ?? (largerMidScreen ? order : 0)}
-            orderXs={0}
-            orderLg={order}
-            xs={12}
-            md={8}
-            lg={6}
-            mx="auto"
-            //    offsetSm={btns?.length < 2 ? 0 : 2}
-            //     sm={btns?.length < 2 ? 12 : 8}
-            //      offsetMd={btns?.length < 2 && 2}
-            //       md={btns?.length < 2 && 8}
-            //        offsetLg={0}
-            //         lg={btns?.length < 2 ? 6 : 5}
-            //          xl={btns?.length < 2 ? 6 : 5}
-          >
-            {media && lottie === true ? (
-              <Box pos="relative" h="460px" w="100%">
-                <DotLottiePlayer
-                  autoplay
-                  loop
-                  mode="normal"
+        <Grid.Col
+          //order={mobileOrder ?? (largerMidScreen ? order : 0)}
+          orderXs={0}
+          orderLg={order}
+          xs={12}
+          md={8}
+          lg={6}
+          mx="auto"
+          //    offsetSm={btns?.length < 2 ? 0 : 2}
+          //     sm={btns?.length < 2 ? 12 : 8}
+          //      offsetMd={btns?.length < 2 && 2}
+          //       md={btns?.length < 2 && 8}
+          //        offsetLg={0}
+          //         lg={btns?.length < 2 ? 6 : 5}
+          //          xl={btns?.length < 2 ? 6 : 5}
+        >
+          {media && lottie === true ? (
+            <Box pos="relative" h="460px" w="100%">
+              <DotLottiePlayer
+                autoplay
+                loop
+                mode="normal"
+                src={media}
+                style={{ height: '100%', width: '100%', zIndex: '999' }}
+              />
+            </Box>
+          ) : (
+            <Box pos="relative" mx="auto" className="responsive-img">
+              <figure>
+                <img
+                  width="100%"
+                  height="auto"
+                  loading="lazy"
+                  //layout="fill"
+                  //objectFit="contain"
                   src={media}
-                  style={{ height: '100%', width: '100%', zIndex: '999' }}
+                  alt={title}
                 />
-              </Box>
-            ) : (
-              <Box pos="relative" mx="auto" className="responsive-img">
-                <figure>
-                  <img
-                    width="100%"
-                    height="auto"
-                    loading="lazy"
-                    //layout="fill"
-                    //objectFit="contain"
-                    src={media}
-                    alt={title}
-                  />
-                </figure>
-              </Box>
+              </figure>
+            </Box>
+          )}
+        </Grid.Col>
+
+        <Grid.Col
+          xs={12}
+          sm={12}
+          md={12}
+          //lg={btns?.length < 2 ? 6 : 7}
+          lg={6}
+          pt="xl"
+          sx={{ alignSelf: 'center' }}
+        >
+          <Box pl={plContent} pr={prContent} ta={smallerScreen && contentAlign}>
+            {topTitle && (
+              <Text mb="lg" component="span" fw="400">
+                {topTitle}
+              </Text>
             )}
-          </Grid.Col>
+            {number && (
+              <Text component="span" className={classes.box} mb="xl">
+                {number}
+              </Text>
+            )}
 
-          <Grid.Col
-            xs={12}
-            sm={12}
-            md={12}
-            //lg={btns?.length < 2 ? 6 : 7}
-            lg={6}
-            pt="xl"
-            sx={{ alignSelf: 'center' }}
-          >
-            <Box
-              pl={plContent}
-              pr={prContent}
-              ta={smallerScreen && contentAlign}
-            >
-              {topTitle && (
-                <Text mb="lg" component="span" fw="400">
-                  {topTitle}
-                </Text>
-              )}
-              {number && (
-                <Text component="span" className={classes.box} mb="xl">
-                  {number}
-                </Text>
-              )}
-
-              {/* {type === 'multi-title' ?     title.map((item,index)=>(
+            {/* {type === 'multi-title' ?     title.map((item,index)=>(
                         item.map((i)=>(          <>
                             {title && <Text> 
                           <Markdown text={item?.title} />
@@ -205,131 +185,122 @@ export function CardItem(props) {
                                 <Markdown text={description} />
                             </Text></>} */}
 
-              {multiText?.map((item, index) => (
-                <>
-                  <Box key={index}>
-                    <Flex align={'center'}>
-                      <Image
-                        src="/assets/images/heading.svg"
-                        width={30}
-                        mr="md"
-                        alt="heading"
-                      />
-                      <Title
-                        order={
-                          3 > multiText?.length > 1
-                            ? 4
-                            : multiText?.length > 2
-                              ? 5
-                              : 3
-                        }
-                        mt="md"
-                        fw="800"
-                        color="primary.4"
-                      >
-                        {item?.title}
-                      </Title>
-                    </Flex>
-
-                    <Text
-                      py="10px"
-                      mt="40px"
-                      fz={largerSmallScreen ? '18px' : '16px'}
-                      color="primary.3"
-                    >
-                      <Markdown text={item?.description} />
-                    </Text>
-                  </Box>
-                </>
-              ))}
-
+            {multiText?.map((item, index) => (
               <>
-                {title && (
-                  <Text>
-                    <Markdown text={title} />
+                <Box key={index}>
+                  <Title
+                    order={
+                      3 > multiText?.length > 1
+                        ? 4
+                        : multiText?.length > 2
+                          ? 5
+                          : 3
+                    }
+                    mt="md"
+                    fw="800"
+                    color="primary.4"
+                  >
+                    {item?.title}
+                  </Title>
+
+                  <Text
+                    py="10px"
+                    mt="40px"
+                    fz={largerSmallScreen ? '18px' : '16px'}
+                    color="primary.3"
+                  >
+                    <Markdown text={item?.description} />
                   </Text>
-                )}
-
-                <Text py="16px" fz={largerSmallScreen ? '18px' : '16px'}>
-                  <Markdown text={description} />
-                </Text>
+                </Box>
               </>
+            ))}
 
-              {btns && (
-                <Flex
-                  h={
-                    btns?.length === 0
-                      ? '0'
-                      : btns?.length < 2
-                        ? 60
-                        : smallerScreen
-                          ? 140
-                          : 132
-                  }
-                  w="100%"
-                  gap="sm"
-                  justify={(smallerScreen && contentAlign) ?? 'flex-start'}
-                  //align="center"
-                  //direction="column"
-                  wrap="wrap"
-                  mt="md"
-                >
-                  {
-                    //     btns?.map((button, index) => (
-                    //         <>
-                    //             {/* <Button  component='a' display={btns?.array < 1  && 'none'} sx={{ width: `${btns?.length < 2 ? '187px' : '245px'}` }} p="11px 26px" size={btns?.length < 2 ? '187px' : '240px'}  color={btnColor} href={button?.href} variant='outline' className={classes.button} rightIcon={btns?.length < 2 && <IconArrowRight size="23px" />}>
-                    //    {button?.title}
-                    //  </Button>  */}
-                    //             <Button
-                    //                 onClick={() => handleClick(button?.value)}
-                    //                 h={btns?.length > 2 ? '39px' : '50px'}
-                    //                 key={index}
-                    //                 px={btns?.length > 2 && '0!important'}
-                    //                 //component={Link}
-                    //                 // component={btns?.length > 2 ? 'span' : 'a'}
-                    //                 display={btns?.array < 1 && 'none'}
-                    //                 sx={{
-                    //                     // hover:{backgroundColor: hoverBackgroundColor,borderColor:btnColor},
-                    //                     cursor: 'pointer',
-                    //                     // cursor: btns?.length > 2 ? 'default' : 'pointer',
-                    //                     width: largerMidScreen ? `${btns?.length < 2 ? '187px' : '240px'}` : largerSmallScreen ? `${btns?.length < 2 ? '160px' : '180px'}` : `${btns?.length < 2 ? '144px' : '180px'}`
-                    //                 }}
-                    //                 size={btns?.length < 2 ? '187px' : '240px'}
-                    //                 color={btnColor}
-                    //                 bg={btnBg}
-                    //                 variant={variant}
-                    //                 className={className}
-                    //                 //  variant={btns?.length > 2 ? 'subtle' : 'outline'}
-                    //                 rightIcon={btnIcon ?? (btns?.length < 2 && <IconArrowLeft size="23px" />)}>
-                    //                 {/* rightIcon={btns?.length < 2 && <IconArrowRight size="23px" />}> */}
-                    //                 {/* {btns?.length > 2 && (<Text component='span' pr='sm'>&#8226;</Text>)} */}
-                    //                 <Link href={button?.href}>
-                    //                     <a target={button?.targetBlank === true ? '_blank' : '_self'} aria-label={button?.title}>
-                    //                         {button?.title}
-                    //                     </a>
-                    //                 </Link>
-                    //             </Button>
-                    //         </>
-                    //     ))
-                  }
-
-                  {btns?.map((button, index) => (
-                    <ButtonComponent
-                      type={button?.type}
-                      title={button?.title}
-                      targetBlank={button?.newPage}
-                      href={button?.link}
-                      key={index}
-                    />
-                  ))}
-                </Flex>
+            <>
+              {title && (
+                <Text>
+                  <Markdown text={title} />
+                </Text>
               )}
-            </Box>
-          </Grid.Col>
-          <Bubble />
-        </Layout>
-      </Fade>
-    </Box>
+
+              <Text py="16px" fz={largerSmallScreen ? '18px' : '16px'}>
+                <Markdown text={description} />
+              </Text>
+            </>
+
+            {btns && (
+              <Flex
+                h={
+                  btns?.length === 0
+                    ? '0'
+                    : btns?.length < 2
+                      ? 60
+                      : smallerScreen
+                        ? 140
+                        : 132
+                }
+                w="100%"
+                gap="sm"
+                justify={(smallerScreen && contentAlign) ?? 'flex-start'}
+                //align="center"
+                //direction="column"
+                wrap="wrap"
+                mt="md"
+              >
+                {
+                  //     btns?.map((button, index) => (
+                  //         <>
+                  //             {/* <Button  component='a' display={btns?.array < 1  && 'none'} sx={{ width: `${btns?.length < 2 ? '187px' : '245px'}` }} p="11px 26px" size={btns?.length < 2 ? '187px' : '240px'}  color={btnColor} href={button?.href} variant='outline' className={classes.button} rightIcon={btns?.length < 2 && <IconArrowRight size="23px" />}>
+                  //    {button?.title}
+                  //  </Button>  */}
+                  //             <Button
+                  //                 onClick={() => handleClick(button?.value)}
+                  //                 h={btns?.length > 2 ? '39px' : '50px'}
+                  //                 key={index}
+                  //                 px={btns?.length > 2 && '0!important'}
+                  //                 //component={Link}
+                  //                 // component={btns?.length > 2 ? 'span' : 'a'}
+                  //                 display={btns?.array < 1 && 'none'}
+                  //                 sx={{
+                  //                     // hover:{backgroundColor: hoverBackgroundColor,borderColor:btnColor},
+                  //                     cursor: 'pointer',
+                  //                     // cursor: btns?.length > 2 ? 'default' : 'pointer',
+                  //                     width: largerMidScreen ? `${btns?.length < 2 ? '187px' : '240px'}` : largerSmallScreen ? `${btns?.length < 2 ? '160px' : '180px'}` : `${btns?.length < 2 ? '144px' : '180px'}`
+                  //                 }}
+                  //                 size={btns?.length < 2 ? '187px' : '240px'}
+                  //                 color={btnColor}
+                  //                 bg={btnBg}
+                  //                 variant={variant}
+                  //                 className={className}
+                  //                 //  variant={btns?.length > 2 ? 'subtle' : 'outline'}
+                  //                 rightIcon={btnIcon ?? (btns?.length < 2 && <IconArrowLeft size="23px" />)}>
+                  //                 {/* rightIcon={btns?.length < 2 && <IconArrowRight size="23px" />}> */}
+                  //                 {/* {btns?.length > 2 && (<Text component='span' pr='sm'>&#8226;</Text>)} */}
+                  //                 <Link href={button?.href}>
+                  //                     <a target={button?.targetBlank === true ? '_blank' : '_self'} aria-label={button?.title}>
+                  //                         {button?.title}
+                  //                     </a>
+                  //                 </Link>
+                  //             </Button>
+                  //         </>
+                  //     ))
+                }
+
+                {btns?.map((button, index) => (
+                  <ButtonComponent
+                    type={button?.type}
+                    title={button?.title}
+                    targetBlank={button?.newPage}
+                    href={button?.link}
+                    key={index}
+                  />
+                ))}
+              </Flex>
+            )}
+          </Box>
+        </Grid.Col>
+        <Bubble />
+      </Layout>
+    </Fade>
   );
 }
 

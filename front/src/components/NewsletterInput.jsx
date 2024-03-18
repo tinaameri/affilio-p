@@ -2,7 +2,7 @@ import { Box, Text, TextInput } from '@mantine/core';
 import React, { useState } from 'react';
 import { useForm } from '@mantine/form';
 import { pages } from 'public/assets/contentJson';
-import ButtonComponent from './Button';
+import ButtonComponent from './button/Button';
 
 export default function NewsletterInput({ source, newsletter }) {
   const [send, setSend] = useState(false);

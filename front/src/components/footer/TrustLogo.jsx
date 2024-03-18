@@ -7,7 +7,7 @@ export default function TrustLogo({ items }) {
   return (
     <Box>
       <Flex
-        mt="xl"
+        mt="lg"
         justify={smallerSmallScreen ? 'center' : 'flex-start'}
         w={smallerSmallScreen ? '100%' : '90%'}
         wrap="wrap"
@@ -16,11 +16,11 @@ export default function TrustLogo({ items }) {
           <Center
             key={idx}
             bg="white"
-            w="105px"
-            h="85px"
+            w="83px"
+            h="64px"
             className="trust-logo"
             mr="10px"
-            mb="xl"
+            mb="sm"
             dangerouslySetInnerHTML={{ __html: logo?.html }}
           ></Center>
         ))}

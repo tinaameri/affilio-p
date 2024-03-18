@@ -41,10 +41,10 @@ export default function ContactInfo({ content }) {
         >
           <Fade right>
             <>
-              <Text component="p" fw="900" fz="lg" mt="xl">
+              <Text c="primary.4" component="p" fw="900" fz="lg" mt="xl">
                 {content?.info_description}
               </Text>
-              <Box my="40px">
+              <Box my="40px" c="primary.4">
                 {content?.info?.map((item, index) => (
                   <>
                     {/* {item?.map((info, index) => (
@@ -57,7 +57,7 @@ export default function ContactInfo({ content }) {
 
                       <Box>
                         <Flex align="start" key={index} mt="xs">
-                          <Text mr="8px" fw="700" fz="md">
+                          <Text mr="8px" fw="700" fz="md" c="primary.4">
                             {item?.title}:
                           </Text>
                           {/* <Link passHref prefetch={false} > */}
@@ -68,6 +68,7 @@ export default function ContactInfo({ content }) {
                             target="_blank"
                             title={item?.info}
                             href={item?.link}
+                            c="primary.4"
                           >
                             {item?.info}
                           </Text>
@@ -78,10 +79,10 @@ export default function ContactInfo({ content }) {
                   </>
                 ))}
               </Box>
-              <Text component="strong" fz="lg" fw="900">
+              <Text component="strong" c="primary.4" fz="lg" fw="900">
                 {content?.social_title}
               </Text>
-              <Text component="p" fw="400" mt="xs" mb="xs">
+              <Text component="p" c="primary.4" fw="400" mt="xs" mb="xs">
                 {content?.social_description}
               </Text>
               <Social social={content?.social_media} position="page" />

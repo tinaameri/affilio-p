@@ -52,9 +52,9 @@ const CounterAnimation = ({ content }) => {
 
               <Text
                 component="p"
-                fw="800"
+                fw="500"
                 fz="sm"
-                c={home ? 'primary.6' : 'primary.4'}
+                c={home ? 'white' : 'primary.4'}
                 pr="xl"
               >
                 {item?.title}
@@ -62,7 +62,7 @@ const CounterAnimation = ({ content }) => {
             </Box>
           </Grid.Col>
         ))}
-        <Bubble />
+        {home && <Bubble />}
       </Layout>
     </>
   );

@@ -17,7 +17,7 @@ import { useContext, useEffect } from 'react';
 import { IconChevronDown } from '@tabler/icons-react';
 import { useDisclosure } from '@mantine/hooks';
 import { IconCheck, IconX } from '@tabler/icons-react';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 
 export default function GDPR({ content }) {

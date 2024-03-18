@@ -18,7 +18,7 @@ import 'react-phone-input-2/lib/style.css';
 //import { Fade } from 'react-reveal';
 // import { IconArrowLeft } from '@tabler/icons-react';
 import { IMaskInput } from 'react-imask';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 //import Markdown from '@/components/Markdown';
 import Heading from './Heading';
 
@@ -26,10 +26,10 @@ import Heading from './Heading';
 
 const convertNumbers2English = function (string) {
   return string
-    .replace(/[\u0660-\u0669]/g, function (c) {
+    ?.replace(/[\u0660-\u0669]/g, function (c) {
       return c.charCodeAt(0) - 0x0660;
     })
-    .replace(/[\u06f0-\u06f9]/g, function (c) {
+    ?.replace(/[\u06f0-\u06f9]/g, function (c) {
       return c.charCodeAt(0) - 0x06f0;
     });
 };
@@ -44,10 +44,8 @@ export default function RequestDemo({
   form_description,
 }) {
   const { dispatch } = useContext(ModalWithReducer);
-  //const [notif, setNotif] = useState(null);
 
   const id = useId();
-  //const demo = content.section_request_demo;
 
   const form = useForm({
     initialValues: {
@@ -67,7 +65,6 @@ export default function RequestDemo({
 
       //validateInputOnChange: true,
     },
-    // functions will be used to validate values at corresponding key
     validate: {
       fullName: (value) =>
         value.length < 2 ? `${demo?.full_name?.validate}` : null,
@@ -98,8 +95,8 @@ export default function RequestDemo({
         return null;
       },
       contactNumber: (value) => {
-        return value.length !== 11 ||
-          convertNumbers2English(value).match(/[^$,.\d]/)
+        return value?.length !== 11 ||
+          convertNumbers2English(value)?.match(/[^$,.\d]/)
           ? demo?.contact_number?.validate
           : null;
       },
@@ -107,34 +104,24 @@ export default function RequestDemo({
     },
   });
 
-  //const smallerScreen = useMediaQuery('(max-width: 600px)');
-
   const handleSubmit = (values) => {
-    const userId = convertNumbers2English(values.contactNumber).replace(0, '');
+    //values.preventDefault();
+    console.log('handle', values?.fullName);
+    const userId = convertNumbers2English(values?.contactNumber)?.replace(
+      0,
+      '',
+    );
     const userDetails = {
       userId: userId,
-      // firstName: values.firstName,
-      // lastName: values.lastName,
-      fullName: values.fullName,
-      email: values.companyEmail,
+      fullName: values?.fullName,
+      email: values?.companyEmail,
       phone: `+98${userId}`,
-      message: values.message,
-
-      //country: values.country,
-      //company: values.companyName,
-      // smsOptIn: values.agree,
-      // emailOptIn: values.agree,
-      // pushOptIn: values.agree,
-      // webPushOptIn: values.agree,
+      message: values?.message,
       attributes: {
-        //monthlyActiveUser: values.monthlyActiveUser,
-        //industry: values.industry,
-        //jobTitle: values.jobTitle,
-        //hearAbout: values.hearAbout,
         affilio: true,
       },
     };
-
+    console.log('userDetails', values?.fullName, userDetails);
     window?.Intk('login', userDetails);
     window?.Intk('sendEvent', {
       eventName: 'contactUs-message',
@@ -159,16 +146,19 @@ export default function RequestDemo({
         },
       }}
     >
-      {/* <Image src="/assets/images/Bubble-Demo.svg" alt='bubble-usermost' display={displayBg} width={258} height={687} pos='absolute' right='0' bottom='0px' /> */}
       <Layout py={pLayout}>
         <Heading title={form_title} description={form_description} />
         <Grid.Col xs={12}>
           <Box pos="relative" className="contact-form">
             <form
               //onSubmit={form.onSubmit(handleSubmit)}
+              //onSubmit={handleSubmit}
+              //onSubmit={form.onSubmit(handleSubmit)}
               onSubmit={(e) => {
+                console.log('test');
                 e.preventDefault();
-                form.validate();
+                //form.onSubmit();
+                form.onSubmit();
                 //console.log(form.validate.'form.validate')
                 // form.onSubmit((values)=>(values))
                 //console.log('original values', form.values);
@@ -183,42 +173,8 @@ export default function RequestDemo({
                     {...form.getInputProps('fullName')}
                     withAsterisk
                   />
-                  {/* <TextInput
-                    mb="xl"
-                    label={demo?.first_name?.title}
-                    {...form.getInputProps('firstName')}
-                    withAsterisk
-                  />
-                  <TextInput
-                    mb="xl"
-                    label={demo?.last_name?.title}
-                    {...form.getInputProps('lastName')}
-                    withAsterisk
-                  /> */}
-                  {/* <TextInput
-                    mb="xl"
-                    label={demo?.job_title?.title}
-                    {...form.getInputProps('jobTitle')}
-                    withAsterisk
-                  />
-                  <TextInput
-                    mb="xl"
-                    label={demo?.company_name?.title}
-                    {...form.getInputProps('companyName')}
-                    withAsterisk
-                  /> */}
                 </Grid.Col>
                 <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
-                  {/* <NumberInput
-                                        mb='xl'
-                                        label="Contact Number"
-                                        placeholder=""
-                                        withAsterisk
-                                        // min={5}
-                                        // max={15}
-                                        {...form.getInputProps('contactNumber')}
-
-                                    /> */}
                   <Input.Wrapper
                     id={id}
                     label={demo?.contact_number?.title}
@@ -228,48 +184,13 @@ export default function RequestDemo({
                     <Input
                       dir="ltr"
                       component={IMaskInput}
-                      mask="{\0}**********"
+                      mask="***********"
+                      //mask="{\0}**********"
                       skipInvalid={false}
                       {...form.getInputProps('contactNumber')}
                       id={id}
                     />
-                    {/* <PhoneInput
-                                            onChange={(value) => setNumber("contactNumber", value)}
-                                            name="contactNumber"
-                                            specialLabel={""}
-                                            value={number}
-                                            country={"ca"}
-                                            {...form.getInputProps('contactNumber')}
-
-                                            required
-
-                                        /> */}
                   </Input.Wrapper>
-                  {/* <Select
-                    mt="xl"
-                    data={demo?.industry?.option}
-                    label={demo?.industry?.title}
-                    defaultValue="E-commerce"
-                    {...form.getInputProps('industry')}
-                    withAsterisk
-                    placeholder={demo?.dropdown?.placeholder}
-                  /> */}
-                  {/* <Select
-                                        mt="xl"
-                                        data={options}
-                                        label={demo.country}
-                                        searchable
-                                        {...form.getInputProps('country')}
-
-                                    /> */}
-                  {/* <Select
-                    mt="xl"
-                    data={demo?.active_user?.option}
-                    label={demo?.active_user?.title}
-                    defaultValue="Up Top 10k"
-                    {...form.getInputProps('monthlyActiveUser')}
-                    placeholder={demo?.dropdown?.placeholder}
-                  /> */}
                 </Grid.Col>
                 <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   <TextInput
@@ -291,22 +212,8 @@ export default function RequestDemo({
                     placeholder={demo?.message?.placeholder}
                     {...form.getInputProps('message')}
                   />
-                  {/* <Select
-                    px="0"
-                    data={demo?.hear_about?.option}
-                    label={demo?.hear_about?.title}
-                    {...form.getInputProps('hearAbout')}
-                    placeholder={demo?.dropdown?.placeholder}
-                  /> */}
                 </Grid.Col>
-                {/* <Grid.Col xs={12} my='32px'>
-                                    <Checkbox
-                                        label={demo?.agree}
-                                        // checked={checked} onChange={(event) => setChecked(event.currentTarget.checked)}
-                                        {...form.getInputProps('agree', { type: 'checkbox' })}
 
-                                    />
-                                </Grid.Col> */}
                 <Grid.Col xs={12} py="30px" align="center">
                   <ButtonComponent
                     className="cursor-pointer"
@@ -319,9 +226,6 @@ export default function RequestDemo({
             </form>
           </Box>
         </Grid.Col>
-        {/* {notif && <Notification icon={<IconCheck size="1.1rem" />} color="teal" title="Teal notification">
-                    This is teal notification with icon
-                </Notification>} */}
       </Layout>
     </Box>
   );

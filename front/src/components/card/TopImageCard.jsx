@@ -3,7 +3,7 @@ import Layout from '@/components/LayoutComponent';
 import { Text, Title, Grid, Flex, Box } from '@mantine/core';
 import { Fade } from 'react-reveal';
 import { IMAGES_BASE_UR } from '@/api/clinet';
-import ButtonComponent from '../Button';
+import ButtonComponent from '../button/Button';
 import Heading from '../Heading';
 import Bubble from './Bubble';
 import classes from '@/components/card/card.module.scss';
@@ -23,6 +23,7 @@ export default function TopImageCard(props) {
     three_column,
     text_color,
     step_number,
+    description_color,
   } = props;
   const [media, setMedia] = useState(src);
 
@@ -43,7 +44,7 @@ export default function TopImageCard(props) {
         md={6}
         lg={three_column ? 4 : 6}
         xl={three_column ? 4 : 6}
-        mb="xl"
+        mb="0"
         mx="auto"
         className={step_number && classes.step}
       >
@@ -114,7 +115,7 @@ export default function TopImageCard(props) {
               </Title>
               <Text
                 component="p"
-                color={text_color}
+                color={description_color}
                 mih="120px"
                 mah="170px"
                 mt="xl"
@@ -154,44 +155,53 @@ export function TopImageCardItems({
   bgSection,
   heading_color,
   text_color,
+  description_color,
 }) {
+  const step_number = Object?.values(cardContent).map(
+    (card) => card?.step_number,
+  );
+
   return (
-    <Layout pb="40px" fluid bgFluid={bgSection}>
-      {content?.heading_title && (
-        <Heading
-          title={content?.heading_title}
-          description={content?.heading_description}
-          heading_color={heading_color}
-        />
-      )}
-      {Object?.values(cardContent).map((card, index) => (
-        <TopImageCard
-          key={index}
-          header={card?.header}
-          title={card?.title}
-          description={card?.description}
-          src={`${IMAGES_BASE_UR}${card?.image?.data?.attributes?.url}`}
-          imageWidth={imageWidth}
-          imageHeight={imageHeight}
-          textAlign={
-            !card?.step_number && content?.three_column ? 'center' : 'right'
-          }
-          button={card?.button}
-          three_column={content?.three_column}
-          text_color={text_color}
-          step_number={card?.step_number}
-          lottie={card?.lottie_image_animation}
-          // button_1_title={card?.button_1_title}
-          // button_1_link={card?.button_1_link}
-          // button_1_newPage={card?.button_1_newPage}
-          // button_1_type={card?.button_1_type}
-          // button_2_title={card?.button_2_title}
-          // button_2_link={card?.button_2_link}
-          // button_2_newPage={card?.button_2_newPage}
-          // button_2_type={card?.button_2_type}
-        />
-      ))}
-      <Bubble />
-    </Layout>
+    <>
+      <Layout pb={step_number ? '120px' : '40'} fluid bgFluid={bgSection}>
+        {content?.heading_title && (
+          <Heading
+            title={content?.heading_title}
+            description={content?.heading_description}
+            heading_color={heading_color}
+            pt={step_number && '80px'}
+          />
+        )}
+        {Object?.values(cardContent).map((card, index) => (
+          <TopImageCard
+            key={index}
+            header={card?.header}
+            title={card?.title}
+            description={card?.description}
+            src={`${IMAGES_BASE_UR}${card?.image?.data?.attributes?.url}`}
+            imageWidth={imageWidth}
+            imageHeight={imageHeight}
+            textAlign={
+              !card?.step_number && content?.three_column ? 'center' : 'right'
+            }
+            button={card?.button}
+            three_column={content?.three_column}
+            text_color={text_color}
+            description_color={description_color}
+            step_number={card?.step_number}
+            lottie={card?.lottie_image_animation}
+            // button_1_title={card?.button_1_title}
+            // button_1_link={card?.button_1_link}
+            // button_1_newPage={card?.button_1_newPage}
+            // button_1_type={card?.button_1_type}
+            // button_2_title={card?.button_2_title}
+            // button_2_link={card?.button_2_link}
+            // button_2_newPage={card?.button_2_newPage}
+            // button_2_type={card?.button_2_type}
+          />
+        ))}
+        <Bubble />
+      </Layout>
+    </>
   );
 }

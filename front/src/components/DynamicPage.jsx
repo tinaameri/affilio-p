@@ -25,7 +25,7 @@ import Campaign from '@/components/Campaign';
 import { IMAGES } from '@/utils/constants';
 import React from 'react';
 import Carousel from '@/components/CustomersCarousel';
-import ImageCarousel from '@/components/CustomersImageCarousel';
+import ImageCarousel from '@/components/carousel/CustomersImageCarousel';
 import CardBnanner from '@/components/card/CardBanner';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import TimelineComponent from '@/components/timeline/TimelineComponent';
@@ -84,7 +84,17 @@ export default function DynamicPage({ data, config, seo, posts }) {
                       getKeyByValue(
                         HERO_BACKGROUNDS,
                         HERO_BACKGROUNDS[section?.heroBackground],
-                      ) === 'blue' && 'primary.6'
+                      ) === 'blue'
+                        ? 'primary.6'
+                        : 'primary.4'
+                    }
+                    type={
+                      getKeyByValue(
+                        HERO_BACKGROUNDS,
+                        HERO_BACKGROUNDS[section?.heroBackground],
+                      ) === 'blue'
+                        ? 'dark'
+                        : 'light'
                     }
                   />
                 </>
@@ -172,6 +182,16 @@ export default function DynamicPage({ data, config, seo, posts }) {
                         ],
                       ) === 'dark'
                         ? 'white'
+                        : 'primary.4'
+                    }
+                    description_color={
+                      getKeyByValue(
+                        VERTICAL_CARD_BACKGROUNDS,
+                        VERTICAL_CARD_BACKGROUNDS[
+                          section?.verticalCardBackground
+                        ],
+                      ) === 'dark'
+                        ? 'primary.9'
                         : 'primary.4'
                     }
                   />

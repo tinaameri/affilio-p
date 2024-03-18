@@ -6,13 +6,14 @@ export default function Heading({
   description,
   heading_color,
   className,
+  pt,
 }) {
   return (
     <>
       {title && (
         <Grid.Col
           xs={12}
-          pt="50px"
+          pt={pt ?? '50px'}
           mb={!description ? '50px' : '10px'}
           className={className}
         >
@@ -28,6 +29,7 @@ export default function Heading({
                 align="center"
               >
                 <Title
+                  h="60px"
                   order={2}
                   ta="center"
                   color={heading_color ?? 'primary.4'}

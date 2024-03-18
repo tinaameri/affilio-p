@@ -40,11 +40,9 @@ config {
           }
         }
         header_button{
-          MainButton{
+          login_button{
             id
             title
-            link
-            newPage
             type
           }
           dropDownItem{

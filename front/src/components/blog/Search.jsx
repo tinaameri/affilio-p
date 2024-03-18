@@ -4,7 +4,7 @@ import { Grid } from '@mantine/core';
 import { Flex, Input } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useRouter } from 'next/router';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/button/Button';
 
 const Search = ({ py, mt, searchDisplay, input_placeholder, button }) => {
   const router = useRouter();

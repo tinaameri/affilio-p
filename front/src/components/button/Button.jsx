@@ -1,6 +1,6 @@
-import { Button } from '@mantine/core';
+import { Box, Button } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
-
+import classes from '@/components/button/button.module.scss';
 import Link from 'next/link';
 
 export default function ButtonComponent({
@@ -25,7 +25,7 @@ export default function ButtonComponent({
             ml={ml}
             mr={mr}
             mt={mt}
-            className={className}
+            className={classes.button ?? className}
             component="a"
             target={targetBlank ? '_blank' : '_self'}
             type={actionType}
@@ -61,10 +61,10 @@ export default function ButtonComponent({
                   type === 'primaryArrow' || type === 'primary'
                     ? theme.colors.primary[0]
                     : 'white',
-                background:
-                  type === 'primaryArrow' || type === 'primary'
-                    ? 'white!important'
-                    : theme.colors.primary[7],
+                // background:
+                //   type === 'primaryArrow' || type === 'primary'
+                //     ? 'white!important'
+                //     : theme.colors.primary[7],
               },
             })}
             variant={
@@ -82,6 +82,50 @@ export default function ButtonComponent({
             }
           >
             {title}
+            <Box
+              component="span"
+              bg={
+                type === 'primaryOutline' ||
+                type === 'primaryOutlineArrow' ||
+                type === 'secondary'
+                  ? 'primary.7'
+                  : 'white'
+              }
+              className={classes.span}
+            ></Box>
+            <Box
+              component="span"
+              bg={
+                type === 'primaryOutline' ||
+                type === 'primaryOutlineArrow' ||
+                type === 'secondary'
+                  ? 'primary.7'
+                  : 'white'
+              }
+              className={classes.span}
+            ></Box>{' '}
+            <Box
+              component="span"
+              bg={
+                type === 'primaryOutline' ||
+                type === 'primaryOutlineArrow' ||
+                type === 'secondary'
+                  ? 'primary.7'
+                  : 'white'
+              }
+              className={classes.span}
+            ></Box>
+            <Box
+              component="span"
+              bg={
+                type === 'primaryOutline' ||
+                type === 'primaryOutlineArrow' ||
+                type === 'secondary'
+                  ? 'primary.7'
+                  : 'white'
+              }
+              className={classes.span}
+            ></Box>
           </Button>
         </Link>
       ) : (
@@ -89,7 +133,7 @@ export default function ButtonComponent({
           ml={ml}
           mr={mr}
           mt={mt}
-          className={className}
+          className={classes.button ?? className}
           type={actionType}
           onClick={onClick}
           p={size === 'sm' ? '21px 24px' : '21px 32px'}
@@ -119,15 +163,16 @@ export default function ButtonComponent({
             '&:hover': {
               border: `1px solid ${theme.colors.primary[0]}`,
               color:
-                actionType !== 'submit' &&
-                (type === 'primaryArrow' || type === 'primary'
+                type === 'primaryArrow' ||
+                type === 'primary' ||
+                type === 'secondary'
                   ? theme.colors.primary[0]
-                  : 'white'),
-              background:
-                actionType !== 'submit' &&
-                (type === 'primaryArrow' || type === 'primary'
-                  ? 'white!important'
-                  : theme.colors.primary[7]),
+                  : 'white',
+              // background:
+              //   actionType !== 'submit' &&
+              //   (type === 'primaryArrow' || type === 'primary'
+              //     ? 'white!important'
+              //     : theme.colors.primary[7]),
             },
           })}
           rightIcon={
@@ -146,7 +191,50 @@ export default function ButtonComponent({
         >
           {/* <Text component="span"> */}
           {title}
-          {/* </Text> */}
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>{' '}
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>
         </Button>
       )}
     </>

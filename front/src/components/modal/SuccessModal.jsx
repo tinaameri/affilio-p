@@ -4,7 +4,7 @@ import { useContext } from 'react';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import { pages } from 'public/assets/contentJson';
 import { textSplitter } from '@/utils/helpers';
-import ButtonComponent from '../Button';
+import ButtonComponent from '../button/Button';
 
 export default function SuccessModal() {
   const submission = pages?.contact_us?.sections[1]?.data?.submission_modal;

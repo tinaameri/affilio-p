@@ -11,7 +11,7 @@ import { DotLottiePlayer } from '@dotlottie/react-player';
 // import ReactMarkdown from 'react-markdown'
 import Markdown from '@/components/Markdown';
 // import Link from 'next/link';
-import ButtonComponent from './Button';
+import ButtonComponent from './button/Button';
 import WordAnimation from './WordAnimation';
 
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
@@ -118,9 +118,7 @@ export default function HeroSection(props) {
             >
               <Markdown text={title} />
             </Text>
-
             <WordAnimation content={wordsAnimation} />
-
             {top_subtitle && (
               <Text
                 component="p"

@@ -2,7 +2,7 @@ import Layout from '@/components/LayoutComponent';
 import Heading from '@/components/Heading';
 import { Grid } from '@mantine/core';
 import BlogCard from '@/components/blog/BlogCard';
-import ButtonComponent from '../Button';
+import ButtonComponent from '../button/Button';
 // import { HeadMetaTags } from './HeadMetaTags';
 export default function BlogSection({
   posts,
@@ -17,6 +17,7 @@ export default function BlogSection({
         <Heading title={title} color="primary.1" />
         {posts?.slice(0, 3).map((post) => (
           <Grid.Col
+            pt="0"
             xs={12}
             md={6}
             lg={4}

@@ -105,7 +105,7 @@ export interface PageElementDropDownMenu extends Schema.Component {
   };
   attributes: {
     dropDownItem: Attribute.Component<'page-element.button', true>;
-    MainButton: Attribute.Component<'page-element.button'>;
+    login_button: Attribute.Component<'page-element.login-button'>;
   };
 }
 
@@ -132,6 +132,18 @@ export interface PageElementFooterLinks extends Schema.Component {
   attributes: {
     title: Attribute.String & Attribute.Required;
     links: Attribute.Component<'page-element.button', true>;
+  };
+}
+
+export interface PageElementLoginButton extends Schema.Component {
+  collectionName: 'components_page_element_login_buttons';
+  info: {
+    displayName: 'login_button';
+    description: '';
+  };
+  attributes: {
+    type: Attribute.Enumeration<['primary', 'secondary']>;
+    title: Attribute.String;
   };
 }
 
@@ -774,6 +786,7 @@ declare module '@strapi/types' {
       'page-element.drop-down-menu': PageElementDropDownMenu;
       'page-element.field-info': PageElementFieldInfo;
       'page-element.footer-links': PageElementFooterLinks;
+      'page-element.login-button': PageElementLoginButton;
       'page-element.logo': PageElementLogo;
       'page-element.meta-robots': PageElementMetaRobots;
       'page-element.nav-menu': PageElementNavMenu;

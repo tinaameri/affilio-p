@@ -1,6 +1,5 @@
 import { IMAGES_BASE_UR } from '@/api/clinet';
-import { List, Box } from '@mantine/core';
-import Link from 'next/link';
+import { List, Box, Center } from '@mantine/core';
 import React from 'react';
 import { useMediaQuery } from '@mantine/hooks';
 
@@ -18,36 +17,37 @@ export default function Social({ social, position }) {
       }}
     >
       {social?.map((item, i) => (
-        <List.Item
-          mr="xl"
-          key={i}
-          sx={{
-            border: `2px solid ${item?.color}`,
-            '&:hover': {
-              backgroundColor: item?.color,
-            },
-          }}
-          className="social-item cursor-pointer"
-        >
-          <Link prefetch={false} href={item?.link} passHref>
-            <a
-              className="cursor-pointer"
-              target="_blank"
-              aria-label={item?.social_title}
+        <List.Item mr="xl" key={i} className="social-item cursor-pointer">
+          <Center
+            h="32px"
+            w="32px"
+            sx={{
+              border: `1px solid ${item?.color}`,
+              borderRadius: '10px',
+              '&:hover': {
+                backgroundColor: item?.color,
+              },
+            }}
+          >
+            <Box
+              h="18px"
+              className="cover-center "
+              w="18px"
+              bg={`url(${IMAGES_BASE_UR}${item?.icon?.data?.attributes?.url})`}
+              sx={{
+                '&:hover': {
+                  background: `url(${IMAGES_BASE_UR}${item?.icon_hover?.data?.attributes?.url}) center no-repeat`,
+                  backgroundSize: '100%',
+                },
+              }}
             >
-              <Box
-                h="22px"
-                className="cover-center cursor-pointer"
-                w="22px"
-                bg={`url(${IMAGES_BASE_UR}${item?.icon?.data?.attributes?.url})`}
-                sx={{
-                  '&:hover': {
-                    background: `url(${IMAGES_BASE_UR}${item?.icon_hover?.data?.attributes?.url}) center no-repeat`,
-                  },
-                }}
-              ></Box>
-            </a>
-          </Link>
+              <a
+                href={item?.link}
+                target="_blank"
+                aria-label={item?.social_title}
+              ></a>
+            </Box>
+          </Center>
         </List.Item>
       ))}
     </List>
