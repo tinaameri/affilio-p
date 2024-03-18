@@ -105,8 +105,7 @@ export default function RequestDemo({
   });
 
   const handleSubmit = (values) => {
-    //values.preventDefault();
-    console.log('handle', values?.fullName);
+    //console.log('handle');
     const userId = convertNumbers2English(values?.contactNumber)?.replace(
       0,
       '',
@@ -121,7 +120,7 @@ export default function RequestDemo({
         affilio: true,
       },
     };
-    console.log('userDetails', values?.fullName, userDetails);
+    //console.log('userDetails', userDetails);
     window?.Intk('login', userDetails);
     window?.Intk('sendEvent', {
       eventName: 'contactUs-message',
@@ -153,14 +152,11 @@ export default function RequestDemo({
             <form
               //onSubmit={form.onSubmit(handleSubmit)}
               //onSubmit={handleSubmit}
-              //onSubmit={form.onSubmit(handleSubmit)}
               onSubmit={(e) => {
-                console.log('test');
+                //console.log('test');
                 e.preventDefault();
                 //form.onSubmit();
                 form.onSubmit();
-                //console.log(form.validate.'form.validate')
-                // form.onSubmit((values)=>(values))
                 //console.log('original values', form.values);
                 handleSubmit(form.values);
               }}
