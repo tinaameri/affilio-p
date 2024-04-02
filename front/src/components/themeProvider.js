@@ -1366,17 +1366,12 @@ export default function ThemeProvider(props) {
                     padding: '10px',
                     width: '32px',
                     height: '32px',
-                    borderRadius: '10px',
-                    figure: {
-                      width: '100%',
-                      height: '100%',
-                      padding: '0',
-                      marginBottom: '-2px',
-                    },
 
                     '.social-icon': {
-                      width: '22px',
-                      height: '22px',
+                      borderRadius: '10px',
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'center',
+                      backgroundSize: '66%',
                     },
                   },
                   '.newsletter-section': {

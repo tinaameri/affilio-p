@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import Layout from '@/components/LayoutComponent';
-import { useForm, isNotEmpty } from '@mantine/form';
+import { useForm } from '@mantine/form';
 import { useId } from '@mantine/hooks';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import {
@@ -50,20 +50,9 @@ export default function RequestDemo({
   const form = useForm({
     initialValues: {
       fullName: '',
-      // firstName: '',
-      // lastName: '',
-      // jobTitle: '',
-      // companyName: '',
       companyEmail: '',
       contactNumber: '',
-      // industry: '',
-      // country: '',
-      // monthlyActiveUser: '',
-      // hearAbout: '',
       message: '',
-      //agree: false,
-
-      //validateInputOnChange: true,
     },
     validate: {
       fullName: (value) =>
@@ -73,14 +62,6 @@ export default function RequestDemo({
           return demo?.message?.validate;
         }
       },
-      //  firstName: (value) =>
-      // value.length < 2 ? `${demo?.first_name?.validate}` : null,
-      // lastName: (value) =>
-      //   value.length < 2 ? `${demo?.last_name?.validate}` : null,
-      // jobTitle: (value) =>
-      //   value.length < 2 ? `${demo?.job_title?.validate}` : null,
-      // companyName: (value) =>
-      //   value.length < 1 ? `${demo?.company_name?.validate}` : null,
       companyEmail: (value) => {
         if (
           !value
@@ -100,12 +81,10 @@ export default function RequestDemo({
           ? demo?.contact_number?.validate
           : null;
       },
-      industry: isNotEmpty(`${demo?.dropdown?.validate}`),
     },
   });
 
   const handleSubmit = (values) => {
-    //console.log('handle');
     const userId = convertNumbers2English(values?.contactNumber)?.replace(
       0,
       '',
@@ -120,9 +99,11 @@ export default function RequestDemo({
         affilio: true,
       },
     };
-    //console.log('userDetails', userDetails);
-    window?.Intk('login', userDetails);
-    window?.Intk('sendEvent', {
+
+    // eslint-disable-next-line no-undef
+    Intk('login', userDetails);
+    // eslint-disable-next-line no-undef
+    Intk('sendEvent', {
       eventName: 'contactUs-message',
       eventData: {
         'site-position': source,
@@ -149,19 +130,7 @@ export default function RequestDemo({
         <Heading title={form_title} description={form_description} />
         <Grid.Col xs={12}>
           <Box pos="relative" className="contact-form">
-            <form
-              //onSubmit={form.onSubmit(handleSubmit)}
-              //onSubmit={handleSubmit}
-              onSubmit={(e) => {
-                //console.log('test');
-                e.preventDefault();
-                //form.onSubmit();
-                form.onSubmit();
-                //console.log('original values', form.values);
-                handleSubmit(form.values);
-              }}
-              // onSubmit={form.onSubmit((values) => { setSubmittedValues(values)})}
-            >
+            <form onSubmit={form.onSubmit(handleSubmit)}>
               <Grid gutter="xl">
                 <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   <TextInput
