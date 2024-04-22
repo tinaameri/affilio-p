@@ -37,6 +37,7 @@ import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
 import Tabs from '@/components/tabs/StepsTabs';
 import Seo from '@/components/seo/Seo';
+import SimpleTextSection from '@/components/SimpleTextSection';
 export default function DynamicPage({ data, config, seo, posts }) {
   const localHeroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
@@ -98,6 +99,10 @@ export default function DynamicPage({ data, config, seo, posts }) {
                     }
                   />
                 </>
+              ) : section?.__typename === 'ComponentPageSectionSimpleText' ? (
+                <div style={{ marginTop: 100 }}>
+                  <SimpleTextSection body={section?.body} />
+                </div>
               ) : section?.__typename === 'ComponentPageSectionInfo' ? (
                 <Banner
                   title={section?.title}
