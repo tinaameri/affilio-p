@@ -91,11 +91,11 @@ export default function RequestDemo({
     );
     const userDetails = {
       userId: userId,
-      fullName: values?.fullName,
+      firstName: values?.fullName,
       email: values?.companyEmail,
       phone: `+98${userId}`,
-      message: values?.message,
       attributes: {
+        message: values?.message,
         affilio: true,
       },
     };
@@ -106,6 +106,7 @@ export default function RequestDemo({
     Intk('sendEvent', {
       eventName: 'contactUs-message',
       eventData: {
+        message: values?.message,
         'site-position': source,
         source: 'affilio',
       },
