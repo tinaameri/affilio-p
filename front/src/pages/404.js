@@ -1,6 +1,6 @@
 import { REVALIDATE_RATE } from '@/api/clinet';
 import { getConfig } from '@/api/query/shared';
-import { Center,Image } from '@mantine/core';
+import { Image } from '@mantine/core';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
 
@@ -26,9 +26,13 @@ export default function Custom404() {
   }, []);
 
   return (
-
-    <Image mt='70px' maw={600} fit="cover" mx="auto" src="/assets/images/404.svg" alt="404 not found" />
-
-
+    <Image
+      mt="70px"
+      maw={600}
+      fit="cover"
+      mx="auto"
+      src="/assets/images/404.svg"
+      alt="404 not found"
+    />
   );
 }

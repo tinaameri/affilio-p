@@ -20,8 +20,8 @@ function generateSiteMap(posts, pages) {
      </url>
      ${posts
        ?.map((post) => {
-        const slug = getSlugName(post?.attributes?.slug);
-        return `
+         const slug = getSlugName(post?.attributes?.slug);
+         return `
       <url>
           <loc>${EXTERNAL_DATA_URL}/blog/post/${slug}</loc>
       </url>
@@ -30,8 +30,8 @@ function generateSiteMap(posts, pages) {
        .join('')} 
        ${pages
          ?.map((page) => {
-          const slug = getSlugName(page?.attributes?.slug);
-          return `
+           const slug = getSlugName(page?.attributes?.slug);
+           return `
       <url>
           <loc>${EXTERNAL_DATA_URL}/pages/${slug}</loc>
       </url>

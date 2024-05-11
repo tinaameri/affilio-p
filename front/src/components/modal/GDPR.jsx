@@ -97,7 +97,7 @@ export default function GDPR({ content }) {
                 onClick={toggle}
                 rightIcon={<IconChevronDown size="23px" />}
                 title={content?.customize}
-                type='primary'
+                type="primary"
               />
               <Collapse in={opened} mt="xl">
                 <Grid>

@@ -1098,7 +1098,7 @@ export default function ThemeProvider(props) {
                     input: {
                       width: '124%',
                       borderRadius: '18px',
-                      fontSize:'16px',
+                      fontSize: '16px',
 
                       '&::placeholder': {
                         color: theme.colors.gray[3],
@@ -1108,9 +1108,7 @@ export default function ThemeProvider(props) {
                         background: 'transparent',
                       },
                       [theme.fn.smallerThan('md')]: {
-                        fontSize:'12px',
-                        
-
+                        fontSize: '12px',
                       },
                     },
                   },

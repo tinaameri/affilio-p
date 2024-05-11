@@ -163,8 +163,7 @@ export default function ButtonComponent({
             '&:hover': {
               border: `1px solid ${theme.colors.primary[0]}`,
               color:
-                type === 'primaryArrow' ||
-                type === 'primary' 
+                type === 'primaryArrow' || type === 'primary'
                   ? theme.colors.primary[0]
                   : 'white',
               // background:
