@@ -1098,6 +1098,7 @@ export default function ThemeProvider(props) {
                     input: {
                       width: '124%',
                       borderRadius: '18px',
+                      fontSize:'16px',
 
                       '&::placeholder': {
                         color: theme.colors.gray[3],
@@ -1105,6 +1106,11 @@ export default function ThemeProvider(props) {
                       '&:focus': {
                         borderRadius: '18px',
                         background: 'transparent',
+                      },
+                      [theme.fn.smallerThan('md')]: {
+                        fontSize:'12px',
+                        
+
                       },
                     },
                   },
@@ -1151,7 +1157,7 @@ export default function ThemeProvider(props) {
                     },
                   },
                   '.icon-bottom': {
-                    paddingBottom: '60px!important',
+                    //paddingBottom: '60px!important',
                     paddingRight: '0!important',
 
                     ':before': {

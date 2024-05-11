@@ -10,13 +10,15 @@ export default function App(props) {
   return (
     <Providers>
       <Layout config={pageProps?.config} slug={pageProps?.pageData?.slug}>
-        {Object.keys(pageProps).length !== 0 ? (
+      <Component {...pageProps} />
+
+        {/* {Object.keys(pageProps).length !== 0 ? (
           <Component {...pageProps} />
         ) : (
           <Center mt="200px">
             <Loader variant="bars" />
           </Center>
-        )}{' '}
+        )}{' '} */}
       </Layout>
     </Providers>
   );

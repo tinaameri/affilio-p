@@ -2,7 +2,7 @@ const EXTERNAL_DATA_URL = 'https://affilio.ir';
 import { getSlug } from '@/api/query/shared';
 
 function generateSiteMap(posts, pages) {
-  const getPostSlug = (title) => {
+  const getSlugName = (title) => {
     if (title) {
       return title.replace(/ /g, '_');
     }
@@ -20,8 +20,8 @@ function generateSiteMap(posts, pages) {
      </url>
      ${posts
        ?.map((post) => {
-         const slug = getPostSlug(post?.attributes?.slug);
-         return `
+        const slug = getSlugName(post?.attributes?.slug);
+        return `
       <url>
           <loc>${EXTERNAL_DATA_URL}/blog/post/${slug}</loc>
       </url>
@@ -30,8 +30,8 @@ function generateSiteMap(posts, pages) {
        .join('')} 
        ${pages
          ?.map((page) => {
-           const slug = page?.attributes?.slug;
-           return `
+          const slug = getSlugName(page?.attributes?.slug);
+          return `
       <url>
           <loc>${EXTERNAL_DATA_URL}/pages/${slug}</loc>
       </url>
@@ -52,7 +52,6 @@ export async function getServerSideProps({ res }) {
   const posts = response?.blogPosts?.data;
   const pages = response?.staticPages?.data;
   const sitemap = generateSiteMap(posts, pages);
-
   res.setHeader('Content-Type', 'text/xml');
   // we send the XML to the browser
   res.write(sitemap);

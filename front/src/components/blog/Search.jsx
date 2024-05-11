@@ -34,6 +34,7 @@ const Search = ({ py, mt, searchDisplay, input_placeholder, button }) => {
                 size="lg"
                 name="query"
                 w="100%"
+                
                 className="search-input"
                 defaultValue={query}
                 value={query}

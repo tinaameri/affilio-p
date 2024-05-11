@@ -164,8 +164,7 @@ export default function ButtonComponent({
               border: `1px solid ${theme.colors.primary[0]}`,
               color:
                 type === 'primaryArrow' ||
-                type === 'primary' ||
-                type === 'secondary'
+                type === 'primary' 
                   ? theme.colors.primary[0]
                   : 'white',
               // background:

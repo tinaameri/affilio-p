@@ -223,7 +223,7 @@ blogPosts(pagination:{pageSize:100}){
 staticPages{
   data{
     attributes{      
-      slug: title
+      slug
        }
 }}
 `;
