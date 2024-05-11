@@ -113,7 +113,7 @@ export default function Post({ post, allPosts, config }) {
           >
             {post?.title}
           </Title>
-          <Flex justify="center" mb="15px">
+          <Flex justify="center" mt="55px" mb="xl">
             {/* <Text component='small'>Written by: {post.author?.node.name}</Text>
                         <Text component='span'>&#8226;</Text> */}
             <Text c="dimmed" fz="14px" component="small">
@@ -169,9 +169,9 @@ export default function Post({ post, allPosts, config }) {
                     <path
                       d="M5 9L1 5L5 1"
                       stroke="#BCC9E2"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
                   </svg>
                 </Box>
@@ -201,9 +201,9 @@ export default function Post({ post, allPosts, config }) {
                 <path
                   d="M5 9L1 5L5 1"
                   stroke="#BCC9E2"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </Box>
@@ -223,7 +223,7 @@ export default function Post({ post, allPosts, config }) {
           </article>
         </Grid.Col>
       </Layout>
-      {relatedPostsData.length > 0 && (
+      {relatedPostsData?.length > 0 && (
         <BlogSection
           background="primary.6"
           posts={relatedPostsData}
