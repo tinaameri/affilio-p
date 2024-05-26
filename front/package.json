@@ -22,6 +22,7 @@
     "@mantine/hooks": "^6.0.13",
     "@mantine/modals": "^6.0.15",
     "@mantine/next": "^6.0.13",
+    "@sentry/nextjs": "^8.4.0",
     "@tabler/icons": "^2.21.0",
     "@tabler/icons-react": "^2.21.0",
     "api": "^6.1.0",
