@@ -3,7 +3,7 @@ import { getConfig } from '@/api/query/shared';
 import { Image } from '@mantine/core';
 import { useRouter } from 'next/router';
 import React, { useEffect } from 'react';
-import * as Sentry from "@sentry/nextjs";
+import * as Sentry from '@sentry/nextjs';
 
 export async function getStaticProps() {
   const response = await getConfig();
@@ -26,7 +26,7 @@ export default function Custom404() {
     };
   }, []);
   useEffect(() => {
-    Sentry.captureException(new Error("404 - Page Not Found"));
+    Sentry.captureException(new Error('404 - Page Not Found'));
   }, []);
   return (
     <Image
