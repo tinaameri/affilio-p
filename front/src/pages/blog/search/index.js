@@ -23,7 +23,7 @@ export default function SearchPage({ config }) {
   const [totalSearchPages, setTotalSearchpages] = useState(null);
   const getPosts = async () => {
     try {
-      const search = router.query.query;
+      const search = router.query.query?.replace(/-/g, ' ');
       const results = await requestPosts({ search });
       const totalPages = Math.ceil(
         results?.blogPosts?.meta?.pagination?.total / PAGINATION_POSTS_PER_PAGE,

@@ -11,7 +11,7 @@ const Search = ({ py, mt, searchDisplay, input_placeholder, button }) => {
   const [query, setQuery] = useState(router?.query?.query);
 
   useEffect(() => {
-    setQuery(query);
+    setQuery(router?.query?.query);
   }, [router?.query?.query]);
 
   return (
@@ -36,7 +36,7 @@ const Search = ({ py, mt, searchDisplay, input_placeholder, button }) => {
                 w="100%"
                 className="search-input"
                 defaultValue={query}
-                value={query}
+                value={query?.replace(/-/g, ' ')}
                 onChange={(e) => {
                   setQuery(e.target.value);
                 }}

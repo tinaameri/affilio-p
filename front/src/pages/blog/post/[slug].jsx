@@ -213,16 +213,14 @@ export default function Post({ post, allPosts, config }) {
             </Text>
           </Flex>
         </Grid.Col>
-        <Grid.Col>
-          <article className="article-post">
-            <DynamicPage
-              data={post?.page_dynamic_sections_blog}
-              //seo={pageData?.seo}
-              //posts={posts}
-            />
-          </article>
-        </Grid.Col>
       </Layout>
+      <article className="article-post">
+        <DynamicPage
+          data={post?.page_dynamic_sections_blog}
+          //seo={pageData?.seo}
+          //posts={posts}
+        />
+      </article>
       {relatedPostsData?.length > 0 && (
         <BlogSection
           background="primary.6"

@@ -7,6 +7,7 @@ export const PAGINATION_SEARCH_POSTS_PER_PAGE = 100;
 export const CMS_BASE_URL = process.env.NEXT_PUBLIC_CMS_BASE_URL;
 export const GRAPHQL_STRAPI_ENDPOINT = `${CMS_BASE_URL}/graphql`;
 export const IMAGES_BASE_UR = CMS_BASE_URL;
+export const BASE_URL = 'https://affilio.ir';
 
 // export const client = new GraphQLClient(GRAPHQL_ENDPOINT, { headers: {} });
 // export default client;

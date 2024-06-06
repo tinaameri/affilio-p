@@ -23,6 +23,24 @@ export interface PageElementAccordion extends Schema.Component {
   };
 }
 
+export interface PageElementArticleButton extends Schema.Component {
+  collectionName: 'components_page_element_article_buttons';
+  info: {
+    displayName: 'article_button';
+  };
+  attributes: {
+    body: Attribute.RichText &
+      Attribute.CustomField<
+        'plugin::ckeditor.CKEditor',
+        {
+          output: 'HTML';
+          preset: 'rich';
+        }
+      >;
+    button: Attribute.Component<'page-element.button'>;
+  };
+}
+
 export interface PageElementButtonWithoutLink extends Schema.Component {
   collectionName: 'components_page_element_button_without_links';
   info: {
@@ -430,6 +448,7 @@ export interface PageSectionArticle extends Schema.Component {
           preset: 'rich';
         }
       >;
+    article_button: Attribute.Component<'page-element.article-button', true>;
   };
 }
 
@@ -455,6 +474,16 @@ export interface PageSectionBlogSection extends Schema.Component {
     heading_title: Attribute.String;
     button: Attribute.Component<'page-element.button'>;
     background: Attribute.Enumeration<['white', 'primary']>;
+  };
+}
+
+export interface PageSectionButton extends Schema.Component {
+  collectionName: 'components_page_section_buttons';
+  info: {
+    displayName: 'Button';
+  };
+  attributes: {
+    Button: Attribute.Component<'page-element.button'>;
   };
 }
 
@@ -778,6 +807,7 @@ declare module '@strapi/types' {
     export interface Components {
       'page-element.accordion-item': PageElementAccordionItem;
       'page-element.accordion': PageElementAccordion;
+      'page-element.article-button': PageElementArticleButton;
       'page-element.button-without-link': PageElementButtonWithoutLink;
       'page-element.button': PageElementButton;
       'page-element.cards': PageElementCards;
@@ -809,6 +839,7 @@ declare module '@strapi/types' {
       'page-section.article': PageSectionArticle;
       'page-section.banner': PageSectionBanner;
       'page-section.blog-section': PageSectionBlogSection;
+      'page-section.button': PageSectionButton;
       'page-section.card-banner': PageSectionCardBanner;
       'page-section.contact-us': PageSectionContactUs;
       'page-section.counter': PageSectionCounter;

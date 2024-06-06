@@ -13,6 +13,12 @@
         "preset": "rich"
       },
       "customField": "plugin::ckeditor.CKEditor"
+    },
+    "article_button": {
+      "displayName": "article_button",
+      "type": "component",
+      "repeatable": true,
+      "component": "page-element.article-button"
     }
   }
 }

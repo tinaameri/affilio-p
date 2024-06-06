@@ -736,7 +736,12 @@ export interface ApiBlogPostBlogPost extends Schema.CollectionType {
       'api::blog-category.blog-category'
     >;
     page_dynamic_sections_blog: Attribute.DynamicZone<
-      ['page-section.article', 'page-section.accordion', 'page-section.video']
+      [
+        'page-section.article',
+        'page-section.accordion',
+        'page-section.video',
+        'page-section.button'
+      ]
     >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;

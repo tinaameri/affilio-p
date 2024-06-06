@@ -1168,6 +1168,7 @@ export default function ThemeProvider(props) {
                   '.article-post': {
                     fontWeight: 500,
                     paddingBottom: '30px',
+                    lineHeight: 1.8,
                     img: {
                       width: '100%',
                       height: '400px',

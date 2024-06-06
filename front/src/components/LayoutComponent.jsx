@@ -23,6 +23,7 @@ export default function Layout({
   ptFluid,
   mtFluid,
   sxFluid,
+  ml,
 }) {
   const midScreen = useMediaQuery('(max-width: 64em) and (min-width: 37.5em)');
 
@@ -43,6 +44,7 @@ export default function Layout({
         pos="relative"
         mt={mt}
         my={my}
+        ml={ml}
         sx={{ zIndex: '3' }}
         className={containerClassName}
       >

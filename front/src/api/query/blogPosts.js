@@ -53,6 +53,25 @@ export const BLOG_POSTS = gql`
             ... on ComponentPageSectionArticle{
               id
               body
+              article_button{
+                body
+                button{
+                  id
+                  title
+                  link
+                  newPage
+                  type
+                }
+              }
+            }  
+             ... on ComponentPageSectionButton{
+                Button{
+                  id
+                  title
+                  link
+                  newPage
+                  type
+                }
             }
             
             ... on ComponentPageSectionAccordion{

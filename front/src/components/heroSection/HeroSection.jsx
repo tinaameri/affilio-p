@@ -86,6 +86,7 @@ export default function HeroSection(props) {
         mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '80px' : '85px'}
         ptFluid="xl"
         pbFluid={home ? '100px' : '50px'}
+        //ml={midScreen && '5%!important'}
       >
         <Col span={12} lg={6} px="0">
           <Box className={classes.content}>

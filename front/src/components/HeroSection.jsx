@@ -73,6 +73,7 @@ export default function HeroSection(props) {
       h="100%"
       pos="relative"
       bg={bg}
+      ml={midScreen ? '5%' : '0'}
       //className={classes.wrapper}
     >
       <Layout

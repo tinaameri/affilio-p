@@ -134,11 +134,11 @@ export default function Posts({
           ))
         )}
 
-        {posts?.length > 0 && (
+        {posts?.length ? (
           <Grid.Col display={paginationDisplay}>
             <PostPagination totalPages={totalPages} currentPage={currentPage} />
           </Grid.Col>
-        )}
+        ) : null}
       </Layout>
     </>
   );

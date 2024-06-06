@@ -1,4 +1,4 @@
-import { Box, Container, Title } from '@mantine/core';
+import { Box, Center, Container, Title } from '@mantine/core';
 //import styles from './page.module.scss'
 import HeroSection from '@/components/heroSection/HeroSection';
 //import CustomersCarousel from '@/components/CustomersCarousel';
@@ -32,12 +32,13 @@ import TimelineComponent from '@/components/timeline/TimelineComponent';
 import CounterAnimation from '@/components/counterAnimation/CounterAnimation';
 import { TopImageCardItems } from '@/components/card/TopImageCard';
 import BlogSection from '@/components/blog/BlogSection';
-import Markdown from './Markdown';
 import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
 import Tabs from '@/components/tabs/StepsTabs';
 import Seo from '@/components/seo/Seo';
 import SimpleTextSection from '@/components/SimpleTextSection';
+import Article from './Article';
+import ButtonComponent from './button/Button';
 export default function DynamicPage({ data, config, seo, posts }) {
   const localHeroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
@@ -116,7 +117,7 @@ export default function DynamicPage({ data, config, seo, posts }) {
                 <>
                   <Carousel
                     customers={section}
-                    //className="white-images"
+                  //className="white-images"
                   />
                 </>
               ) : section?.__typename ===
@@ -141,7 +142,7 @@ export default function DynamicPage({ data, config, seo, posts }) {
                 <Banner
                   title={section?.title}
                   description={section?.description}
-                  //customers={section?.data?.carousel}
+                //customers={section?.data?.carousel}
                 />
               ) : section.__typename === 'ComponentPageSection2ColWithImage' ? (
                 <>
@@ -153,9 +154,9 @@ export default function DynamicPage({ data, config, seo, posts }) {
 
                     content={section}
 
-                    // color={
-                    //   section.cardBackground === 'pattern' ? 'white' : null
-                    // }
+                  // color={
+                  //   section.cardBackground === 'pattern' ? 'white' : null
+                  // }
                   />
                 </>
               ) : section?.__typename ===
@@ -173,7 +174,7 @@ export default function DynamicPage({ data, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                          section?.verticalCardBackground
+                        section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'white'
@@ -183,7 +184,7 @@ export default function DynamicPage({ data, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                          section?.verticalCardBackground
+                        section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'white'
@@ -193,7 +194,7 @@ export default function DynamicPage({ data, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                          section?.verticalCardBackground
+                        section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'primary.9'
@@ -283,32 +284,46 @@ export default function DynamicPage({ data, config, seo, posts }) {
                 </>
               ) : section?.__typename === 'ComponentPageSectionAccordion' ? (
                 <>
-                  <Box py="xl" my="xl">
-                    <Title order={3} color="primary.4">
-                      {section?.heading_title}:
-                    </Title>
-                  </Box>
+                  {section?.heading_title && (
+                    <Box py="xl" my="xl">
+                      <Title order={3} color="primary.4">
+                        {section?.heading_title}:
+                      </Title>
+                    </Box>
+                  )}
                   <AccordionComponent content={section?.accordion_item} />
                 </>
               ) : section?.__typename === 'ComponentPageSectionArticle' ? (
                 <>
-                  <Markdown text={section?.body} />
+                  <Article content={section} />
                 </>
-              ) : // : section.__typename === "ComponentPageSectionContactUsInfo" ? (
-              //   <>
-              //     <ContactInfo
-              //       content={section}
+              )
+                : section?.__typename === 'ComponentPageSectionButton' ? (
+                  <>
+                    <Center my='xl'>
+                      <ButtonComponent
+                        type={section?.Button?.type}
+                        href={section?.Button?.link}
+                        title={section?.Button?.title}
+                        targetBlank={section?.Button?.newPage}
+                      />
+                    </Center>
+                  </>
+                ) : // : section.__typename === "ComponentPageSectionContactUsInfo" ? (
+                  //   <>
+                  //     <ContactInfo
+                  //       content={section}
 
-              //     // instagram={section?.data?.social?.instagram}
-              //     // linkedin={section?.data?.social?.linkedin}
-              //     />
-              //     <RequestDemo demo={content?.section_request_demo} source='contact-us' py='40px' />
+                  //     // instagram={section?.data?.social?.instagram}
+                  //     // linkedin={section?.data?.social?.linkedin}
+                  //     />
+                  //     <RequestDemo demo={content?.section_request_demo} source='contact-us' py='40px' />
 
-              //   </>
-              // ) : section.__typename === "ComponentPageSectionContactUsForm" ?
-              //   <> <RequestDemo demo={section} source='contact-us' py='40px' />
-              //   </>
-              null
+                  //   </>
+                  // ) : section.__typename === "ComponentPageSectionContactUsForm" ?
+                  //   <> <RequestDemo demo={section} source='contact-us' py='40px' />
+                  //   </>
+                  null
             }
           </React.Fragment>
         ))}

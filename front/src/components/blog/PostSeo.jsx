@@ -1,15 +1,24 @@
-import { IMAGES_BASE_UR } from '@/api/clinet';
+import { BASE_URL, IMAGES_BASE_UR } from '@/api/clinet';
 import { ArticleJsonLd, NextSeo } from 'next-seo';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MetaSocial, getTypeOfImage } from '@/components/seo/Meta';
 
 export default function PostSeo({ post, seo }) {
   const router = useRouter();
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
-  const postImage = IMAGES_BASE_UR + postImageLocal;
+  const [postImage, setPostImage] = useState('');
+  useEffect(() => {
+    setPostImage(IMAGES_BASE_UR + postImageLocal);
+  }, [postImageLocal]);
+
   const typeOfImage = postImageLocal?.split('.').pop();
+  const metaPostImage =
+    seo === null || seo?.metaImage?.data === undefined
+      ? postImage
+      : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
+
   return (
     <>
       {seo?.structuredData !== null && (
@@ -25,7 +34,7 @@ export default function PostSeo({ post, seo }) {
       <ArticleJsonLd
         type="Article"
         useAppDir={false}
-        url={`${IMAGES_BASE_UR}${router?.asPath}`}
+        url={BASE_URL + router?.asPath}
         title={post?.title}
         images={postImage}
         datePublished={post?.publishedAt}
@@ -50,7 +59,7 @@ export default function PostSeo({ post, seo }) {
         openGraph={{
           title: seo?.metaTitle || post?.title,
           description: seo?.metaDescription,
-          url: `${IMAGES_BASE_UR}${router.asPath}`,
+          url: `${BASE_URL}${router.asPath}`,
           type: 'Article',
           article: {
             publishedTime: post?.publishedAt,
@@ -58,10 +67,7 @@ export default function PostSeo({ post, seo }) {
           },
           images: [
             {
-              url:
-                seo === null || seo?.metaImage?.data === null
-                  ? postImage
-                  : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
+              url: metaPostImage,
               width: 850,
               height: 450,
               type: getTypeOfImage(typeOfImage),

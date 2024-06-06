@@ -46,7 +46,7 @@ export default function ButtonComponent({
             bg={
               type === 'primaryArrow' || type === 'primary'
                 ? 'primary.7'
-                : type === 'primaryOutline' || type === 'secondary'
+                : type === 'primaryOutline' || type === 'secondary' || type === 'secondaryArrow'
                   ? 'white'
                   : type === 'disable'
                     ? '#EAEEF6'
@@ -154,7 +154,7 @@ export default function ButtonComponent({
               ? 'primary.7'
               : type === 'primaryOutline' ||
                   type === 'secondaryArrow' ||
-                  type === 'secondary'
+                  type === 'secondary' 
                 ? 'white'
                 : ''
           }

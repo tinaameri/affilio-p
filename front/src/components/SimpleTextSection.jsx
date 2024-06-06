@@ -7,7 +7,7 @@ export default function SimpleTextSection({ body }) {
     <>
       <Layout>
         <Grid.Col>
-          <article>
+          <article className="article-terms">
             <Markdown text={body} />
           </article>
         </Grid.Col>

@@ -40,7 +40,8 @@
       "components": [
         "page-section.article",
         "page-section.accordion",
-        "page-section.video"
+        "page-section.video",
+        "page-section.button"
       ]
     }
   }
