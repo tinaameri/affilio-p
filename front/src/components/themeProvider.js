@@ -820,6 +820,9 @@ export default function ThemeProvider(props) {
                       },
                     },
                   },
+                  '.slide-center .swiper-wrapper': {
+                    justifyContent: 'center',
+                  },
                   // '.customer-wrapper': {
 
                   //     width: '100%',
