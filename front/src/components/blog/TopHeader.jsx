@@ -26,7 +26,15 @@ export default function TopHeader({
               {heading_title}
             </Title>
           </Grid.Col>
-          <Grid.Col xs={12} sm={12} md={12} lg={9} mx="auto" ta="center">
+          <Grid.Col
+            xs={12}
+            sm={12}
+            md={12}
+            lg={9}
+            mx="auto"
+            ta="center"
+            mt="xl"
+          >
             <Text
               component="p"
               color="primary.3"

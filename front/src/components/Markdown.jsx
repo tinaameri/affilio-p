@@ -8,6 +8,7 @@ export default function Markdown({ text }) {
       components={{
         // Rewrite `em`s (`*like so*`) to `i` with a red foreground color.
         em: ({ ...props }) => <span className="text-secondary" {...props} />,
+        u: ({ ...props }) => <span className="bg-secondary" {...props} />,
       }}
       rehypePlugins={[rehypeRaw]}
     >

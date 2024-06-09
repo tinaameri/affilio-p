@@ -27,8 +27,10 @@ export interface PageElementArticleButton extends Schema.Component {
   collectionName: 'components_page_element_article_buttons';
   info: {
     displayName: 'article_button';
+    description: '';
   };
   attributes: {
+    button: Attribute.Component<'page-element.button'>;
     body: Attribute.RichText &
       Attribute.CustomField<
         'plugin::ckeditor.CKEditor',
@@ -37,7 +39,6 @@ export interface PageElementArticleButton extends Schema.Component {
           preset: 'rich';
         }
       >;
-    button: Attribute.Component<'page-element.button'>;
   };
 }
 

@@ -1021,6 +1021,9 @@ export default function ThemeProvider(props) {
                   '.text-secondary': {
                     color: theme.colors.secondary[0],
                   },
+                  '.bg-secondary': {
+                    backgroundColor: theme.colors.secondary[0],
+                  },
                   '.text-orange': {
                     color: '#FF7855',
                   },
@@ -1185,6 +1188,9 @@ export default function ThemeProvider(props) {
                     },
                     p: {
                       margin: '20px 0',
+                    },
+                    a: {
+                      color: theme.colors.primary[2],
                     },
                   },
 

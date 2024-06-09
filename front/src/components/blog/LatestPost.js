@@ -44,7 +44,6 @@ export default function LatestPost({ posts }) {
   return (
     <Layout
       Layout
-      mt="xl"
       display={smallerMidScreen && 'none'}
       bgFluid={latest_post_bg}
       fluid

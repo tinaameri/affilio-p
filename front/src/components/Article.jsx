@@ -10,19 +10,20 @@ export default function Article({ content }) {
         <Grid.Col>
           <article className="article-post">
             {content?.body ? <Markdown text={content?.body} /> : null}
-            <Markdown text={content?.body} />
             {content?.article_button &&
               content?.article_button?.map((item, index) => (
                 <Box key={index}>
                   <Markdown text={item?.body} />
-                  <Center>
-                    <ButtonComponent
-                      type={item?.button?.type}
-                      href={item?.button?.link}
-                      title={item?.button?.title}
-                      targetBlank={item?.button?.newPage}
-                    />
-                  </Center>
+                  {content?.article_button?.item?.button && (
+                    <Center>
+                      <ButtonComponent
+                        type={item?.button?.type}
+                        href={item?.button?.link}
+                        title={item?.button?.title}
+                        targetBlank={item?.button?.newPage}
+                      />
+                    </Center>
+                  )}
                 </Box>
               ))}
           </article>

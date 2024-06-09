@@ -1,10 +1,16 @@
 {
   "collectionName": "components_page_element_article_buttons",
   "info": {
-    "displayName": "article_button"
+    "displayName": "article_button",
+    "description": ""
   },
   "options": {},
   "attributes": {
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "page-element.button"
+    },
     "body": {
       "type": "customField",
       "options": {
@@ -12,11 +18,6 @@
         "preset": "rich"
       },
       "customField": "plugin::ckeditor.CKEditor"
-    },
-    "button": {
-      "type": "component",
-      "repeatable": false,
-      "component": "page-element.button"
     }
   }
 }
