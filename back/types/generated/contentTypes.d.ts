@@ -780,11 +780,6 @@ export interface ApiConfigConfig extends Schema.SingleType {
         max: 3;
       }>;
     Gdpr: Attribute.Component<'shared.gdpr'>;
-    copy_right: Attribute.Text &
-      Attribute.Required &
-      Attribute.SetMinMaxLength<{
-        maxLength: 2000;
-      }>;
     trust_logo: Attribute.Component<'page-element.trust-logo', true>;
     social_media: Attribute.Component<'page-element.social', true>;
     logo: Attribute.Component<'page-element.logo'>;
@@ -792,6 +787,14 @@ export interface ApiConfigConfig extends Schema.SingleType {
     header_button: Attribute.Component<'page-element.drop-down-menu'>;
     newsletter: Attribute.Component<'page-element.newsletter'>;
     top_header_blog: Attribute.Component<'page-element.top-header-blog'>;
+    copy_right: Attribute.RichText &
+      Attribute.CustomField<
+        'plugin::ckeditor.CKEditor',
+        {
+          output: 'HTML';
+          preset: 'light';
+        }
+      >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<

@@ -33,11 +33,6 @@
       "repeatable": false,
       "component": "shared.gdpr"
     },
-    "copy_right": {
-      "type": "text",
-      "required": true,
-      "maxLength": 2000
-    },
     "trust_logo": {
       "displayName": "trust_logo",
       "type": "component",
@@ -77,6 +72,14 @@
       "type": "component",
       "repeatable": false,
       "component": "page-element.top-header-blog"
+    },
+    "copy_right": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "light"
+      },
+      "customField": "plugin::ckeditor.CKEditor"
     }
   }
 }

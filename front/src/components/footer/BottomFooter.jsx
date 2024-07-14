@@ -23,13 +23,12 @@ export default function BottomFooter({ copy_right, social }) {
         >
           <Text
             fz="sm"
-            color="gray.2"
+            color="white"
             ta={smallerLgScreen && 'center'}
-            py={smallerLgScreen && 'sm'}
+            pt={smallerLgScreen && 'sm'}
             px={smallerLgScreen && 'lg'}
-          >
-            {copy_right}
-          </Text>
+            dangerouslySetInnerHTML={{ __html: copy_right }}
+          />
           <Social social={social} position="footer" />
         </Flex>
       </Container>
