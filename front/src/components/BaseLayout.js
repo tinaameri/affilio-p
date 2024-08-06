@@ -54,7 +54,7 @@ const initAnalytics = () => {
   })(window, document, 'script', 'dataLayer', 'GTM-NW3BSKV');
 
 
-  
+
   //   //**TODO hotjar**//
   //   //! change hjid
   //   //** (function (h, o, t, j, a, r) {
@@ -75,6 +75,7 @@ export default function BaseLayout({ config, children, slug }) {
     const storageStateOption = JSON.parse(localStorage.getItem('option'));
     const analytics = storageStateOption?.analytics;
     //const essential = storageStateOption?.essential;
+    const visited = localStorage.getItem('visited');
 
     if (analytics === true) {
       initAnalytics();
@@ -83,22 +84,28 @@ export default function BaseLayout({ config, children, slug }) {
     // }
     initIntrack();
 
-    if (
-      !modalOpenState.showModalGpdr &&
-      storageStateOption !== null &&
-      !shouldHideGDPR
-    ) {
+    if (!visited) {
+      localStorage.setItem('visited', 'true');
       window.Intk('updateProfile', {
         attributes: {
           affilio: true,
         },
       });
+    }
+
+    if (
+      !modalOpenState.showModalGpdr &&
+      storageStateOption !== null &&
+      !shouldHideGDPR
+    ) {
+
       window.Intk('InitWebPush', {
         isRTL: true,
         widget: {
           enable: true,
         },
       });
+      window?.Intk('initOnSiteMessaging', {});
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
