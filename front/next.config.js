@@ -339,6 +339,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/sellers/${encodeURIComponent('ارتباط-با-ناشران-جدید-همکاری-در-فروش')}`,
+        destination:
+          '/blog/post/4_نکته_مهم_در_برقراری_ارتباط_با_ناشران_جدید_همکاری_در_فروش',
+        permanent: true,
+      },
+      {
         source: '/blog/blog/affiliate-for-online-retailers',
         destination:
           '/blog/post/افیلیت_مارکتینگ_برای_خرده%E2%80%8Cفروش%E2%80%8Cهای_آنلاین',
