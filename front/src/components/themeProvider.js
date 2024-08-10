@@ -1173,17 +1173,24 @@ export default function ThemeProvider(props) {
                   },
                   '.article-post': {
                     fontWeight: 500,
-                    paddingBottom: '30px',
+                    //paddingBottom: '30px',
+                    padding: '30px 0px',
                     lineHeight: 1.8,
+                    'p:has(>img),p:has(>span.text-gray)': {
+                      textAlign: 'center',
+                      color: `${theme.colors.gray[7]}!important`,
+                    },
                     img: {
-                      width: '100%',
-                      height: '400px',
-                      objectFit: 'cover',
+                      maxWidth: '100%',
+                      //height: '400px',
+                      objectFit: 'contain',
                       borderRadius: '15px',
                       margin: '30px 0',
-
-                      [theme.fn.smallerThan('lg')]: {
-                        height: '350px',
+                      // [theme.fn.smallerThan('lg')]: {
+                      //   height: '350px',
+                      // },
+                      '&.real-size': {
+                        height: 'unset',
                       },
                     },
                     p: {

@@ -179,15 +179,16 @@ export default function Post({ post, allPosts, config }) {
               mt="xs"
             >
               {items.map((item, index) => (
-                <Text
-                  fz="sm"
-                  component={Link}
-                  href={item?.href}
-                  key={index}
-                  lineClamp={1}
-                >
-                  {item?.title}
-                </Text>
+                <Box w="max-content" key={index}>
+                  <Text
+                    fz="sm"
+                    component={Link}
+                    href={item?.href}
+                    lineClamp={1}
+                  >
+                    {item?.title}
+                  </Text>{' '}
+                </Box>
               ))}
             </Breadcrumbs>
             <Box m="15px 12px 0 13px">
