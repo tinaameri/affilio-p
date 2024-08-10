@@ -55,7 +55,6 @@ const initAnalytics = () => {
 
   window?.Intk('initOnSiteMessaging', {});
 
-
   //   //**TODO hotjar**//
   //   //! change hjid
   //   //** (function (h, o, t, j, a, r) {
@@ -94,9 +93,7 @@ export default function BaseLayout({ config, children, slug }) {
       });
     }
 
-    if (
-      storageStateOption !== null
-    ) {
+    if (storageStateOption !== null) {
       window.Intk('InitWebPush', {
         isRTL: true,
         widget: {

@@ -10,7 +10,9 @@ export default function Article({ content }) {
       <Layout>
         <Grid.Col>
           <article className="article-post">
-            {content?.body ? <Markdown text={replaceBaseUrlsInMarkdown(content?.body)} /> : null}
+            {content?.body ? (
+              <Markdown text={replaceBaseUrlsInMarkdown(content?.body)} />
+            ) : null}
             {content?.article_button &&
               content?.article_button?.map((item, index) => (
                 <Box key={index}>
