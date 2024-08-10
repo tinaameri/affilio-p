@@ -53,6 +53,7 @@ const initAnalytics = () => {
     f.parentNode.insertBefore(j, f);
   })(window, document, 'script', 'dataLayer', 'GTM-NW3BSKV');
 
+  window?.Intk('initOnSiteMessaging', {});
 
 
   //   //**TODO hotjar**//
@@ -88,24 +89,20 @@ export default function BaseLayout({ config, children, slug }) {
       localStorage.setItem('visited', 'true');
       window.Intk('updateProfile', {
         attributes: {
-          affilio: true,
+          visites_affilio: true,
         },
       });
     }
 
     if (
-      !modalOpenState.showModalGpdr &&
-      storageStateOption !== null &&
-      !shouldHideGDPR
+      storageStateOption !== null
     ) {
-
       window.Intk('InitWebPush', {
         isRTL: true,
         widget: {
           enable: true,
         },
       });
-      window?.Intk('initOnSiteMessaging', {});
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

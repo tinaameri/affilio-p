@@ -1139,11 +1139,11 @@ export default function ThemeProvider(props) {
                       fontSize: '14px',
                     },
                   '.mantine-rtl-Breadcrumbs-root a': {
-                    //minWidth: 'fit-content',
+                    minWidth: 'fit-content',
 
-                    '&:nth-child(1)': {
-                      minWidth: '64px',
-                    },
+                    // '&:nth-child(1)': {
+                    //   minWidth: '64px',
+                    // },
                   },
 
                   '.icon-right,.icon-bottom': {

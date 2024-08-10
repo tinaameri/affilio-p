@@ -63,7 +63,7 @@ export default function Post({ post, allPosts, config }) {
   const largerSmallScreen = useMediaQuery('(min-width: 37.5em)');
 
   const items = [
-    { title: 'صفحه اصلی', href: '/' },
+    { title: 'افیلو', href: '/' },
     { title: 'اخبار', href: '/blog' },
   ];
   const currentCategory = post?.categories?.data?.length
