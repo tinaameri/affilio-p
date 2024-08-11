@@ -104,7 +104,7 @@ export default function Category({
           ],
         }}
       />
-      <Box mt="150px">
+      <Box mt="50px">
         <Posts
           posts={posts}
           totalPages={totalPages}

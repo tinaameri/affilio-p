@@ -44,8 +44,34 @@ const nextConfig = {
         permanent: true,
       },
       {
+
+        source: '/blog/category/blog/:category/page/:page',
+        destination: '/blog/category/:category/page/:page',
+        permanent: true,
+      },
+      {
+        source: '/بلاگ-افیلیو/page/:page',
+        destination: '/blog/page/:page',
+        permanent: true,
+      },
+      {
+        source: '/pages/حریم خصوصی',
+        destination: '/pages/privacy-policy',
+        permanent: true,
+      },
+      {
         source: '/pages/private-policy',
         destination: '/pages/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/pages/cookie-policy-doc',
+        destination: '/pages/cookie-policy',
+        permanent: true,
+      },
+      {
+        source: '/pages/قوانین کوکی',
+        destination: '/pages/cookie-policy',
         permanent: true,
       },
       {
@@ -79,6 +105,24 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blog/category/guide',
+        destination: '/blog/category/guide/page/1',
+        permanent: true,
+      }, {
+        source: '/blog/category/blog/marketing-general-articles/page/1',
+        destination: '/blog/category/marketing-general-articles/page/1',
+        permanent: true,
+      },
+      {
+        source: '/blog/guide/faq',
+        destination: '/blog/post/سوالات_متداول_سیستم_همکاری_در_فروش_افیلیو',
+        permanent: true,
+      }, {
+        source: `/${encodeURIComponent('سوالات-متداول-تب-پروفایل-کاربری')}`,
+        destination: '/blog/post/سوالات_متداول_سیستم_همکاری_در_فروش_افیلیو',
+        permanent: true,
+      },
+      {
         source: `/pages/${encodeURIComponent('قوانین و مقررات')}`,
         destination: '/pages/terms-conditions',
         permanent: true,
@@ -108,6 +152,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/guide/${encodeURIComponent('آموزش-استفاده-از-پنل-کاربری-افیلیو-برا')}`,
+        destination: 'blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+        permanent: true,
+      },
+      {
+        source: '/blog/guide/panel_tutorial',
+        destination: 'blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+        permanent: true,
+      },
+      {
         source: '/blog/best-practices/best-affiliate-marketing-examples',
         destination:
           '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
@@ -121,6 +175,11 @@ const nextConfig = {
       },
       {
         source: `/blog/sellers/${encodeURIComponent('شروع-افیلیت-مارکتینگ')}`,
+        destination:
+          '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
+        permanent: true,
+      }, {
+        source: `/blog/sellers/${encodeURIComponent('شروع-افیلیت-مارکتینگ')}/feed`,
         destination:
           '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
         permanent: true,
@@ -155,6 +214,17 @@ const nextConfig = {
       },
       {
         source: `/api/blog/post/${encodeURIComponent('تاکتیک‌های_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان')}`,
+        destination:
+          '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
+        permanent: true,
+      },
+      {
+        source: `/blog/blog/${encodeURIComponent('میکرو-اینفلوئنسر-مارکتینگ')}`,
+        destination:
+          '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
+        permanent: true,
+      },  {
+        source: `/blog/blog/${encodeURIComponent('میکرواینفلوئنسر-مارکتینگ-در-fmcg')}`,
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
         permanent: true,
@@ -281,6 +351,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/sellers/${encodeURIComponent('برنامه-وفاداری-مشتریان')}`,
+        destination:
+          '/blog/post/چگونه_با_برنامه_وفاداری_مشتریان،_برند_خود_را_ارتقا_دهیم؟',
+        permanent: true,
+      },
+      {
         source: `/blog/sellers/${encodeURIComponent('وفاداری-مشتری-با-همکاری-در-فروش')}`,
         destination:
           '/blog/post/چگونه_با_برنامه_وفاداری_مشتریان،_برند_خود_را_ارتقا_دهیم؟',
@@ -364,6 +440,10 @@ const nextConfig = {
       },
       {
         source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}`,
+        destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
+        permanent: true,
+      }, {
+        source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}/feed`,
         destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
         permanent: true,
       },
@@ -734,6 +814,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/blog/online-marketing/direct-response-marketing',
+        destination: '/blog/post/بازاریابی_پاسخ_مستقیم_چیست؟',
+        permanent: true,
+      },
+      {
         source: `/blog/online-marketing/${encodeURIComponent('بازاریابی-پاسخ-مستقیم-چیست')}`,
         destination: '/blog/post/بازاریابی_پاسخ_مستقیم_چیست؟',
         permanent: true,
@@ -790,18 +875,24 @@ const nextConfig = {
           '/blog/post/چگونه_برای_کمپین%E2%80%8Cهای_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
         permanent: true,
       },
-      // {
-      //   source: '/blog/online-marketing/how-to-upsell-like-a-pro',
-      //   destination:
-      //     '/blog/post/چگونه_مانند_یک_حرفه_ای_آپسل_(Upsell)_انجام_دهیم؟',
-      //   permanent: true,
-      // },
-      // {
-      //   source: `/api/blog/post/${encodeURIComponent('چگونه_مانند_یک_حرفه_ای_آپسل_(Upsell)_انجام_دهیم؟')}`,
-      //   destination:
-      //     '/blog/post/چگونه_مانند_یک_حرفه_ای_آپسل_(Upsell)_انجام_دهیم؟',
-      //   permanent: true,
-      // },
+      {
+        source: '/blog/online-marketing/how-to-upsell-like-a-pro',
+        destination:
+          '/blog/post/%DA%86%DA%AF%D9%88%D9%86%D9%87_%D9%85%D8%A7%D9%86%D9%86%D8%AF_%DB%8C%DA%A9_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%A2%D9%BE%D8%B3%D9%84_%28Upsell%29_%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D8%AF%D9%87%DB%8C%D9%85%D8%9F',
+        permanent: true,
+      },
+      {
+        source: `/api/blog/post/%DA%86%DA%AF%D9%88%D9%86%D9%87_%D9%85%D8%A7%D9%86%D9%86%D8%AF_%DB%8C%DA%A9_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%A2%D9%BE%D8%B3%D9%84_%28Upsell%29_%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D8%AF%D9%87%DB%8C%D9%85%D8%9F`,
+        destination:
+          '/blog/post/%DA%86%DA%AF%D9%88%D9%86%D9%87_%D9%85%D8%A7%D9%86%D9%86%D8%AF_%DB%8C%DA%A9_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%A2%D9%BE%D8%B3%D9%84_%28Upsell%29_%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D8%AF%D9%87%DB%8C%D9%85%D8%9F',
+        permanent: true,
+      },
+      {
+        source: `/blog/blog/${encodeURIComponent('آپسل')}`,
+        destination:
+          '/blog/post/%DA%86%DA%AF%D9%88%D9%86%D9%87_%D9%85%D8%A7%D9%86%D9%86%D8%AF_%DB%8C%DA%A9_%D8%AD%D8%B1%D9%81%D9%87_%D8%A7%DB%8C_%D8%A2%D9%BE%D8%B3%D9%84_%28Upsell%29_%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D8%AF%D9%87%DB%8C%D9%85%D8%9F',
+        permanent: true,
+      },
       // {
       //   source: `/blog/blog/${encodeURIComponent('وفاداری_به_برند:_هر_آنچه_که_فروشندگان_همکاری_در_فروش_باید_بدانند')}`,
       //   destination:
@@ -840,6 +931,11 @@ const nextConfig = {
       },
       {
         source: `/blog/online-marketing/${encodeURIComponent('افزایش-نرخ-بازگشت-کاربران')}`,
+        destination: '/blog/post/4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران',
+        permanent: true,
+      },
+      {
+        source: `/blog/blog/${encodeURIComponent('افزایش-نرخ-بازگشت-کاربران')}`,
         destination: '/blog/post/4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران',
         permanent: true,
       },

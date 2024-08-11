@@ -152,15 +152,15 @@ export default function ThemeProvider(props) {
                     styles: (theme) => ({
                       root: {
                         '&:is(h1),&:is(h2),&:is(h3),&:is(h4),&:is(h5),&:is(h6)':
-                          {
-                            fontWeight: 800,
-                            lineHeight: 'normal',
-                            margin: '0',
-                            padding: '0',
-                            '*': {
-                              fontWeight: 'bold',
-                            },
+                        {
+                          fontWeight: 800,
+                          lineHeight: 'normal',
+                          margin: '0',
+                          padding: '0',
+                          '*': {
+                            fontWeight: 'bold',
                           },
+                        },
                         '&:is(h2),&:is(h3),&:is(h4),&:is(h5),&:is(h6)': {
                           fontWeight: 800,
                           lineHeight: 'normal',
@@ -659,14 +659,14 @@ export default function ThemeProvider(props) {
                     boxShadow: '2px 2px 20px 0px rgba(0, 0, 0, 0.15)',
                   },
                   '.wrapperHeader .menu-link a,.wrapperHeader .menu-link span':
-                    {
-                      color: theme.colors.primary[4],
-                      fontWeight: 800,
-                    },
+                  {
+                    color: theme.colors.primary[4],
+                    fontWeight: 800,
+                  },
                   '.wrapperHeader .mantine-rtl-Burger-burger,.wrapperHeader .mantine-rtl-Burger-burger::before,.wrapperHeader .mantine-rtl-Burger-burger::after':
-                    {
-                      backgroundColor: theme.colors.primary[4],
-                    },
+                  {
+                    backgroundColor: theme.colors.primary[4],
+                  },
                   '.dropDownMenu': {
                     position: 'relative',
                     '.mantine-rtl-Menu-dropdown': {
@@ -952,19 +952,19 @@ export default function ThemeProvider(props) {
                   },
 
                   '.mantine-rtl-Input-wrapper .mantine-rtl-Input-input[data-invalid] ':
-                    {
-                      borderBottom: `1px solid ${theme.colors.error[1]}`,
-                      marginTop: '1px',
-                      color: theme.colors.error[1],
-                    },
+                  {
+                    borderBottom: `1px solid ${theme.colors.error[1]}`,
+                    marginTop: '1px',
+                    color: theme.colors.error[1],
+                  },
 
                   '.newsletter-input .mantine-rtl-Input-input[data-invalid] ': {
                     borderBottom: `unset`,
                   },
                   '.login .mantine-rtl-Input-wrapper .mantine-rtl-Input-input[data-invalid] ':
-                    {
-                      border: `1px solid ${theme.colors.error[1]}`,
-                    },
+                  {
+                    border: `1px solid ${theme.colors.error[1]}`,
+                  },
                   '.article-terms *': {
                     color: theme.colors.primary[4],
                   },
@@ -1133,11 +1133,11 @@ export default function ThemeProvider(props) {
                     margin: '0 3px',
                   },
                   '.mantine-rtl-Breadcrumbs-root a,.mantine-rtl-Breadcrumbs-separator':
-                    {
-                      color: theme.colors.gray[7],
-                      fontWeight: 500,
-                      fontSize: '14px',
-                    },
+                  {
+                    color: theme.colors.gray[7],
+                    fontWeight: 500,
+                    fontSize: '14px',
+                  },
                   '.mantine-rtl-Breadcrumbs-root a': {
                     minWidth: 'fit-content',
 
@@ -1289,26 +1289,26 @@ export default function ThemeProvider(props) {
                         justifyContent: 'flex-start',
                       },
                       '.mantine-rtl-Text-root , .mantine-rtl-Text-root:not([data-active]) ':
-                        {
-                          width: '40px',
-                          height: '40px',
+                      {
+                        width: '40px',
+                        height: '40px',
 
-                          borderRadius: '50%',
-                          color: 'white',
-                          fontWeight: 900,
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          background: theme.colors.secondary[0],
-                          boxShadow: '0px 0px 0px 10px #FDE1D7',
+                        borderRadius: '50%',
+                        color: 'white',
+                        fontWeight: 900,
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        background: theme.colors.secondary[0],
+                        boxShadow: '0px 0px 0px 10px #FDE1D7',
 
-                          [`@media (max-width: ${em(600)})`]: {
-                            width: '25px',
-                            height: '25px',
-                            fontSize: '12px',
-                            boxShadow: '0px 0px 0px 7px #dfecee',
-                          },
+                        [`@media (max-width: ${em(600)})`]: {
+                          width: '25px',
+                          height: '25px',
+                          fontSize: '12px',
+                          boxShadow: '0px 0px 0px 7px #dfecee',
                         },
+                      },
                       '&:hover': {
                         backgroundColor: 'unset',
                       },
