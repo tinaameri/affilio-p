@@ -223,7 +223,7 @@ const nextConfig = {
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
         permanent: true,
-      },  {
+      }, {
         source: `/blog/blog/${encodeURIComponent('میکرواینفلوئنسر-مارکتینگ-در-fmcg')}`,
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
