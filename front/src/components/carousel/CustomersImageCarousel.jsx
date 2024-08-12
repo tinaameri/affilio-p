@@ -61,7 +61,6 @@ export default function CustomersCarousel({
             modules={[FreeMode, Autoplay]}
             className={`"mySwiper"  ${customers?.length < 4 && 'slide-center'}`}
           >
-            {console.log(customers?.length < 4)}
             {customers?.map((item, index) => (
               <SwiperSlide key={index}>
                 <Box pb="50px" h="160px" className="flex-center">

@@ -86,7 +86,7 @@ export default function BaseLayout({ config, children, slug }) {
 
     if (!visited) {
       localStorage.setItem('visited', 'true');
-      window.Intk('updateProfile', {
+      window?.Intk('updateProfile', {
         attributes: {
           visites_affilio: true,
         },
@@ -94,7 +94,7 @@ export default function BaseLayout({ config, children, slug }) {
     }
 
     if (storageStateOption !== null) {
-      window.Intk('InitWebPush', {
+      window?.Intk('InitWebPush', {
         isRTL: true,
         widget: {
           enable: true,
@@ -103,7 +103,7 @@ export default function BaseLayout({ config, children, slug }) {
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [modalOpenState.showModalGpdr]);
+  }, [modalOpenState?.showModalGpdr]);
 
   // const [show, setShow] = useState(true);
 

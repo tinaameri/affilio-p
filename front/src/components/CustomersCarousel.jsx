@@ -49,7 +49,6 @@ export default function CustomersCarousel({ customers }) {
             modules={[FreeMode, Autoplay]}
             className="mySwiper"
           >
-            {/* {console.log(customers?.seller,'>>>seller')} */}
             {customers?.seller?.map((item, index) => (
               <SwiperSlide key={index}>
                 <Flex
