@@ -13,6 +13,7 @@ export default function DynamicPage({ contactForm, content, config }) {
         seo={content?.seo}
         config={config}
         heroImage={content?.image?.data?.attributes?.url}
+        //metaTitle={pageData?.title}
       />
       <Container fluid className="w-100" size="xl" p="0" pos="relative">
         <ContactInfo content={content} />

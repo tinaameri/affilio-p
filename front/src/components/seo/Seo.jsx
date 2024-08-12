@@ -1,7 +1,7 @@
 import React from 'react';
 import { LocalBusinessJsonLd, LogoJsonLd, NextSeo } from 'next-seo';
 import Head from 'next/head';
-import { IMAGES_BASE_UR } from '@/api/clinet';
+import { BASE_URL, IMAGES_BASE_UR } from '@/api/clinet';
 import { useRouter } from 'next/router';
 import {
   MetaSocial,
@@ -9,12 +9,23 @@ import {
   getTypeOfImage,
 } from '@/components/seo/Meta';
 
-export default function Seo({ seo, localHeroImage, config, metaTitle }) {
+export default function Seo({ seo, config, metaTitle, heroImage }) {
   const router = useRouter();
+  //const localLogo = headerLogo?.data?.attributes?.url;
   const localLogo = config?.logo?.header?.data?.attributes?.url;
+
   const logo = IMAGES_BASE_UR + localLogo;
-  const heroImage = IMAGES_BASE_UR + localHeroImage;
-  const typeOfImage = seo?.metaImage?.data?.attributes?.url.split('.').pop();
+  const typeOfImage =
+    seo?.metaImage?.data?.attributes?.url !== undefined
+      ? seo?.metaImage?.data?.attributes?.url?.split('.')?.pop()
+      : localLogo?.split('.')?.pop();
+  const socialTitle = seo?.twitter?.title || seo?.metaTitle || metaTitle;
+  const socialDescription = seo?.metaDescription;
+  const metaPageImage =
+    seo?.metaImage?.data?.attributes?.url === undefined
+      ? logo
+      : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`;
+  const socialImage = metaPageImage;
 
   return (
     <>
@@ -27,35 +38,39 @@ export default function Seo({ seo, localHeroImage, config, metaTitle }) {
             }}
           />
         )}
-        <link rel="preload" href={heroImage} as="image" />
       </Head>
-      <LogoJsonLd logo={logo} url={`${IMAGES_BASE_UR}`} />
+      <LogoJsonLd logo={logo} url={BASE_URL} />
       {router?.asPath !== '/blog' && (
         <NextSeo
           title={seo?.metaTitle || metaTitle}
           description={seo?.metaDescription}
-          additionalMetaTags={MetaSocial({ seo })}
-          canonical={seo?.canonicalURL}
-          // index={false}
-          // noindex={true}
-          // follow={false}
-          // nofollow={true}
-          // // follow={seo?.metaRobots?.follow === false ? false : true}
-          // // nofollow={true}
+          keywords={seo?.keywords}
+          additionalMetaTags={MetaSocial({
+            seo,
+            heroImage,
+            socialTitle,
+            socialDescription,
+            socialImage,
+            siteName: config?.site_name,
+          })}
+          canonical={seo?.canonicalURL || BASE_URL + decodeURI(router?.asPath)}
+          index={seo?.metaRobots?.index === false ? false : true}
+          noindex={seo?.metaRobots?.index === false ? true : false}
+          follow={seo?.metaRobots?.follow === false ? false : true}
+          nofollow={seo?.metaRobots?.follow === false ? true : false}
           openGraph={{
             type: 'website',
-            url: `${IMAGES_BASE_UR}${router.asPath}`,
+            siteName: config?.site_name,
+            url: `${BASE_URL}${router.asPath}`,
             title: seo?.metaTitle || metaTitle,
             description: seo?.metaDescription,
-            canonical: seo?.canonical ?? seo?.canonicalURL,
+            canonical:
+              seo?.canonicalURL || BASE_URL + decodeURI(router?.asPath),
             images: [
               {
-                url:
-                  seo?.metaImage?.data?.attributes?.url === undefined
-                    ? logo
-                    : `${IMAGES_BASE_UR}${seo?.metaImage?.data?.attributes?.url}`,
-                width: 600,
-                height: 700,
+                url: metaPageImage,
+                width: seo?.imageWidth || 1200,
+                height: seo?.imageHeight || 630,
                 alt: metaTitle,
                 type: getTypeOfImage(typeOfImage),
               },

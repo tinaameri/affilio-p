@@ -153,12 +153,12 @@ const nextConfig = {
       },
       {
         source: `/blog/guide/${encodeURIComponent('آموزش-استفاده-از-پنل-کاربری-افیلیو-برا')}`,
-        destination: 'blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+        destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
         permanent: true,
       },
       {
         source: '/blog/guide/panel_tutorial',
-        destination: 'blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+        destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
         permanent: true,
       },
       {
