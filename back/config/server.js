@@ -8,4 +8,5 @@ module.exports = ({ env }) => ({
     populateRelations: env.bool('WEBHOOKS_POPULATE_RELATIONS', false),
   },
   url:env('SERVER_URL', '/'),
+  // url:"https://affilio.ir/api"
 });
