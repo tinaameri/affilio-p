@@ -1,11 +1,7 @@
 import Posts from '@/components/blog/Posts';
 import TopHeader from '@/components/blog/TopHeader';
 import LatestPost from '@/components/blog/LatestPost';
-import {
-  IMAGES_BASE_UR,
-  PAGINATION_POSTS_PER_PAGE,
-  REVALIDATE_RATE,
-} from '@/api/clinet';
+import { PAGINATION_POSTS_PER_PAGE, REVALIDATE_RATE } from '@/api/clinet';
 import { requestPosts } from '@/api/query/blogPosts';
 import PostPagination from '@/components/blog/PostPagination';
 import PostSeo from '@/components/blog/PostSeo';
@@ -18,13 +14,12 @@ export async function getStaticProps() {
         categories: response?.blogCategories?.data || [],
         totalPages: Math.ceil(
           response?.blogPosts?.meta?.pagination?.total /
-          PAGINATION_POSTS_PER_PAGE,
+            PAGINATION_POSTS_PER_PAGE,
         ),
         currentPage: 1,
         config: response?.config?.data?.attributes,
         gdpr: response?.config?.data?.attributes?.Gdpr || [],
         seo: response?.blog?.data?.attributes?.seo || null,
-
       },
       revalidate: REVALIDATE_RATE,
     };
@@ -40,8 +35,7 @@ export default function Post({
   totalPages,
   currentPage,
   config,
-  gdpr,
-  seo
+  seo,
 }) {
   var data = [];
   for (var i = 1; i <= totalPages; i++) {
@@ -60,7 +54,7 @@ export default function Post({
         //metaTitle={post?.title}
         type="Blog Posting"
 
-      //typeOfImage={typeOfImage}
+        //typeOfImage={typeOfImage}
       />
 
       <TopHeader

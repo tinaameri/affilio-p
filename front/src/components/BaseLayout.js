@@ -75,7 +75,7 @@ export default function BaseLayout({ config, children, slug }) {
     const storageStateOption = JSON.parse(localStorage?.getItem('option'));
     const analytics = storageStateOption?.analytics;
     //const essential = storageStateOption?.essential;
-    const visited = localStorage.getItem('visited');
+    // const visited = localStorage.getItem('visited');
 
     if (analytics === true) {
       initAnalytics();

@@ -41,14 +41,13 @@ import Article from './Article';
 import ButtonComponent from './button/Button';
 import Head from 'next/head';
 export default function DynamicPage({ pageData, config, seo, posts }) {
-  const data = pageData?.page_dynamic_sections
+  const data = pageData?.page_dynamic_sections;
   const heroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
     ?.map((item) => item?.media.data?.attributes?.url);
 
   return (
     <>
-
       <Head>
         <link rel="preload" href={`${IMAGES_BASE_UR}${heroImage}`} as="image" />
       </Head>
@@ -116,7 +115,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                 <>
                   <Carousel
                     customers={section}
-                  //className="white-images"
+                    //className="white-images"
                   />
                 </>
               ) : section?.__typename ===
@@ -141,7 +140,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                 <Banner
                   title={section?.title}
                   description={section?.description}
-                //customers={section?.data?.carousel}
+                  //customers={section?.data?.carousel}
                 />
               ) : section.__typename === 'ComponentPageSection2ColWithImage' ? (
                 <>
@@ -152,9 +151,9 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                     // btnColor="secondary.1"
 
                     content={section}
-                  // color={
-                  //   section.cardBackground === 'pattern' ? 'white' : null
-                  // }
+                    // color={
+                    //   section.cardBackground === 'pattern' ? 'white' : null
+                    // }
                   />
                 </>
               ) : section?.__typename ===
@@ -172,7 +171,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                        section?.verticalCardBackground
+                          section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'white'
@@ -182,7 +181,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                        section?.verticalCardBackground
+                          section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'white'
@@ -192,7 +191,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                       getKeyByValue(
                         VERTICAL_CARD_BACKGROUNDS,
                         VERTICAL_CARD_BACKGROUNDS[
-                        section?.verticalCardBackground
+                          section?.verticalCardBackground
                         ],
                       ) === 'dark'
                         ? 'primary.9'
@@ -307,20 +306,20 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                   </Center>
                 </>
               ) : // : section.__typename === "ComponentPageSectionContactUsInfo" ? (
-                //   <>
-                //     <ContactInfo
-                //       content={section}
+              //   <>
+              //     <ContactInfo
+              //       content={section}
 
-                //     // instagram={section?.data?.social?.instagram}
-                //     // linkedin={section?.data?.social?.linkedin}
-                //     />
-                //     <RequestDemo demo={content?.section_request_demo} source='contact-us' py='40px' />
+              //     // instagram={section?.data?.social?.instagram}
+              //     // linkedin={section?.data?.social?.linkedin}
+              //     />
+              //     <RequestDemo demo={content?.section_request_demo} source='contact-us' py='40px' />
 
-                //   </>
-                // ) : section.__typename === "ComponentPageSectionContactUsForm" ?
-                //   <> <RequestDemo demo={section} source='contact-us' py='40px' />
-                //   </>
-                null
+              //   </>
+              // ) : section.__typename === "ComponentPageSectionContactUsForm" ?
+              //   <> <RequestDemo demo={section} source='contact-us' py='40px' />
+              //   </>
+              null
             }
           </React.Fragment>
         ))}
