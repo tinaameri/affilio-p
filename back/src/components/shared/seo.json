@@ -42,6 +42,12 @@
     },
     "canonicalURL": {
       "type": "string"
+    },
+    "twitter": {
+      "displayName": "Twitter",
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.twitter"
     }
   }
 }

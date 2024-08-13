@@ -5,20 +5,30 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { MetaSocial, getTypeOfImage } from '@/components/seo/Meta';
 
-export default function PostSeo({ post, seo }) {
+export default function PostSeo({ post, seo, config }) {
   const router = useRouter();
+  const localLogo = config?.logo?.seo?.data?.attributes?.url;
+  const logo = IMAGES_BASE_UR + localLogo;
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
+  const metaPostImage = seo?.metaImage?.data?.attributes?.url;
   const [postImage, setPostImage] = useState('');
   useEffect(() => {
-    setPostImage(IMAGES_BASE_UR + postImageLocal);
-  }, [postImageLocal]);
+    if (metaPostImage) {
+      setPostImage(IMAGES_BASE_UR + metaPostImage);
+    } else if (postImageLocal) {
+      setPostImage(IMAGES_BASE_UR + postImageLocal);
+    }
 
+    setPostImage(logo);
+  }, [postImageLocal, metaPostImage]);
   const typeOfImage = postImageLocal?.split('.').pop();
-  const metaPostImage =
-    seo === null || seo?.metaImage?.data === undefined
-      ? postImage
-      : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
-
+  const socialDescription = seo?.metaDescription;
+  const socialTitle = seo?.metaTitle || post?.title;
+  // const metaPostImage =
+  //   seo === null || seo?.metaImage?.data === undefined
+  //     ? postImage
+  //     : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
+  const socialImage = postImage;
   return (
     <>
       {seo?.structuredData !== null && (
@@ -31,10 +41,10 @@ export default function PostSeo({ post, seo }) {
           />
         </Head>
       )}
+
       <ArticleJsonLd
-        type="Article"
         useAppDir={false}
-        url={BASE_URL + router?.asPath}
+        url={BASE_URL + decodeURI(router?.asPath)}
         title={post?.title}
         images={postImage}
         datePublished={post?.publishedAt}
@@ -42,24 +52,36 @@ export default function PostSeo({ post, seo }) {
         description={seo?.metaDescription}
         isAccessibleForFree={true}
       />
+
       <NextSeo
-        title={seo?.metaTitle || post?.title}
+        type="Article"
+        title={seo?.metaTitle ?? post?.title}
         description={seo?.metaDescription}
-        canonical={seo?.canonicalURL}
+        // canonical={
+        //   seo?.canonicalURL || BASE_URL + '/blog/post/' + router?.query?.slug
+        // }
+        keywords={seo?.keywords}
+        canonical={seo?.canonicalURL || BASE_URL + decodeURI(router?.asPath)}
         images={[
           {
             url: postImage,
           },
         ]}
-        additionalMetaTags={MetaSocial({ seo })}
-        // index={seo?.metaRobots?.index ?? true}
-        // noindex={!seo?.metaRobots?.index ?? false}
-        // follow={seo?.metaRobots?.follow ?? true}
-        // nofollow={!seo?.metaRobots?.follow ?? false}
+        additionalMetaTags={MetaSocial({
+          socialTitle,
+          socialDescription,
+          socialImage,
+          siteName: config?.site_name,
+        })}
+        // index={seo?.metaRobots?.index === false ? false : true}
+        // noindex={seo?.metaRobots?.index === false ? true : false}
+        // follow={seo?.metaRobots?.follow === false ? false : true}
+        // nofollow={seo?.metaRobots?.follow === false ? true : false}
         openGraph={{
-          title: seo?.metaTitle || post?.title,
+          title: seo?.metaTitle ?? post?.title,
           description: seo?.metaDescription,
-          url: `${BASE_URL}${router.asPath}`,
+          url: BASE_URL + decodeURI(router?.asPath),
+          canonical: seo?.canonicalURL || BASE_URL + decodeURI(router?.asPath),
           type: 'Article',
           article: {
             publishedTime: post?.publishedAt,
@@ -67,9 +89,9 @@ export default function PostSeo({ post, seo }) {
           },
           images: [
             {
-              url: metaPostImage,
-              width: 850,
-              height: 450,
+              url: postImage,
+              width: seo?.imageWidth || 1200,
+              height: seo?.imageHeight || 630,
               type: getTypeOfImage(typeOfImage),
               alt: post?.title,
             },

@@ -82,7 +82,7 @@ export default function Page({ pageData, posts, config }) {
   return (
     <>
       <DynamicPage
-        data={pageData?.page_dynamic_sections}
+        pageData={pageData}
         seo={pageData?.seo}
         posts={posts}
         config={config}

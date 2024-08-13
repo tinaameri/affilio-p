@@ -171,10 +171,12 @@ export interface PageElementLogo extends Schema.Component {
   info: {
     displayName: 'Logo';
     icon: 'picture';
+    description: '';
   };
   attributes: {
     header: Attribute.Media & Attribute.Required;
     footer: Attribute.Media & Attribute.Required;
+    seo: Attribute.Media;
   };
 }
 
@@ -800,6 +802,19 @@ export interface SharedSeo extends Schema.Component {
     keywords: Attribute.Text;
     structuredData: Attribute.JSON;
     canonicalURL: Attribute.String;
+    twitter: Attribute.Component<'shared.twitter'>;
+  };
+}
+
+export interface SharedTwitter extends Schema.Component {
+  collectionName: 'components_shared_twitters';
+  info: {
+    displayName: 'Twitter';
+  };
+  attributes: {
+    title: Attribute.String;
+    description: Attribute.Text;
+    image: Attribute.Media;
   };
 }
 
@@ -861,6 +876,7 @@ declare module '@strapi/types' {
       'shared.gdpr': SharedGdpr;
       'shared.meta-social': SharedMetaSocial;
       'shared.seo': SharedSeo;
+      'shared.twitter': SharedTwitter;
     }
   }
 }

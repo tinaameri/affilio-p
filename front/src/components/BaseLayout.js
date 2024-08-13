@@ -72,7 +72,7 @@ export default function BaseLayout({ config, children, slug }) {
   const shouldHideGDPR = router.pathname.startsWith('/users');
 
   useEffect(() => {
-    const storageStateOption = JSON.parse(localStorage.getItem('option'));
+    const storageStateOption = JSON.parse(localStorage?.getItem('option'));
     const analytics = storageStateOption?.analytics;
     //const essential = storageStateOption?.essential;
     const visited = localStorage.getItem('visited');
@@ -84,15 +84,19 @@ export default function BaseLayout({ config, children, slug }) {
     // }
     initIntrack();
 
-    if (!visited) {
-      localStorage.setItem('visited', 'true');
-      window?.Intk('updateProfile', {
-        attributes: {
-          visites_affilio: true,
-        },
-      });
-    }
-
+    // if (!visited) {
+    //   localStorage.setItem('visited', 'true');
+    //   window?.Intk('updateProfile', {
+    //     attributes: {
+    //       visites_affilio: true,
+    //     },
+    //   });
+    // }
+    window?.Intk('updateProfile', {
+      attributes: {
+        visites_affilio: true,
+      },
+    });
     if (storageStateOption !== null) {
       window?.Intk('InitWebPush', {
         isRTL: true,

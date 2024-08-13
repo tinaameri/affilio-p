@@ -7,5 +7,6 @@ module.exports = ({ env }) => ({
   webhooks: {
     populateRelations: env.bool('WEBHOOKS_POPULATE_RELATIONS', false),
   },
-  url: env('SERVER_URL', ''),
+  //url: env('SERVER_URL', ''),
+  url: process.env.NODE_ENV === 'production' ? env('SERVER_URL', '') : env('LOCAL_URL', '')
 });

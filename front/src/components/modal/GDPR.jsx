@@ -26,7 +26,7 @@ export default function GDPR({ content }) {
   const [opened, { toggle }] = useDisclosure(false);
 
   useEffect(() => {
-    const storageState = localStorage.getItem('myStateKey');
+    const storageState = localStorage?.getItem('myStateKey');
     if (storageState === 'accepted' || storageState === 'decline') {
       dispatch({ type: 'Close' });
     } else {

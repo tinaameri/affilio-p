@@ -167,6 +167,15 @@ config {
                 width
               }
             }
+          } 
+            seo {
+            data {
+              id
+              attributes {
+                alternativeText
+                url
+              }
+            }
           }
 
         }
@@ -179,37 +188,31 @@ config {
 
 export const SEO_QUERY = gql`
 
-      seo {
-        metaTitle
-        metaImage {
-          data {
-            attributes {
-              url
-            },
-          }
-        }
-        # metaRobots{
-        #   index
-        #   follow
-        # }
-        metaDescription
-        canonicalURL
-        keywords
-        structuredData
-        metaSocial {
-          socialNetwork
-          title
-          description
-          image {
+          seo {
+          metaTitle
+          metaDescription
+          metaImage {
             data {
               attributes {
                 url
               }
             }
           }
+          keywords
+          structuredData
+          canonicalURL
+          twitter{
+            title
+            description
+            image{
+              data{
+                attributes{
+                  url
+                }
+              }
+            }
+          }
         }
-      }
-
 `;
 export const SLUG_QUERY = gql`
 blogPosts(pagination:{pageSize:100}){
