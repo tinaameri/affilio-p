@@ -44,7 +44,11 @@ const nextConfig = {
         permanent: true,
       },
       {
-
+        source: '/blog/tag/:slug/feed',
+        destination: '/blog/search?query=:slug',
+        permanent: true,
+      },
+      {
         source: '/blog/category/blog/:category/page/:page',
         destination: '/blog/category/:category/page/:page',
         permanent: true,
@@ -108,7 +112,8 @@ const nextConfig = {
         source: '/blog/category/guide',
         destination: '/blog/category/guide/page/1',
         permanent: true,
-      }, {
+      },
+      {
         source: '/blog/category/blog/marketing-general-articles/page/1',
         destination: '/blog/category/marketing-general-articles/page/1',
         permanent: true,
@@ -117,7 +122,8 @@ const nextConfig = {
         source: '/blog/guide/faq',
         destination: '/blog/post/سوالات_متداول_سیستم_همکاری_در_فروش_افیلیو',
         permanent: true,
-      }, {
+      },
+      {
         source: `/${encodeURIComponent('سوالات-متداول-تب-پروفایل-کاربری')}`,
         destination: '/blog/post/سوالات_متداول_سیستم_همکاری_در_فروش_افیلیو',
         permanent: true,
@@ -178,7 +184,8 @@ const nextConfig = {
         destination:
           '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
         permanent: true,
-      }, {
+      },
+      {
         source: `/blog/sellers/${encodeURIComponent('شروع-افیلیت-مارکتینگ')}/feed`,
         destination:
           '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
@@ -223,7 +230,8 @@ const nextConfig = {
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
         permanent: true,
-      }, {
+      },
+      {
         source: `/blog/blog/${encodeURIComponent('میکرواینفلوئنسر-مارکتینگ-در-fmcg')}`,
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
@@ -403,6 +411,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/blog/${encodeURIComponent('تحقیق-کلمه-کلیدی-همکاری-در-فروش')}/feed`,
+        destination:
+          '/blog/post/آموزش_تحقیق_کلمات_کلیدی_برای_بازاریابان_همکاری_در_فروش',
+        permanent: true,
+      },
+      {
         source: `/blog/online-marketing/${encodeURIComponent('تحقیق-کلمه-کلیدی-همکاری-در-فروش')}`,
         destination:
           '/blog/post/آموزش_تحقیق_کلمات_کلیدی_برای_بازاریابان_همکاری_در_فروش',
@@ -442,7 +456,8 @@ const nextConfig = {
         source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}`,
         destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
         permanent: true,
-      }, {
+      },
+      {
         source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}/feed`,
         destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
         permanent: true,
@@ -730,6 +745,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/blog/${encodeURIComponent('خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg')}/feed`,
+        destination: '/blog/post/خلاقیت_در_محتوای_تبلیغاتی_برای_FMCG',
+        permanent: true,
+      },
+      {
         source: `/blog/publishers/${encodeURIComponent('خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg')}`,
         destination: '/blog/post/خلاقیت_در_محتوای_تبلیغاتی_برای_FMCG',
         permanent: true,
@@ -964,6 +984,12 @@ const nextConfig = {
         source: `/blog/blog/${encodeURIComponent('استراتژی-همکاری-در-فروش-اینستاگرام')}`,
         destination:
           '/blog/post/آموزش_ایجاد_استراتژی_همکاری_در_فروش_در_اینستاگرام',
+        permanent: true,
+      },
+      {
+        source: `/blog/blog/${encodeURIComponent('ویژگیهای-یک-برنامه-وفاداری-مشتری')}`,
+        destination:
+          '/blog/post/۷_ویژگی_یک_برنامه_وفاداری_مشتری_موفق_در_سال_۲۰۲۲',
         permanent: true,
       },
       //  {

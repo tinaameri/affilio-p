@@ -168,7 +168,7 @@ config {
               }
             }
           } 
-            seo {
+           seo {
             data {
               id
               attributes {

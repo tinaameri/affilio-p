@@ -40,6 +40,7 @@ const initIntrack = () => {
       mediaad_syncing: true,
     },
   );
+  window?.Intk('initOnSiteMessaging', {});
 };
 const initAnalytics = () => {
   (function (w, d, s, l, i) {
@@ -52,8 +53,6 @@ const initAnalytics = () => {
     j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
     f.parentNode.insertBefore(j, f);
   })(window, document, 'script', 'dataLayer', 'GTM-NW3BSKV');
-
-  window?.Intk('initOnSiteMessaging', {});
 
   //   //**TODO hotjar**//
   //   //! change hjid
@@ -75,7 +74,7 @@ export default function BaseLayout({ config, children, slug }) {
     const storageStateOption = JSON.parse(localStorage?.getItem('option'));
     const analytics = storageStateOption?.analytics;
     //const essential = storageStateOption?.essential;
-    // const visited = localStorage.getItem('visited');
+    const visited = localStorage.getItem('visited');
 
     if (analytics === true) {
       initAnalytics();
@@ -84,19 +83,15 @@ export default function BaseLayout({ config, children, slug }) {
     // }
     initIntrack();
 
-    // if (!visited) {
-    //   localStorage.setItem('visited', 'true');
-    //   window?.Intk('updateProfile', {
-    //     attributes: {
-    //       visites_affilio: true,
-    //     },
-    //   });
-    // }
-    window?.Intk('updateProfile', {
-      attributes: {
-        visites_affilio: true,
-      },
-    });
+    if (!visited) {
+      localStorage.setItem('visited', 'true');
+      window?.Intk('updateProfile', {
+        attributes: {
+          visites_affilio: true,
+        },
+      });
+    }
+
     if (storageStateOption !== null) {
       window?.Intk('InitWebPush', {
         isRTL: true,
