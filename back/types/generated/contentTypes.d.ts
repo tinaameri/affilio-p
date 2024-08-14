@@ -683,6 +683,7 @@ export interface ApiBlogBlog extends Schema.SingleType {
     singularName: 'blog';
     pluralName: 'blogs';
     displayName: 'Blog';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -693,6 +694,7 @@ export interface ApiBlogBlog extends Schema.SingleType {
     input_placeholder: Attribute.String;
     button: Attribute.String;
     seo: Attribute.Component<'shared.seo'>;
+    latest_posts_title: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

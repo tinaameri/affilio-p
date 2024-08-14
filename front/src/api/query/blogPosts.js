@@ -26,6 +26,20 @@ export const BLOG_POSTS = gql`
     $search: String
     $title: String
   ) {
+    blog {
+      data {
+        id
+        attributes {
+          heading_title
+          heading_description
+          input_placeholder
+          button
+          latest_posts_title
+          ${SEO_QUERY}
+     
+        }
+      }
+    }
     blogPosts(
       sort:"createdAt:desc"
       filters: {
@@ -118,6 +132,7 @@ export const BLOG_POSTS = gql`
         }
       }
     }
+
     ${BLOG_CATEGORIES}
     ${CONFIG_QUERY}
   }

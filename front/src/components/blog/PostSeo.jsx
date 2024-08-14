@@ -47,7 +47,7 @@ export default function PostSeo({ post, seo, config }) {
       <ArticleJsonLd
         useAppDir={false}
         url={BASE_URL + decodeURI(router?.asPath)}
-        title={post?.title}
+        title={socialTitle}
         images={postImage}
         datePublished={post?.publishedAt}
         dateModified={post?.date || post?.publishedAt}
@@ -56,7 +56,7 @@ export default function PostSeo({ post, seo, config }) {
       />
       <NextSeo
         type="Article"
-        title={seo?.metaTitle ?? post?.title}
+        title={socialTitle}
         description={seo?.metaDescription}
         // canonical={
         //   seo?.canonicalURL || BASE_URL + '/blog/post/' + router?.query?.slug

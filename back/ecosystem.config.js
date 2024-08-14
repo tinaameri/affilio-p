@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "smartech_backend",
+      name: "affilio_backend",
       script: "npm",
       args: "start",
 

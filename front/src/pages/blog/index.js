@@ -53,7 +53,6 @@ export default function Post({
         // localHeroImage={localHeroImage}
         //metaTitle={post?.title}
         type="Blog Posting"
-
         //typeOfImage={typeOfImage}
       />
 
