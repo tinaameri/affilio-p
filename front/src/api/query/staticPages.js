@@ -450,7 +450,7 @@ lottie_image_animation
     console.error('>>>>>error', error);
   }
 
-  console.log('>>>>>>>res', response);
+  // console.log('>>>>>>>res', response);
   return {
     pageData: response?.staticPages?.data?.length
       ? response?.staticPages?.data[0]?.attributes
