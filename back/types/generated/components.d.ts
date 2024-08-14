@@ -798,7 +798,6 @@ export interface SharedSeo extends Schema.Component {
         maxLength: 160;
       }>;
     metaImage: Attribute.Media;
-    metaSocial: Attribute.Component<'shared.meta-social', true>;
     keywords: Attribute.Text;
     structuredData: Attribute.JSON;
     canonicalURL: Attribute.String;
