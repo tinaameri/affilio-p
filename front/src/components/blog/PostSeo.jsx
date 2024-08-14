@@ -17,9 +17,9 @@ export default function PostSeo({ post, seo, config }) {
       setPostImage(IMAGES_BASE_UR + metaPostImage);
     } else if (postImageLocal) {
       setPostImage(IMAGES_BASE_UR + postImageLocal);
+    } else {
+      setPostImage(logo);
     }
-
-    setPostImage(logo);
   }, [postImageLocal, metaPostImage]);
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
@@ -41,7 +41,9 @@ export default function PostSeo({ post, seo, config }) {
           />
         </Head>
       )}
-
+      <Head>
+        <link rel="preload" href={postImage} as="image" />
+      </Head>
       <ArticleJsonLd
         useAppDir={false}
         url={BASE_URL + decodeURI(router?.asPath)}
@@ -52,7 +54,7 @@ export default function PostSeo({ post, seo, config }) {
         description={seo?.metaDescription}
         isAccessibleForFree={true}
       />
-
+      {console.log(socialDescription)}
       <NextSeo
         type="Article"
         title={seo?.metaTitle ?? post?.title}
