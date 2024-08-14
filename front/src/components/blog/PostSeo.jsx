@@ -7,7 +7,7 @@ import { MetaSocial, getTypeOfImage } from '@/components/seo/Meta';
 
 export default function PostSeo({ post, seo, config }) {
   const router = useRouter();
-  const localLogo = config?.logo?.seo?.data?.attributes?.url;
+  const localLogo = config?.logo?.header?.data?.attributes?.url;
   const logo = IMAGES_BASE_UR + localLogo;
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
   const metaPostImage = seo?.metaImage?.data?.attributes?.url;
