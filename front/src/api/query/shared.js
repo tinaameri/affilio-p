@@ -168,15 +168,15 @@ config {
               }
             }
           } 
-           seo {
-            data {
-              id
-              attributes {
-                alternativeText
-                url
-              }
-            }
-          }
+          #  seo {
+          #   data {
+          #     id
+          #     attributes {
+          #       alternativeText
+          #       url
+          #     }
+          #   }
+          # }
 
         }
 
@@ -201,17 +201,17 @@ export const SEO_QUERY = gql`
           keywords
           structuredData
           canonicalURL
-          twitter{
-            title
-            description
-            image{
-              data{
-                attributes{
-                  url
-                }
-              }
-            }
-          }
+          #twitter{
+           # title
+            #description
+            #image{
+             # data{
+              #  attributes{
+               #   url
+                #}
+              #}
+            #}
+          #}
         }
 `;
 export const SLUG_QUERY = gql`

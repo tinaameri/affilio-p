@@ -176,7 +176,6 @@ export interface PageElementLogo extends Schema.Component {
   attributes: {
     header: Attribute.Media & Attribute.Required;
     footer: Attribute.Media & Attribute.Required;
-    seo: Attribute.Media;
   };
 }
 
@@ -753,31 +752,6 @@ export interface SharedGdpr extends Schema.Component {
   };
 }
 
-export interface SharedMetaSocial extends Schema.Component {
-  collectionName: 'components_shared_meta_socials';
-  info: {
-    displayName: 'metaSocial';
-    icon: 'project-diagram';
-  };
-  attributes: {
-    socialNetwork: Attribute.Enumeration<
-      ['Instagram', 'Linkedin', 'Facebook', 'Twitter']
-    > &
-      Attribute.Required;
-    title: Attribute.String &
-      Attribute.Required &
-      Attribute.SetMinMaxLength<{
-        maxLength: 60;
-      }>;
-    description: Attribute.String &
-      Attribute.Required &
-      Attribute.SetMinMaxLength<{
-        maxLength: 65;
-      }>;
-    image: Attribute.Media;
-  };
-}
-
 export interface SharedSeo extends Schema.Component {
   collectionName: 'components_shared_seos';
   info: {
@@ -801,19 +775,6 @@ export interface SharedSeo extends Schema.Component {
     keywords: Attribute.Text;
     structuredData: Attribute.JSON;
     canonicalURL: Attribute.String;
-    twitter: Attribute.Component<'shared.twitter'>;
-  };
-}
-
-export interface SharedTwitter extends Schema.Component {
-  collectionName: 'components_shared_twitters';
-  info: {
-    displayName: 'Twitter';
-  };
-  attributes: {
-    title: Attribute.String;
-    description: Attribute.Text;
-    image: Attribute.Media;
   };
 }
 
@@ -873,9 +834,7 @@ declare module '@strapi/types' {
       'page-section.vertical-card-list': PageSectionVerticalCardList;
       'page-section.video': PageSectionVideo;
       'shared.gdpr': SharedGdpr;
-      'shared.meta-social': SharedMetaSocial;
       'shared.seo': SharedSeo;
-      'shared.twitter': SharedTwitter;
     }
   }
 }
