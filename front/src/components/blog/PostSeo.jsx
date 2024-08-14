@@ -54,7 +54,6 @@ export default function PostSeo({ post, seo, config }) {
         description={seo?.metaDescription}
         isAccessibleForFree={true}
       />
-      {console.log(socialDescription)}
       <NextSeo
         type="Article"
         title={seo?.metaTitle ?? post?.title}
