@@ -217,7 +217,7 @@ export default function Post({ post, allPosts, config }) {
       </Layout>
       <article className="article-post">
         <DynamicPage
-          data={post?.page_dynamic_sections_blog}
+          pageData={post}
           //seo={pageData?.seo}
           //posts={posts}
         />

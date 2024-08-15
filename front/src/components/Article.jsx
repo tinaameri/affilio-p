@@ -2,7 +2,7 @@ import { Box, Center, Grid } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import Markdown from '@/components/Markdown';
 import ButtonComponent from './button/Button';
-import { replaceBaseUrlsInMarkdown } from '@/utils/helpers';
+// import { replaceBaseUrlsInMarkdown } from '@/utils/helpers';
 
 export default function Article({ content }) {
   return (
@@ -11,12 +11,13 @@ export default function Article({ content }) {
         <Grid.Col>
           <article className="article-post">
             {content?.body ? (
-              <Markdown text={replaceBaseUrlsInMarkdown(content?.body)} />
+              // <Markdown text={replaceBaseUrlsInMarkdown(content?.body)} />
+              <Markdown text={content?.body} />
             ) : null}
             {content?.article_button &&
               content?.article_button?.map((item, index) => (
                 <Box key={index}>
-                  <Markdown text={replaceBaseUrlsInMarkdown(item?.body)} />
+                  <Markdown text={item?.body} />
                   {content?.article_button?.item?.button && (
                     <Center>
                       <ButtonComponent
