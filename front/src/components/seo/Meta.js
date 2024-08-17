@@ -27,7 +27,7 @@ export function MetaSocial({
     metaTags.push({
       name: `twitter:description`,
       content: socialDescription,
-    })
+    });
   }
   // if (Array.isArray(seo?.metaSocial)) {
   //   seo.metaSocial.forEach((item) => {

@@ -218,8 +218,8 @@ export default function Post({ post, allPosts, config }) {
       <article className="article-post">
         <DynamicPage
           pageData={post}
-        //seo={pageData?.seo}
-        //posts={posts}
+          //seo={pageData?.seo}
+          //posts={posts}
         />
       </article>
       {relatedPostsData?.length > 0 && (
