@@ -16,6 +16,7 @@ export default function Article({ content }) {
             {content?.article_button &&
               content?.article_button?.map((item, index) => (
                 <Box key={index}>
+                  <Markdown text={item?.body} />
                   <Markdown text={replaceBaseUrlsInMarkdown(item?.body)} />
                   {content?.article_button?.item?.button && (
                     <Center>

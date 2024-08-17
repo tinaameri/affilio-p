@@ -42,7 +42,7 @@ import ButtonComponent from './button/Button';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 export default function DynamicPage({ pageData, config, seo, posts }) {
-  const data = pageData?.page_dynamic_sections;
+  const data = pageData?.page_dynamic_sections || pageData?.page_dynamic_sections_blog;
   const heroImage = data
     ?.filter((item) => item?.__typename === 'ComponentPageSectionHero')
     ?.map((item) => item?.media.data?.attributes?.url);

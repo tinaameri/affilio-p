@@ -64,7 +64,7 @@ export default function Post({ post, allPosts, config }) {
 
   const items = [
     { title: 'افیلو', href: '/' },
-    { title: 'اخبار', href: '/blog' },
+    { title: 'بلاگ', href: '/blog' },
   ];
   const currentCategory = post?.categories?.data?.length
     ? post?.categories?.data[0]
@@ -217,9 +217,9 @@ export default function Post({ post, allPosts, config }) {
       </Layout>
       <article className="article-post">
         <DynamicPage
-          data={post?.page_dynamic_sections_blog}
-          //seo={pageData?.seo}
-          //posts={posts}
+          pageData={post}
+        //seo={pageData?.seo}
+        //posts={posts}
         />
       </article>
       {relatedPostsData?.length > 0 && (

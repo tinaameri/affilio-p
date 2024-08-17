@@ -4,7 +4,7 @@ export function MetaSocial({
   socialDescription,
   siteName,
 }) {
-  const additionalMetaTags = [
+  const metaTags = [
     {
       name: 'viewport',
       content: 'width=device-width, initial-scale=1',
@@ -19,14 +19,16 @@ export function MetaSocial({
       content: socialTitle,
     },
     {
-      name: `twitter:description`,
-      content: socialDescription,
-    },
-    {
       name: `twitter:image`,
       content: socialImage,
     },
   ];
+  if (socialDescription) {
+    metaTags.push({
+      name: `twitter:description`,
+      content: socialDescription,
+    })
+  }
   // if (Array.isArray(seo?.metaSocial)) {
   //   seo.metaSocial.forEach((item) => {
   //     if (item?.socialNetworkName) {
@@ -47,7 +49,7 @@ export function MetaSocial({
   //     }
   //   });
   // }
-  return additionalMetaTags;
+  return metaTags;
 }
 export function SameAsSocialLink({ config }) {
   const socialLinks = config?.social_media;
