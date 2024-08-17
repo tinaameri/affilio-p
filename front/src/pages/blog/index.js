@@ -14,12 +14,13 @@ export async function getStaticProps() {
         categories: response?.blogCategories?.data || [],
         totalPages: Math.ceil(
           response?.blogPosts?.meta?.pagination?.total /
-            PAGINATION_POSTS_PER_PAGE,
+          PAGINATION_POSTS_PER_PAGE,
         ),
         currentPage: 1,
         config: response?.config?.data?.attributes,
         gdpr: response?.config?.data?.attributes?.Gdpr || [],
         seo: response?.blog?.data?.attributes?.seo || null,
+        topHeader: response?.blog?.data?.attributes || null
       },
       revalidate: REVALIDATE_RATE,
     };
@@ -36,13 +37,14 @@ export default function Post({
   currentPage,
   config,
   seo,
+  topHeader
 }) {
   var data = [];
   for (var i = 1; i <= totalPages; i++) {
     data.push(i);
   }
 
-  const header = config?.top_header_blog;
+  //const header = config?.top_header_blog;
 
   return (
     <>
@@ -53,14 +55,13 @@ export default function Post({
         // localHeroImage={localHeroImage}
         //metaTitle={post?.title}
         type="Blog Posting"
-        //typeOfImage={typeOfImage}
+      //typeOfImage={typeOfImage}
       />
-
       <TopHeader
-        heading_title={header?.heading_title}
-        heading_description={header?.heading_description}
-        input_placeholder={header?.input_placeholder}
-        button={header?.button}
+        heading_title={topHeader?.heading_title}
+        heading_description={topHeader?.heading_description}
+        input_placeholder={topHeader?.input_placeholder}
+        button={topHeader?.button}
       />
       <LatestPost
         posts={posts}

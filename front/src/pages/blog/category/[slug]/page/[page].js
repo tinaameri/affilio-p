@@ -1,4 +1,5 @@
 import {
+  BASE_URL,
   IMAGES_BASE_UR,
   PAGINATION_POSTS_PER_PAGE,
   REVALIDATE_RATE,
@@ -31,18 +32,20 @@ export async function getStaticProps({ params }) {
       notFound: true,
     };
   }
-
   return {
     props: {
       posts: response?.blogPosts?.data,
       categories: response?.blogCategories?.data || [],
       totalPages: Math.ceil(
         response?.blogPosts?.meta?.pagination?.total /
-          PAGINATION_POSTS_PER_PAGE,
+        PAGINATION_POSTS_PER_PAGE,
       ),
       currentPage: params?.page || 1,
       currentCategory: params?.slug || null,
       config: response?.config?.data?.attributes,
+      currentCategoryName: response?.blogPosts?.data[0]?.attributes?.categories?.data[0]?.attributes?.title,
+      topHeader: response?.blog?.data?.attributes || null
+
     },
     revalidate: REVALIDATE_RATE,
   };
@@ -55,32 +58,24 @@ export default function Category({
   categories,
   currentCategory,
   config,
+  currentCategoryName,
+  topHeader
 }) {
   const logo = config?.logo?.header?.data?.attributes?.url;
   const typeOfImage = logo?.split('.').pop();
-  const header = config?.top_header_blog;
 
   return (
     <>
-      <NextSeo
-        title={'در جریان آخرین اخبار مارکتینگ تکنولوژی باشید' + currentCategory}
-        // description={post?.seo?.metaDescription}
-        // images={[
-        //   {
-        //     url: `${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`,
-        //   },
-        // ]}
-      />
       <ArticleJsonLd
         type="Blog Category"
-        url={`${IMAGES_BASE_UR}/blog`}
+        url={`${BASE_URL}/blog`}
         //title={`${currentCategory} اخبار`}
         images={`${IMAGES_BASE_UR}${logo}`}
         description="در جریان آخرین اخبار مارکتینگ تکنولوژی باشید"
       />
-      <LogoJsonLd logo={`${IMAGES_BASE_UR}${logo}`} url={`${IMAGES_BASE_UR}`} />
+      <LogoJsonLd logo={`${IMAGES_BASE_UR}${logo}`} url={`${BASE_URL}`} />
       <NextSeo
-        title={` اخبار ${currentCategory} `}
+        title={` اخبار ${currentCategoryName} `}
         description="در جریان آخرین اخبار مارکتینگ تکنولوژی باشید"
         additionalMetaTags={[
           {
@@ -90,15 +85,15 @@ export default function Category({
         ]}
         openGraph={{
           type: 'Blog Category',
-          url: `${IMAGES_BASE_UR}/blog`,
-          title: `${currentCategory} اخبار`,
+          url: `${BASE_URL} /blog/category/${currentCategory}/page/${currentPage}`,
+          title: `${currentCategoryName} اخبار`,
           description: 'در جریان آخرین اخبار مارکتینگ تکنولوژی باشید',
           images: [
             {
               url: `${IMAGES_BASE_UR}${logo}`,
-              width: 600,
-              height: 800,
-              alt: `${currentCategory} اخبار`,
+              width: 1200,
+              height: 630,
+              alt: `${currentCategoryName} اخبار`,
               type: getTypeOfImage(typeOfImage),
             },
           ],
@@ -111,8 +106,8 @@ export default function Category({
           currentPage={currentPage}
           categories={categories}
           currentCategory={currentCategory}
-          input_placeholder={header?.input_placeholder}
-          button={header?.button}
+          input_placeholder={topHeader?.input_placeholder}
+          button={topHeader?.button}
         />
       </Box>
     </>
