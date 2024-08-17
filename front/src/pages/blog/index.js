@@ -14,13 +14,13 @@ export async function getStaticProps() {
         categories: response?.blogCategories?.data || [],
         totalPages: Math.ceil(
           response?.blogPosts?.meta?.pagination?.total /
-          PAGINATION_POSTS_PER_PAGE,
+            PAGINATION_POSTS_PER_PAGE,
         ),
         currentPage: 1,
         config: response?.config?.data?.attributes,
         gdpr: response?.config?.data?.attributes?.Gdpr || [],
         seo: response?.blog?.data?.attributes?.seo || null,
-        topHeader: response?.blog?.data?.attributes || null
+        topHeader: response?.blog?.data?.attributes || null,
       },
       revalidate: REVALIDATE_RATE,
     };
@@ -37,7 +37,7 @@ export default function Post({
   currentPage,
   config,
   seo,
-  topHeader
+  topHeader,
 }) {
   var data = [];
   for (var i = 1; i <= totalPages; i++) {
@@ -55,7 +55,7 @@ export default function Post({
         // localHeroImage={localHeroImage}
         //metaTitle={post?.title}
         type="Blog Posting"
-      //typeOfImage={typeOfImage}
+        //typeOfImage={typeOfImage}
       />
       <TopHeader
         heading_title={topHeader?.heading_title}

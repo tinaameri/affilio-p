@@ -38,14 +38,15 @@ export async function getStaticProps({ params }) {
       categories: response?.blogCategories?.data || [],
       totalPages: Math.ceil(
         response?.blogPosts?.meta?.pagination?.total /
-        PAGINATION_POSTS_PER_PAGE,
+          PAGINATION_POSTS_PER_PAGE,
       ),
       currentPage: params?.page || 1,
       currentCategory: params?.slug || null,
       config: response?.config?.data?.attributes,
-      currentCategoryName: response?.blogPosts?.data[0]?.attributes?.categories?.data[0]?.attributes?.title,
-      topHeader: response?.blog?.data?.attributes || null
-
+      currentCategoryName:
+        response?.blogPosts?.data[0]?.attributes?.categories?.data[0]
+          ?.attributes?.title,
+      topHeader: response?.blog?.data?.attributes || null,
     },
     revalidate: REVALIDATE_RATE,
   };
@@ -59,7 +60,7 @@ export default function Category({
   currentCategory,
   config,
   currentCategoryName,
-  topHeader
+  topHeader,
 }) {
   const logo = config?.logo?.header?.data?.attributes?.url;
   const typeOfImage = logo?.split('.').pop();
