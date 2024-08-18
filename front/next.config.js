@@ -152,9 +152,15 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: `/blog/post/${encodeURIComponent('آشنایی_با_پنل_ناشران_افیلیو')}`,
+        destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+
+        permanent: true,
+      },
+      {
         source: `/blog/blog/${encodeURIComponent('آموزش-استفاده-از-پنل-کاربری-افیلیو-برا')}`,
-        destination:
-          '/blog/post/آموزش_استفاده_از_پنل_کاربری_افیلیو_برای_ناشران',
+        destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
+
         permanent: true,
       },
       {

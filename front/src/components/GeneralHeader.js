@@ -228,7 +228,7 @@ export default function GeneralHeader({
                 {links?.length ? <NavItem links={links} slug={slug} /> : null}
               </Group>
               {button && (
-                <Group className={`${classes.hiddenMobile} dropDownMenu`}>
+                <Group className={`dropDownMenu`}>
                   <Menu shadow="md" width={150} position="bottom">
                     <Menu.Target>
                       <ButtonComponent
