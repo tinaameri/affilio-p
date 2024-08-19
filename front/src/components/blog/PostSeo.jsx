@@ -22,7 +22,7 @@ export default function PostSeo({ post, seo, config }) {
     }
   }, [postImageLocal, metaPostImage, logo]);
   if (!postImage) {
-    return null; 
+    return null;
   }
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
@@ -32,7 +32,7 @@ export default function PostSeo({ post, seo, config }) {
   //     ? postImage
   //     : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
   const socialImage = postImage;
- 
+
   return (
     <>
       {seo?.structuredData !== null && (
