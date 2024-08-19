@@ -44,6 +44,7 @@ export default function SearchPage({ config }) {
     <>
       <NextSeo
         noindex={true}
+        nofollow={true}
         title={`نتایج مرتبط با ${router?.query?.query}`}
       />
       <Box mt="110px">
