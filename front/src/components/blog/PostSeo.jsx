@@ -11,7 +11,7 @@ export default function PostSeo({ post, seo, config }) {
   const logo = IMAGES_BASE_UR + localLogo;
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
   const metaPostImage = seo?.metaImage?.data?.attributes?.url;
-  const [postImage, setPostImage] = useState('');
+  const [postImage, setPostImage] = useState(null);
   useEffect(() => {
     if (metaPostImage) {
       setPostImage(IMAGES_BASE_UR + metaPostImage);
@@ -21,6 +21,9 @@ export default function PostSeo({ post, seo, config }) {
       setPostImage(logo);
     }
   }, [postImageLocal, metaPostImage, logo]);
+  if (!postImage) {
+    return null; 
+  }
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
   const socialTitle = seo?.metaTitle || post?.title;
@@ -29,6 +32,7 @@ export default function PostSeo({ post, seo, config }) {
   //     ? postImage
   //     : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
   const socialImage = postImage;
+ 
   return (
     <>
       {seo?.structuredData !== null && (
