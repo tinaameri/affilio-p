@@ -20,10 +20,7 @@ export default function PostSeo({ post, seo, config }) {
     } else {
       setPostImage(logo);
     }
-  }, [postImageLocal, metaPostImage, logo]);
-  if (!postImage) {
-    return null;
-  }
+  }, [postImageLocal, metaPostImage, logo,post?.featuredImage]);
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
   const socialTitle = seo?.metaTitle || post?.title;
