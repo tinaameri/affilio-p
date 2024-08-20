@@ -2,7 +2,6 @@ import { BASE_URL, IMAGES_BASE_UR } from '@/api/clinet';
 import { ArticleJsonLd, NextSeo } from 'next-seo';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
 import { MetaSocial, getTypeOfImage } from '@/components/seo/Meta';
 
 export default function PostSeo({ post, seo, config }) {
@@ -12,7 +11,8 @@ export default function PostSeo({ post, seo, config }) {
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
   const metaPostImage = seo?.metaImage?.data?.attributes?.url;
   // const [postImage, setPostImage] = useState(null);
-  let currentPostImage = ''
+  let currentPostImage = '';
+
   // useEffect(() => {
   //   if (metaPostImage) {
   //     setPostImage(IMAGES_BASE_UR + metaPostImage);
@@ -22,14 +22,14 @@ export default function PostSeo({ post, seo, config }) {
   //     setPostImage(logo);
   //   }
   // }, [postImageLocal, metaPostImage, logo, post?.featuredImage]);
-  
-    if (metaPostImage) {
-      currentPostImage = (IMAGES_BASE_UR + metaPostImage);
-    } else if (postImageLocal) {
-      currentPostImage = (IMAGES_BASE_UR + postImageLocal);
-    } else {
-      currentPostImage = (logo);
-    }
+
+  if (metaPostImage) {
+    currentPostImage = IMAGES_BASE_UR + metaPostImage;
+  } else if (postImageLocal) {
+    currentPostImage = IMAGES_BASE_UR + postImageLocal;
+  } else {
+    currentPostImage = logo;
+  }
 
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
