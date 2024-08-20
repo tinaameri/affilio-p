@@ -40,7 +40,7 @@ export default function Seo({ seo, config, metaTitle, heroImage }) {
         )}
       </Head>
       <LogoJsonLd logo={logo} url={BASE_URL} />
-      {router?.asPath !== '/blog' && (
+      {!router?.asPath.includes('/blog') && (
         <NextSeo
           title={seo?.metaTitle || metaTitle}
           description={seo?.metaDescription}

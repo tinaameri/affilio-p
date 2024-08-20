@@ -11,16 +11,26 @@ export default function PostSeo({ post, seo, config }) {
   const logo = IMAGES_BASE_UR + localLogo;
   const postImageLocal = post?.featuredImage?.data?.attributes?.url;
   const metaPostImage = seo?.metaImage?.data?.attributes?.url;
-  const [postImage, setPostImage] = useState(null);
-  useEffect(() => {
+  // const [postImage, setPostImage] = useState(null);
+  let currentPostImage = ''
+  // useEffect(() => {
+  //   if (metaPostImage) {
+  //     setPostImage(IMAGES_BASE_UR + metaPostImage);
+  //   } else if (postImageLocal) {
+  //     setPostImage(IMAGES_BASE_UR + postImageLocal);
+  //   } else {
+  //     setPostImage(logo);
+  //   }
+  // }, [postImageLocal, metaPostImage, logo, post?.featuredImage]);
+  
     if (metaPostImage) {
-      setPostImage(IMAGES_BASE_UR + metaPostImage);
+      currentPostImage = (IMAGES_BASE_UR + metaPostImage);
     } else if (postImageLocal) {
-      setPostImage(IMAGES_BASE_UR + postImageLocal);
+      currentPostImage = (IMAGES_BASE_UR + postImageLocal);
     } else {
-      setPostImage(logo);
+      currentPostImage = (logo);
     }
-  }, [postImageLocal, metaPostImage, logo, post?.featuredImage]);
+
   const typeOfImage = postImageLocal?.split('.').pop();
   const socialDescription = seo?.metaDescription;
   const socialTitle = seo?.metaTitle || post?.title;
@@ -28,7 +38,7 @@ export default function PostSeo({ post, seo, config }) {
   //   seo === null || seo?.metaImage?.data === undefined
   //     ? postImage
   //     : IMAGES_BASE_UR + seo?.metaImage?.data?.attributes?.url;
-  const socialImage = postImage;
+  const socialImage = currentPostImage;
 
   return (
     <>
@@ -43,18 +53,19 @@ export default function PostSeo({ post, seo, config }) {
         </Head>
       )}
       <Head>
-        <link rel="preload" href={postImage} as="image" />
+        <link rel="preload" href={currentPostImage} as="image" />
       </Head>
       <ArticleJsonLd
         useAppDir={false}
         url={BASE_URL + decodeURI(router?.asPath)}
         title={socialTitle}
-        images={postImage}
+        images={currentPostImage}
         datePublished={post?.publishedAt}
         dateModified={post?.date || post?.publishedAt}
         description={seo?.metaDescription}
         isAccessibleForFree={true}
       />
+
       <NextSeo
         type="Article"
         title={socialTitle}
@@ -66,7 +77,7 @@ export default function PostSeo({ post, seo, config }) {
         canonical={seo?.canonicalURL || BASE_URL + decodeURI(router?.asPath)}
         images={[
           {
-            url: postImage,
+            url: currentPostImage,
           },
         ]}
         additionalMetaTags={MetaSocial({
@@ -91,7 +102,7 @@ export default function PostSeo({ post, seo, config }) {
           },
           images: [
             {
-              url: postImage,
+              url: currentPostImage,
               width: seo?.imageWidth || 1200,
               height: seo?.imageHeight || 630,
               type: getTypeOfImage(typeOfImage),
