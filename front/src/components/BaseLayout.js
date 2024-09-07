@@ -52,7 +52,7 @@ const initAnalytics = () => {
     j.async = true;
     j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
     f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', 'GTM-NW3BSKV');
+  })(window, document, 'script', 'dataLayer', 'GTM-5LS9SDM');
 
   //   //**TODO hotjar**//
   //   //! change hjid
