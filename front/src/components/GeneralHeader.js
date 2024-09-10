@@ -20,7 +20,6 @@ import {
   Accordion,
   Image,
   Flex,
-  Menu,
 } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 
@@ -28,7 +27,6 @@ import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import NavItem from './NavItem';
 import Logo from '@/components/Logo';
 //import { content } from 'public/assets/contentJson';
-import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import TopBanner from './TopBanner';
 import DropDownButton from '@/components/button/DropDownButton';
@@ -117,8 +115,9 @@ const useStyles = createStyles((theme) => ({
     marginTop: theme.spacing.sm,
     padding: `${theme.spacing.md} calc(${theme.spacing.md} * 2)`,
     paddingBottom: theme.spacing.xl,
-    borderTop: `${rem(1)} solid ${theme.colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]
-      }`,
+    borderTop: `${rem(1)} solid ${
+      theme.colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]
+    }`,
   },
 
   hiddenMobile: {
