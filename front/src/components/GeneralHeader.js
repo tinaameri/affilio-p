@@ -31,6 +31,7 @@ import Logo from '@/components/Logo';
 import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import TopBanner from './TopBanner';
+import DropDownButton from '@/components/button/DropDownButton';
 
 const useStyles = createStyles((theme) => ({
   //  wrapperHeader : {
@@ -116,9 +117,8 @@ const useStyles = createStyles((theme) => ({
     marginTop: theme.spacing.sm,
     padding: `${theme.spacing.md} calc(${theme.spacing.md} * 2)`,
     paddingBottom: theme.spacing.xl,
-    borderTop: `${rem(1)} solid ${
-      theme.colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]
-    }`,
+    borderTop: `${rem(1)} solid ${theme.colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]
+      }`,
   },
 
   hiddenMobile: {
@@ -229,28 +229,7 @@ export default function GeneralHeader({
               </Group>
               {button && (
                 <Group className={`dropDownMenu`}>
-                  <Menu shadow="md" width={150} position="bottom">
-                    <Menu.Target>
-                      <ButtonComponent
-                        type={button?.login_button?.type}
-                        title={button?.login_button?.title}
-                      />
-                    </Menu.Target>
-                    {button?.dropDownItem?.length > 0 && (
-                      <Menu.Dropdown>
-                        {button?.dropDownItem?.map((item, index) => (
-                          <Menu.Item
-                            key={index}
-                            component="a"
-                            href={item?.link}
-                            target={item?.newPage}
-                          >
-                            {item?.title}
-                          </Menu.Item>
-                        ))}
-                      </Menu.Dropdown>
-                    )}
-                  </Menu>
+                  <DropDownButton button={button} />
                 </Group>
               )}
             </Group>
@@ -354,28 +333,7 @@ export default function GeneralHeader({
             >
               {button && (
                 <Group className={`${classes.hiddenDesktop} dropDownMenu`}>
-                  <Menu shadow="md" width={150} position="bottom">
-                    <Menu.Target>
-                      <ButtonComponent
-                        type={button?.login_button?.type}
-                        title={button?.login_button?.title}
-                      />
-                    </Menu.Target>
-                    {button?.dropDownItem?.length > 0 && (
-                      <Menu.Dropdown>
-                        {button?.dropDownItem?.map((item, index) => (
-                          <Menu.Item
-                            key={index}
-                            component="a"
-                            href={item?.link}
-                            target={item?.newPage}
-                          >
-                            {item?.title}
-                          </Menu.Item>
-                        ))}
-                      </Menu.Dropdown>
-                    )}
-                  </Menu>
+                  <DropDownButton button={button} />
                 </Group>
               )}
             </Flex>
