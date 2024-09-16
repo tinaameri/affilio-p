@@ -2,7 +2,7 @@
   "name": "affilio_front",
   "version": "0.1.0",
   "private": true,
-  "dev": "PORT=1351 next dev",
+  "dev": "set PORT=1351 && next dev",
   "build": "next build",
   "start": "PORT=1351 next start",
   "scripts": {
