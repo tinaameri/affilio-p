@@ -8,8 +8,11 @@ export default function Logo({ position, logo }) {
   const largerMidScreen = useMediaQuery('(min-width: 64em)');
 
   return (
-    <>    
-      <Box className="flex-align-center" sx={{ order: !largerMidScreen && 1,height:'48px' }}>
+    <>
+      <Box
+        className="flex-align-center"
+        sx={{ order: !largerMidScreen && 1, height: '48px' }}
+      >
         <Link prefetch={false} href="/" as="/">
           <a
             className="cursor-pointer flex-align-center"

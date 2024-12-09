@@ -418,24 +418,24 @@ export default function ThemeProvider(props) {
 
                   // },
                   '::-webkit-scrollbar': {
-                    width: '5px'
+                    width: '5px',
                   },
-                  
+
                   /* Track */
                   '::-webkit-scrollbar-track': {
                     boxShadow: 'inset 0 0 5px grey',
                     borderRadius: '10px',
                   },
-                   
+
                   /* Handle */
                   '::-webkit-scrollbar-thumb': {
-                    background: theme.colors.primary[0], 
+                    background: theme.colors.primary[0],
                     borderRadius: '10px',
                   },
-                  
+
                   /* Handle on hover */
                   '::-webkit-scrollbar-thumb:hover': {
-                    background: theme.colors.primary[1], 
+                    background: theme.colors.primary[1],
                   },
                   '.simple-button': {
                     outline: 'none',
