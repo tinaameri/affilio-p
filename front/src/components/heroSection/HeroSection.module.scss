@@ -1,18 +1,15 @@
 .wrapper {
+    //height:100vh,
     min-height: 720px;
     height: auto;
     display: flex;
     align-items: center;
-
     @media (max-width: 90em) {
         min-height: 620px;
-
     }
-
     @media (max-width: 64em) {
         margin: 0;
-        padding: 0;
-
+        padding: 0;                    
 
     }
 
