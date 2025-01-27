@@ -64,7 +64,7 @@ export default class _Document extends Document {
         <body>
           <noscript>
             <iframe
-              src="https://www.googletagmanager.com/ns.html?id=GTM-5LS9SDM"
+              src="https://www.googletagmanager.com/ns.html?id=GTM-5VSHGZ73"
               height="0"
               width="0"
               style={{ display: 'none', visibility: 'hidden' }}
