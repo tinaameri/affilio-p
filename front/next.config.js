@@ -60,37 +60,37 @@ const nextConfig = {
       },
       {
         source: '/pages/حریم خصوصی',
-        destination: '/pages/privacy-policy',
+        destination: '/privacy-policy',
         permanent: true,
       },
       {
         source: '/pages/private-policy',
-        destination: '/pages/privacy-policy',
+        destination: '/privacy-policy',
         permanent: true,
       },
       {
         source: '/pages/cookie-policy-doc',
-        destination: '/pages/cookie-policy',
+        destination: '/cookie-policy',
         permanent: true,
       },
       {
         source: '/pages/قوانین کوکی',
-        destination: '/pages/cookie-policy',
+        destination: '/cookie-policy',
         permanent: true,
       },
       {
         source: `/pages/${encodeURIComponent('فروشندگان')}`,
-        destination: '/pages/merchant',
+        destination: '/merchant',
         permanent: true,
       },
       {
         source: `/pages/${encodeURIComponent('ناشران')}`,
-        destination: '/pages/merchant',
+        destination: '/merchant',
         permanent: true,
       },
       {
         source: `/pages/${encodeURIComponent('درباره ما')}`,
-        destination: '/pages/about-us',
+        destination: '/about-us',
         permanent: true,
       },
       {
@@ -100,12 +100,12 @@ const nextConfig = {
       },
       {
         source: `/about-us`,
-        destination: '/pages/about-us',
+        destination: '/about-us',
         permanent: true,
       },
       {
         source: '/publisher-landing',
-        destination: '/pages/publisher',
+        destination: '/publisher',
         permanent: true,
       },
       {
@@ -130,7 +130,7 @@ const nextConfig = {
       },
       {
         source: `/pages/${encodeURIComponent('قوانین و مقررات')}`,
-        destination: '/pages/terms-conditions',
+        destination: '/terms-conditions',
         permanent: true,
       },
       {
