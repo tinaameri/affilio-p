@@ -173,7 +173,6 @@ export default function BaseLayout({ config, children, slug }) {
         {/* <LineScrollAnimation/> */}
         {children}
       </main>
-      {console.log(config?.footer_article)}
       <Footer
         links={config?.footerNavigation || []}
         logo={config?.logo}
