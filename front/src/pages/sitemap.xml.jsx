@@ -33,7 +33,7 @@ function generateSiteMap(posts, pages) {
            const slug = getSlugName(page?.attributes?.slug);
            return `
       <url>
-          <loc>${EXTERNAL_DATA_URL}/pages/${slug}</loc>
+          <loc>${EXTERNAL_DATA_URL}/${slug}</loc>
       </url>
     `;
          })
