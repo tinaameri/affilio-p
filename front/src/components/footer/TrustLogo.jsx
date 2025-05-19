@@ -1,30 +1,29 @@
-import { Box, Flex, Center } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
+import { Flex, Center } from '@mantine/core';
 import React from 'react';
 
 export default function TrustLogo({ items }) {
-  const smallerSmallScreen = useMediaQuery('(max-width: 37.5em)');
   return (
-    <Box>
-      <Flex
-        mt="lg"
-        justify={smallerSmallScreen ? 'center' : 'flex-start'}
-        w={smallerSmallScreen ? '100%' : '90%'}
-        wrap="wrap"
-      >
-        {items?.map((logo, idx) => (
-          <Center
-            key={idx}
-            bg="white"
-            w="83px"
-            h="64px"
-            className="trust-logo"
-            mr="10px"
-            mb="sm"
-            dangerouslySetInnerHTML={{ __html: logo?.html }}
-          ></Center>
-        ))}
-      </Flex>
-    </Box>
+    <Flex
+      direction={{ xs: 'row', md: 'column' }}
+      mt={{ xs: '50px', md: '0' }}
+      justify={'center'}
+      align={'flex-start'}
+      w={'100%'}
+      wrap="wrap"
+      h="unset"
+    >
+      {items?.map((logo, idx) => (
+        <Center
+          key={idx}
+          bg="white"
+          w="83px"
+          h="64px"
+          className="trust-logo"
+          mr="10px"
+          mb="sm"
+          dangerouslySetInnerHTML={{ __html: logo?.html }}
+        ></Center>
+      ))}
+    </Flex>
   );
 }

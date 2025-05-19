@@ -1,8 +1,9 @@
 import { MediaQuery, Box } from '@mantine/core';
 
-import BottomFooter from '@/components/footer/BottomFooter';
+import BottomFooter from '@/components/footer/BotoomFooter';
 import TopFooter from '@/components/footer/TopFooter';
 import AccordionFooter from '@/components/footer/AccordionFooter';
+//import PolicyFooter from './footer/CopyRight';
 // import { mockdata, mockdataRightMenu, companyFooter } from '@/lib/page-directory/navJson';
 
 export default function GeneralFooter({
@@ -12,6 +13,7 @@ export default function GeneralFooter({
   social,
   logo,
   newsletter,
+  article,
 }) {
   // const trust=[
   //     {
@@ -40,6 +42,7 @@ export default function GeneralFooter({
             trust={trust}
             logo={logo}
             newsletter={newsletter}
+            article={article}
           />
         </Box>
       </MediaQuery>
@@ -50,10 +53,11 @@ export default function GeneralFooter({
             trust={trust}
             logo={logo}
             newsletter={newsletter}
+            article={article}
           />
         </Box>
       </MediaQuery>
-      <BottomFooter copy_right={copy_right} social={social} />
+      <BottomFooter links={links} copy_right={copy_right} social={social} />
     </footer>
   );
 }

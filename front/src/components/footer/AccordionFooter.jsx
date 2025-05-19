@@ -7,6 +7,7 @@ import { useThemeContext } from '@/context/theme';
 import TrustLogo from '@/components/footer/TrustLogo';
 import NewsletterInput from '../NewsletterInput';
 import { pages } from 'public/assets/contentJson';
+import Article from '../Article';
 const useStyles = createStyles((theme) => ({
   //TODO: change style for mantine v7
   control: {
@@ -37,7 +38,13 @@ const useStyles = createStyles((theme) => ({
     color: 'white',
   },
 }));
-export default function AccordionFooter({ links, trust, logo, newsletter }) {
+export default function AccordionFooter({
+  links,
+  trust,
+  logo,
+  newsletter,
+  article,
+}) {
   const [show, setShow] = useState(false);
   const { setActiveTab } = useThemeContext();
 
@@ -66,7 +73,7 @@ export default function AccordionFooter({ links, trust, logo, newsletter }) {
           <Accordion classNames={classes}>
             {links.map((item) => (
               <Accordion.Item key={item.id} value={item?.id}>
-                <Accordion.Control onClick={handleOpen}>
+                <Accordion.Control sx={{ padding: '' }} onClick={handleOpen}>
                   <span> {item?.title}</span>
                 </Accordion.Control>
                 {item?.links?.map((subItem, idx) => (
@@ -110,8 +117,9 @@ export default function AccordionFooter({ links, trust, logo, newsletter }) {
             ))}
           </Accordion>
         </Box>
+        {/* <NewsletterInput mt={'xl'} source="footer" newsletter={newsletter} /> */}
         <TrustLogo items={trust} />
-        <NewsletterInput source="footer" newsletter={newsletter} />
+        <Article inFooter={true} content={article} />
       </Container>
     </Box>
   );

@@ -173,6 +173,7 @@ export default function BaseLayout({ config, children, slug }) {
         {/* <LineScrollAnimation/> */}
         {children}
       </main>
+      {console.log(config?.footer_article)}
       <Footer
         links={config?.footerNavigation || []}
         logo={config?.logo}
@@ -180,6 +181,7 @@ export default function BaseLayout({ config, children, slug }) {
         copy_right={config?.copy_right}
         social={config?.social_media}
         newsletter={config?.newsletter}
+        article={config?.footer_article}
       />
       <RequestDemoModal />
       <SuccessModal />

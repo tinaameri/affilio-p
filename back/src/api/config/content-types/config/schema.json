@@ -80,6 +80,11 @@
         "preset": "light"
       },
       "customField": "plugin::ckeditor.CKEditor"
+    },
+    "footer_article": {
+      "type": "component",
+      "repeatable": true,
+      "component": "page-element.article-button"
     }
   }
 }

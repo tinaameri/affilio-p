@@ -215,6 +215,7 @@ export default function Post({ post, allPosts, config }) {
           </Flex>
         </Grid.Col>
       </Layout>
+
       <article className="article-post">
         <DynamicPage
           pageData={post}

@@ -1,6 +1,5 @@
 # *
 User-agent: *
-Allow: /
 
 # black-listed-bot
 User-agent: black-listed-bot

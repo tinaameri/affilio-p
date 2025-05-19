@@ -1,4 +1,4 @@
-import { Box, Center, Container, Title } from '@mantine/core';
+import { Center, Container } from '@mantine/core';
 //import styles from './page.module.scss'
 import HeroSection from '@/components/heroSection/HeroSection';
 //import CustomersCarousel from '@/components/CustomersCarousel';
@@ -289,14 +289,10 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                 </>
               ) : section?.__typename === 'ComponentPageSectionAccordion' ? (
                 <>
-                  {section?.heading_title && (
-                    <Box py="xl" my="xl">
-                      <Title order={3} color="primary.4">
-                        {section?.heading_title}:
-                      </Title>
-                    </Box>
-                  )}
-                  <AccordionComponent content={section?.accordion_item} />
+                  <AccordionComponent
+                    heading_title={section?.heading_title}
+                    content={section?.accordion_item}
+                  />
                 </>
               ) : section?.__typename === 'ComponentPageSectionArticle' ? (
                 <>

@@ -142,6 +142,17 @@ config {
           title
           html        
         }
+        footer_article{
+                body
+                button{
+                  id
+                  title
+                  link
+                  newPage
+                  type
+                }
+              
+        }
         logo {
           id
           header {
@@ -156,6 +167,7 @@ config {
               }
             }
           }
+          
           footer {
             data {
               id

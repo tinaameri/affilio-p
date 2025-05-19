@@ -823,6 +823,7 @@ export interface ApiConfigConfig extends Schema.SingleType {
           preset: 'light';
         }
       >;
+    footer_article: Attribute.Component<'page-element.article-button', true>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<

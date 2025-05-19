@@ -4,7 +4,7 @@ import { useForm } from '@mantine/form';
 import { pages } from 'public/assets/contentJson';
 import ButtonComponent from './button/Button';
 
-export default function NewsletterInput({ source, newsletter }) {
+export default function NewsletterInput({ source, newsletter, mt }) {
   const [send, setSend] = useState(false);
   const form = useForm({
     initialValues: {
@@ -59,31 +59,33 @@ export default function NewsletterInput({ source, newsletter }) {
   };
   return (
     <>
-      <Text component="span" color="white" fw="900">
-        {newsletter?.title}
-      </Text>
-      <form onSubmit={form.onSubmit(handleSubmit)}>
-        <Text component="p" c="gray.2" mt="xl" fw="800">
-          {newsletter?.caption}
+      <Box mt={mt} h="unset">
+        <Text component="span" color="white" fw="900">
+          {newsletter?.title}
         </Text>
-        <Box className="newsletter-section">
-          <TextInput
-            variant="unstyled"
-            mt="xl"
-            //label={demo?.company_email?.title}
-            placeholder={newsletter?.email_placeholder}
-            {...form.getInputProps('email')}
-            className="newsletter-input"
-          />
+        <form onSubmit={form.onSubmit(handleSubmit)}>
+          <Text component="p" c="gray.2" mt="xl" fw="800">
+            {newsletter?.caption}
+          </Text>
+          <Box className="newsletter-section">
+            <TextInput
+              variant="unstyled"
+              mt="xl"
+              //label={demo?.company_email?.title}
+              placeholder={newsletter?.email_placeholder}
+              {...form.getInputProps('email')}
+              className="newsletter-input"
+            />
 
-          <ButtonComponent
-            size="sm"
-            actionType="submit"
-            type="primary"
-            title={send ? 'ارسال شد' : newsletter?.button}
-          />
-        </Box>
-      </form>
+            <ButtonComponent
+              size="sm"
+              actionType="submit"
+              type="primary"
+              title={send ? 'ارسال شد' : newsletter?.button}
+            />
+          </Box>
+        </form>
+      </Box>
     </>
   );
 }
