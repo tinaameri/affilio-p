@@ -231,6 +231,7 @@ blogPosts(pagination:{pageSize:100}){
   data{
     attributes{
       slug: title
+      english_slug
       
     }
   }

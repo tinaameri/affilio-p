@@ -28,7 +28,7 @@ export default function BlogSection({
           >
             <BlogCard
               title={post?.attributes?.title}
-              slug={post?.attributes?.slug}
+              slug={post?.attributes?.english_slug ? post?.attributes?.english_slug : post?.attributes?.slug}
               date={post?.attributes?.date}
               img={post?.attributes?.featuredImage?.data?.attributes?.url}
               categories={

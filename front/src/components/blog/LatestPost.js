@@ -19,7 +19,7 @@ const BlogCardItem = ({
 }) => (
   <BlogCard
     title={post?.title}
-    slug={post?.slug}
+    slug={post?.english_slug ? post?.english_slug : post?.title}
     date={post?.date}
     img={post?.featuredImage?.data?.attributes?.url}
     categories={post?.categories?.data?.[0]?.attributes?.title || []}
@@ -49,9 +49,9 @@ export default function LatestPost({ posts }) {
       fluid
     >
       <Grid.Col xs={12} sm={12} md={6} lg={7} xl={7} mt="xl">
-        {posts?.slice(0, 1)?.map((post) => (
+        {posts?.slice(0, 1)?.map((post,index) => (
           <BlogCardItem
-            key={post?.attributes?.slug}
+            key={index}
             post={post.attributes}
             imgHeight="440px"
             imgWidth="520px"

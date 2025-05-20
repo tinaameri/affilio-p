@@ -15,9 +15,8 @@ import Zoom from 'react-reveal/Zoom';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 
 const getSlug = (title) => {
-  if (title) {
-    return title.replace(/ /g, '_');
-  }
+  if (!title) return '';
+  return title.replace(/ /g, '_');
 };
 
 export default function BlogCard(props) {
@@ -33,6 +32,7 @@ export default function BlogCard(props) {
     orderImg,
     imgAlign,
     dateDisplay,
+    categorySlug,
   } = props;
   let options = { year: 'numeric', month: 'long', day: 'numeric' };
   let postDate = new Date(date).toLocaleDateString('fa-IR', options);
@@ -42,6 +42,7 @@ export default function BlogCard(props) {
 
     setTimeout(() => setLoadingPost(false), 2300);
   };
+  console.log(categorySlug, '>>>>>>>>>>>>categories');
   return (
     <Zoom>
       <Card
@@ -65,7 +66,7 @@ export default function BlogCard(props) {
           },
         })}
       >
-        <Link href={'/blog/post/' + getSlug(slug)}>
+        <Link href={`/blog/${categorySlug || 'post'}/${getSlug(slug)}`} as={`/blog/${categorySlug || 'post'}/${getSlug(slug)}`}>
           <a aria-label={title}>
             <Grid>
               <Grid.Col

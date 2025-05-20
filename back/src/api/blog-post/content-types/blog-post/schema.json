@@ -43,6 +43,9 @@
         "page-section.video",
         "page-section.button"
       ]
+    },
+    "english_slug": {
+      "type": "text"
     }
   }
 }

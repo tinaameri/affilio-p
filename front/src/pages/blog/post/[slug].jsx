@@ -38,6 +38,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
   const slug = params.slug;
+  console.log(params,'>>>>>>>>>>>>')
   const response = await getSinglePost(slug);
   const allPostsResponse = await requestAllPosts({});
 
@@ -55,8 +56,8 @@ export async function getStaticProps({ params }) {
     revalidate: REVALIDATE_RATE,
   };
 }
-
 export default function Post({ post, allPosts, config }) {
+  console.log(post);
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
   // const largerLgScreen = useMediaQuery('(min-width: 75em)');

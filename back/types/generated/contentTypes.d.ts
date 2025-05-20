@@ -771,6 +771,7 @@ export interface ApiBlogPostBlogPost extends Schema.CollectionType {
         'page-section.button'
       ]
     >;
+    english_slug: Attribute.Text;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

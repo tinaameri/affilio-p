@@ -25,6 +25,7 @@ export const BLOG_POSTS = gql`
     $categoryName: String
     $search: String
     $title: String
+    $english_slug: String
   ) {
     blog {
       data {
@@ -48,6 +49,7 @@ export const BLOG_POSTS = gql`
            { title: { contains: $search } }]
         categories: { slug: { contains: $categoryName } }
         title: {eq: $title}
+        english_slug: {eq: $english_slug}
       }
       pagination: { page: $page, pageSize: $size }
     ) {
@@ -112,6 +114,7 @@ export const BLOG_POSTS = gql`
           slug: title
           date: publishedAt
           #body
+          english_slug
           featuredImage {
             data {
               attributes {
@@ -145,6 +148,7 @@ export const BLOG_POSTS_SECTION = gql`
         title
         slug: title
         date: publishedAt
+        english_slug
         featuredImage {
           data {
             attributes {
@@ -165,7 +169,7 @@ export const BLOG_POSTS_SECTION = gql`
     }
   }
 `;
-export async function requestPosts({ categoryName, page, search, title } = {}) {
+export async function requestPosts({ categoryName, page, search, title, english_slug } = {}) {
   const params = {
     size: PAGINATION_POSTS_PER_PAGE,
     page: page || 1,
@@ -178,6 +182,9 @@ export async function requestPosts({ categoryName, page, search, title } = {}) {
   }
   if (title) {
     params.title = title;
+  }
+  if (english_slug) {
+    params.english_slug = english_slug;
   }
 
   return await strapiClient.request(BLOG_POSTS, params);
@@ -212,9 +219,17 @@ export async function getCategories() {
 
 export async function getSinglePost(slug) {
   const title = slug.replace(/_/g, ' ');
+  const english_slug = slug;
 
-  const res = await requestPosts({ title });
-  if (res?.blogPosts?.meta?.pagination?.total != 1) {
+  // اول با english_slug جستجو می‌کنیم
+  let res = await requestPosts({ english_slug });
+  
+  // اگر با english_slug پیدا نشد، با title جستجو می‌کنیم
+  if (res?.blogPosts?.meta?.pagination?.total !== 1) {
+    res = await requestPosts({ title });
+  }
+
+  if (res?.blogPosts?.meta?.pagination?.total !== 1) {
     return null;
   } else {
     return { post: res?.blogPosts?.data[0], config: res?.config };
@@ -228,6 +243,7 @@ export async function getPostSlugs() {
         data {
           attributes {
             title
+            english_slug
           }
         }
       }
@@ -235,7 +251,7 @@ export async function getPostSlugs() {
   `;
   const response = await strapiClient.request(SLUG_LIST);
   const slugs = response?.blogPosts?.data?.map((post) => ({
-    params: { slug: post.attributes.title.replace(/ /g, '_') },
+    params: { slug: post.attributes.english_slug ? post.attributes.english_slug : post.attributes.title.replace(/ /g, '_') },
   }));
   return slugs;
 }

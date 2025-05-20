@@ -60,12 +60,20 @@ export default function Posts({
                 <Box>
                   <BlogCard
                     title={post?.attributes?.title}
-                    slug={post?.attributes?.title}
+                    slug={
+                      post?.attributes?.english_slug
+                        ? post?.attributes?.english_slug
+                        : post?.attributes?.title
+                    }
                     date={post?.attributes?.date}
                     img={post?.attributes?.featuredImage?.data?.attributes?.url}
                     categories={
                       post?.attributes?.categories?.data?.[0]?.attributes
                         ?.title || ''
+                    } 
+                    categorySlug={
+                      post?.attributes?.categories?.data?.[0]?.attributes
+                        ?.slug || ''
                     }
                   />
                 </Box>
@@ -92,6 +100,10 @@ export default function Posts({
                     categories={
                       post?.attributes?.categories?.data[0]?.attributes
                         ?.title || ''
+                    }
+                    categorySlug={
+                      post?.attributes?.categories?.data?.[0]?.attributes
+                        ?.slug || ''
                     }
                   />
                 </Box>
@@ -127,6 +139,10 @@ export default function Posts({
                   categories={
                     post?.attributes?.categories?.data[0]?.attributes?.title ||
                     ''
+                  }
+                  categorySlug={
+                    post?.attributes?.categories?.data?.[0]?.attributes
+                      ?.slug || ''
                   }
                 />
               </Box>
