@@ -70,7 +70,7 @@ export default function Posts({
                     categories={
                       post?.attributes?.categories?.data?.[0]?.attributes
                         ?.title || ''
-                    } 
+                    }
                     categorySlug={
                       post?.attributes?.categories?.data?.[0]?.attributes
                         ?.slug || ''
@@ -141,8 +141,8 @@ export default function Posts({
                     ''
                   }
                   categorySlug={
-                    post?.attributes?.categories?.data?.[0]?.attributes
-                      ?.slug || ''
+                    post?.attributes?.categories?.data?.[0]?.attributes?.slug ||
+                    ''
                   }
                 />
               </Box>

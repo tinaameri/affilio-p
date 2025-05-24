@@ -169,7 +169,13 @@ export const BLOG_POSTS_SECTION = gql`
     }
   }
 `;
-export async function requestPosts({ categoryName, page, search, title, english_slug } = {}) {
+export async function requestPosts({
+  categoryName,
+  page,
+  search,
+  title,
+  english_slug,
+} = {}) {
   const params = {
     size: PAGINATION_POSTS_PER_PAGE,
     page: page || 1,
@@ -223,7 +229,7 @@ export async function getSinglePost(slug) {
 
   // اول با english_slug جستجو می‌کنیم
   let res = await requestPosts({ english_slug });
-  
+
   // اگر با english_slug پیدا نشد، با title جستجو می‌کنیم
   if (res?.blogPosts?.meta?.pagination?.total !== 1) {
     res = await requestPosts({ title });
@@ -251,7 +257,11 @@ export async function getPostSlugs() {
   `;
   const response = await strapiClient.request(SLUG_LIST);
   const slugs = response?.blogPosts?.data?.map((post) => ({
-    params: { slug: post.attributes.english_slug ? post.attributes.english_slug : post.attributes.title.replace(/ /g, '_') },
+    params: {
+      slug: post.attributes.english_slug
+        ? post.attributes.english_slug
+        : post.attributes.title.replace(/ /g, '_'),
+    },
   }));
   return slugs;
 }

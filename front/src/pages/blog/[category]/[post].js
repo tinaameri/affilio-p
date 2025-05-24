@@ -1,92 +1,53 @@
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-import styles from './post.module.scss';
 import { REVALIDATE_RATE } from '@/api/clinet';
-import { getCategories, requestAllPosts } from '@/api/query/blogPosts';
-import { getSinglePost } from '@/utils/posts';
+import {
+  Grid,
+  Title,
+  Flex,
+  Text,
+  Box,
+  Breadcrumbs,
+  Skeleton,
+  BackgroundImage,
+} from '@mantine/core';
+import { getSinglePost, requestAllPosts } from '@/api/query/blogPosts';
 import Layout from '@/components/LayoutComponent';
-
-export default function BlogPost({ currentPost, allPosts, config }) {
-  const router = useRouter();
-  const { category, post } = router.query;
-  const [postData, setPostData] = useState(currentPost);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (category && post && !currentPost) {
-      setLoading(true);
-      getSinglePost(post).then(response => {
-        setPostData(response?.post?.attributes);
-        setLoading(false);
-      });
-    }
-  }, [category, post, currentPost]);
-
-  if (loading) {
-    return <div>در حال بارگذاری...</div>;
-  }
-
-  if (!postData) {
-    return <div>پست مورد نظر یافت نشد</div>;
-  }
-
-  return (
-    <Layout>
-      <div className={styles.container}>
-        <h1>{postData.title}</h1>
-        <div className={styles.content}>{postData.content}</div>
-      </div>
-    </Layout>
-  );
-}
+import { useMediaQuery } from '@mantine/hooks';
+import Link from 'next/link';
+//import { IconChevronLeft } from '@tabler/icons-react';
+import { IMAGES_BASE_UR } from '@/api/clinet';
+import DynamicPage from '@/components/DynamicPage';
+import { pages } from 'public/assets/contentJson';
+import BlogSection from '@/components/blog/BlogSection';
+import PostSeo from '@/components/blog/PostSeo';
 
 export async function getStaticPaths() {
-  const categories = await getCategories();
-  const allPosts = await requestAllPosts({});
-  
-  const paths = [];
-  
-  categories?.forEach((category) => {
-    const categorySlug = category?.attributes?.slug;
-    if (!categorySlug) return;
-    
-    const categoryPosts = allPosts?.blogPosts?.data?.filter(
-      (post) => post?.attributes?.categories?.data?.[0]?.attributes?.slug === categorySlug
-    );
-    
-    categoryPosts?.forEach((post) => {
-      const postSlug = post?.attributes?.english_slug || post?.attributes?.title?.replace(/ /g, '_');
-      if (!postSlug) return;
-      
-      paths.push({
-        params: {
-          category: String(categorySlug),
-          post: String(postSlug),
-        },
-      });
-    });
+  const allPostsResponse = await requestAllPosts();
+
+  const paths = allPostsResponse?.blogPosts?.data?.flatMap((post) => {
+    const categories = post?.attributes?.categories?.data || [];
+
+    return categories.map((category) => ({
+      params: {
+        category: category.attributes.slug,
+        post:
+          post.attributes.english_slug ||
+          post.attributes.title.replace(/ /g, '_'),
+      },
+    }));
   });
 
   return {
     paths,
-    fallback: 'blocking',
+    fallback: true,
   };
 }
 
 export async function getStaticProps({ params }) {
-  const allPostsResponse = await requestAllPosts({});
-  const { post: slug, category } = params;
+  const slug = params.post;
   const response = await getSinglePost(slug);
-  
-  if (!response?.post) {
-    return {
-      notFound: true,
-    };
-  }
+  const allPostsResponse = await requestAllPosts({});
 
-  // بررسی اینکه آیا پست متعلق به دسته‌بندی درست است
-  const postCategory = response.post.attributes?.categories?.data?.[0]?.attributes?.slug;
-  if (postCategory !== category) {
+  if (!response?.post) {
     return {
       notFound: true,
     };
@@ -95,9 +56,191 @@ export async function getStaticProps({ params }) {
   return {
     props: {
       allPosts: allPostsResponse?.blogPosts?.data,
-      currentPost: response?.post?.attributes,
+      post: response?.post?.attributes,
       config: response?.config?.data?.attributes,
     },
     revalidate: REVALIDATE_RATE,
   };
+}
+
+export default function Post({ post, allPosts, config }) {
+  const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
+  const smallerLgScreen = useMediaQuery('(max-width: 75em)');
+  // const largerLgScreen = useMediaQuery('(min-width: 75em)');
+  const largerSmallScreen = useMediaQuery('(min-width: 37.5em)');
+
+  const items = [
+    { title: 'افیلیو', href: '/' },
+    { title: 'بلاگ', href: '/blog' },
+  ];
+  const currentCategory = post?.categories?.data?.length
+    ? post?.categories?.data[0]
+    : null;
+
+  if (currentCategory) {
+    items.push({
+      title: currentCategory?.attributes?.title || '',
+      href: `/blog/category/${currentCategory?.attributes?.slug}/page/1`,
+    });
+  }
+  let options = { year: 'numeric', month: 'long', day: 'numeric' };
+  let postDate = new Date(post?.date).toLocaleDateString('fa-IR', options);
+
+  let relatedPosts = allPosts?.filter(
+    (item) =>
+      item?.attributes?.categories?.data[0]?.attributes?.slug ===
+      currentCategory?.attributes?.slug,
+  );
+  let relatedPostsData = relatedPosts?.filter(
+    (item) => item?.attributes?.slug !== post?.slug,
+  );
+
+  return (
+    <>
+      <PostSeo
+        seo={post?.seo}
+        config={config}
+        post={post}
+        // localHeroImage={localHeroImage}
+        //metaDescription={post?.metaDescription}
+        metaTitle={post?.title}
+      />
+      <Layout
+        fluid
+        bgFluid={pages?.header_blog}
+        mt={smallerXsScreen ? '78px' : smallerLgScreen ? '90px' : '97px'}
+        pt={smallerLgScreen ? '40px' : '60px'}
+      >
+        <Grid.Col xs={12}>
+          <Title
+            order={1}
+            className="icon-bottom"
+            ta="center"
+            my={largerSmallScreen ? '40px' : 'xl'}
+          >
+            {post?.title}
+          </Title>
+          <Flex justify="center" mt="55px" mb="xl">
+            {/* <Text component='small'>Written by: {post.author?.node.name}</Text>
+                        <Text component='span'>&#8226;</Text> */}
+            <Text c="dimmed" fz="14px" component="small">
+              آخرین به‌روزرسانی: {postDate}
+            </Text>
+          </Flex>
+          <Box
+            h={largerSmallScreen ? '422px' : '200px'}
+            sx={{
+              borderRadius: '15px',
+              border: '1px solid #e6eaf1',
+            }}
+          >
+            {post?.featuredImage?.data?.attributes?.url === undefined ? (
+              // <Image
+              //   //layout='responsive'
+              //   fit="cover"
+              //   withPlaceholder
+              //   width="100%"
+              //   alt={post?.title}
+              //   height={largerSmallScreen ? '420px' : '200px'}
+              //   radius="1rem"
+              //   src={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
+              // />
+
+              <Skeleton
+                height={largerSmallScreen ? '420px' : '200px'}
+                mt={6}
+                width="100%"
+                radius="1rem"
+              />
+            ) : (
+              <BackgroundImage
+                sx={{ borderRadius: '15px' }}
+                src={`${IMAGES_BASE_UR}${post?.featuredImage?.data?.attributes?.url}`}
+                h={largerSmallScreen ? '420px' : '200px'}
+                py="20%"
+                radius={'xl'}
+              />
+            )}
+          </Box>
+          <Flex align="center" mt="xl">
+            <Breadcrumbs
+              separator={
+                <Box mx="sm" mt="2px">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="6"
+                    height="10"
+                    viewBox="0 0 6 10"
+                    fill="none"
+                  >
+                    <path
+                      d="M5 9L1 5L5 1"
+                      stroke="#BCC9E2"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Box>
+              }
+              mt="xs"
+            >
+              {items.map((item, index) => (
+                <Box w="max-content" key={index}>
+                  <Text
+                    fz="sm"
+                    component={Link}
+                    href={item?.href}
+                    lineClamp={1}
+                  >
+                    {item?.title}
+                  </Text>{' '}
+                </Box>
+              ))}
+            </Breadcrumbs>
+            <Box m="15px 12px 0 13px">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="6"
+                height="10"
+                viewBox="0 0 6 10"
+                fill="none"
+              >
+                <path
+                  d="M5 9L1 5L5 1"
+                  stroke="#BCC9E2"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Box>
+
+            <Text color="primary.1" fz="sm" mt="xs" lineClamp={1}>
+              {post?.title || null}
+            </Text>
+          </Flex>
+        </Grid.Col>
+      </Layout>
+
+      <article className="article-post">
+        <DynamicPage
+          pageData={post}
+          //seo={pageData?.seo}
+          //posts={posts}
+        />
+      </article>
+      {relatedPostsData?.length > 0 && (
+        <BlogSection
+          background="primary.6"
+          posts={relatedPostsData}
+          title={pages?.blog?.related_posts}
+          //background={pages?.blog_section_bg}
+          //background={INFO_COLOR[section?.background]}
+          //button={section?.button}
+          withButton={false}
+        />
+      )}
+    </>
+  );
 }

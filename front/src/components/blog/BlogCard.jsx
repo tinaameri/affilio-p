@@ -42,7 +42,6 @@ export default function BlogCard(props) {
 
     setTimeout(() => setLoadingPost(false), 2300);
   };
-  console.log(categorySlug, '>>>>>>>>>>>>categories');
   return (
     <Zoom>
       <Card
@@ -66,7 +65,10 @@ export default function BlogCard(props) {
           },
         })}
       >
-        <Link href={`/blog/${categorySlug || 'post'}/${getSlug(slug)}`} as={`/blog/${categorySlug || 'post'}/${getSlug(slug)}`}>
+        <Link
+          href={`/blog/${categorySlug || 'post'}/${getSlug(slug)}`}
+          className="block"
+        >
           <a aria-label={title}>
             <Grid>
               <Grid.Col

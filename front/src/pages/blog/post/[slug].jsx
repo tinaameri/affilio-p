@@ -9,11 +9,7 @@ import {
   Skeleton,
   BackgroundImage,
 } from '@mantine/core';
-import {
-  getCategories,
-  getSinglePost,
-  requestAllPosts,
-} from '@/api/query/blogPosts';
+import { getSinglePost, requestAllPosts } from '@/api/query/blogPosts';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 import Link from 'next/link';
@@ -23,22 +19,24 @@ import DynamicPage from '@/components/DynamicPage';
 import { pages } from 'public/assets/contentJson';
 import BlogSection from '@/components/blog/BlogSection';
 import PostSeo from '@/components/blog/PostSeo';
-
 export async function getStaticPaths() {
-  const response = await getCategories();
+  const allPostsResponse = await requestAllPosts();
+  const posts = allPostsResponse?.blogPosts?.data || [];
+
+  const paths = posts.map(({ attributes }) => ({
+    params: {
+      slug: attributes.english_slug || attributes.title.replace(/ /g, '_'),
+    },
+  }));
 
   return {
-    //paths: slugs,
-    paths: response?.map((category) => ({
-      params: { slug: category?.attributes?.slug },
-    })),
+    paths,
     fallback: true,
   };
 }
 
 export async function getStaticProps({ params }) {
   const slug = params.slug;
-  console.log(params,'>>>>>>>>>>>>')
   const response = await getSinglePost(slug);
   const allPostsResponse = await requestAllPosts({});
 
@@ -57,7 +55,6 @@ export async function getStaticProps({ params }) {
   };
 }
 export default function Post({ post, allPosts, config }) {
-  console.log(post);
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
   // const largerLgScreen = useMediaQuery('(min-width: 75em)');
