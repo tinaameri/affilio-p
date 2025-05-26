@@ -129,7 +129,13 @@ export function CardItem(props) {
             </Box>
           ) : (
             <Box pos="relative" mx="auto" className="responsive-img">
-              <Image style={{objectFit: 'contain',width: '100%',height: 'auto'}} src={media} alt={title} width={500} height={500}/>
+              <Image
+                style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
+                src={media}
+                alt={title}
+                width={500}
+                height={500}
+              />
               {/* <figure>
                 <img
                   width="100%"

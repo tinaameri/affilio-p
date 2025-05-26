@@ -22,22 +22,28 @@ export default function Video({ content, bgSection }) {
                         ></iframe>
                     </div> */}
           <Box mih="400px">
-            <Suspense fallback={
-              <div style={{
-                minHeight: '400px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                Loading video...
-              </div>
-            }>
-              <video 
-                controls 
-                width="100%" 
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    minHeight: '400px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  Loading video...
+                </div>
+              }
+            >
+              <video
+                controls
+                width="100%"
                 style={{ borderRadius: '20px' }}
                 preload="metadata"
-                poster={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.previewUrl || ''}`}
+                poster={`${IMAGES_BASE_UR}${
+                  content?.video?.data?.attributes?.previewUrl || ''
+                }`}
               >
                 <source
                   src={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.url}`}
@@ -49,11 +55,13 @@ export default function Video({ content, bgSection }) {
                     height: '550px',
                   }}
                 />
-                <track 
+                <track
                   kind="captions"
                   label="Persian"
                   srcLang="fa"
-                  src={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.captionsUrl || ''}`}
+                  src={`${IMAGES_BASE_UR}${
+                    content?.video?.data?.attributes?.captionsUrl || ''
+                  }`}
                 />
               </video>
             </Suspense>

@@ -93,9 +93,13 @@ export default function TopImageCard(props) {
                     !step_number && three_column && 'back-mini-img flex-center'
                   }
                 >
-                  <Image src={media}
-                  
-                  height={!step_number && three_column ? '300px' : '300px'} width={500} style={{objectFit: 'contain',width: '100%'}} alt={title} />
+                  <Image
+                    src={media}
+                    height={!step_number && three_column ? '300px' : '300px'}
+                    width={500}
+                    style={{ objectFit: 'contain', width: '100%' }}
+                    alt={title}
+                  />
                 </Box>
               )}
             </Grid.Col>

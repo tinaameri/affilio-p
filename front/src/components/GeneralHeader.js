@@ -211,29 +211,50 @@ export default function GeneralHeader({
           h="100%"
         >
           <Container size="1344px" h="100%" p="0">
-            <Group position="apart" className="tina"  sx={{flexWrap:'nowrap',justifyContent:'space-between', height: '100%',width: '100%' }}>
+            <Group
+              position="apart"
+              className="tina"
+              sx={{
+                flexWrap: 'nowrap',
+                justifyContent: 'space-between',
+                height: '100%',
+                width: '100%',
+              }}
+            >
               <Burger
                 opened={drawerOpened}
                 onClick={toggleDrawer}
                 className={classes.hiddenDesktop}
               />
-              <Box sx={{ height: '100%',width: '100%',justifyContent:'flex-end' }} className="flex-align-center">
-                   <Logo logo={logo} />
-              <Group
-                sx={{ height: '100%',width: '100%', flex: '1',flexGrow: 1, marginLeft: '50px' }}
-                spacing={10}
-                className={classes.hiddenMobile}
+              <Box
+                sx={{
+                  height: '100%',
+                  width: '100%',
+                  justifyContent: 'flex-end',
+                }}
+                className="flex-align-center"
               >
-                {/* <NavbarItem services={services} home={home} company={company} /> */}
-                {links?.length ? <NavItem links={links} slug={slug} /> : null}
-              </Group>
-              {button && (
-                <Group mr={{xs:'lg',lg:'0'}} className={`dropDownMenu`}>
-                  <DropDownButton button={button} />
+                <Logo logo={logo} />
+                <Group
+                  sx={{
+                    height: '100%',
+                    width: '100%',
+                    flex: '1',
+                    flexGrow: 1,
+                    marginLeft: '50px',
+                  }}
+                  spacing={10}
+                  className={classes.hiddenMobile}
+                >
+                  {/* <NavbarItem services={services} home={home} company={company} /> */}
+                  {links?.length ? <NavItem links={links} slug={slug} /> : null}
                 </Group>
-              )}
+                {button && (
+                  <Group mr={{ xs: 'lg', lg: '0' }} className={`dropDownMenu`}>
+                    <DropDownButton button={button} />
+                  </Group>
+                )}
               </Box>
-           
             </Group>
           </Container>
         </Box>

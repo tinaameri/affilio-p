@@ -73,16 +73,16 @@ export async function getStaticPaths() {
       },
     })),
 
-     fallback: 'blocking',
+    fallback: 'blocking',
   };
 
   return data;
 }
 
 export default function Page({ pageData, posts, config }) {
-    const router = useRouter()
+  const router = useRouter();
   if (router.isFallback) {
-    return <p>در حال بارگذاری...</p>
+    return <p>در حال بارگذاری...</p>;
   }
 
   return (

@@ -44,33 +44,36 @@ import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 
 // —————— default-exported components ——————
-const Banner            = dynamic(() => import('@/components/Banner'))
-const Video             = dynamic(() => import('@/components/Video'))
-const Testimonial       = dynamic(() => import('@/components/Testimonial'))
-const ContactUs         = dynamic(() => import('@/components/ContactUs'))
-const Campaign          = dynamic(() => import('@/components/Campaign'))
-const CustomersCarousel = dynamic(() => import('@/components/CustomersCarousel'))
-const ImageCarousel     = dynamic(() => import('@/components/carousel/CustomersImageCarousel'))
-const CardBanner        = dynamic(() => import('@/components/card/CardBanner'))
-const TimelineComponent = dynamic(() => import('@/components/timeline/TimelineComponent'))
-const CounterAnimation  = dynamic(() => import('@/components/counterAnimation/CounterAnimation'))
-const BlogSection       = dynamic(() => import('@/components/blog/BlogSection'))
-const SimpleTextSection = dynamic(() => import('@/components/SimpleTextSection'))
+const Banner = dynamic(() => import('@/components/Banner'));
+const Video = dynamic(() => import('@/components/Video'));
+const Testimonial = dynamic(() => import('@/components/Testimonial'));
+const ContactUs = dynamic(() => import('@/components/ContactUs'));
+const Campaign = dynamic(() => import('@/components/Campaign'));
+const Carousel = dynamic(() => import('@/components/CustomersCarousel'));
+const ImageCarousel = dynamic(
+  () => import('@/components/carousel/CustomersImageCarousel'),
+);
+const CardBanner = dynamic(() => import('@/components/card/CardBanner'));
+const TimelineComponent = dynamic(
+  () => import('@/components/timeline/TimelineComponent'),
+);
+const CounterAnimation = dynamic(
+  () => import('@/components/counterAnimation/CounterAnimation'),
+);
+const BlogSection = dynamic(() => import('@/components/blog/BlogSection'));
+const SimpleTextSection = dynamic(
+  () => import('@/components/SimpleTextSection'),
+);
 // if Button.js does a `export default Button`
-const Tabs              = dynamic(() => import('@/components/tabs/StepsTabs'))
+const Tabs = dynamic(() => import('@/components/tabs/StepsTabs'));
 
 // —————— named-exported components ——————
-const TopImageCardItems = dynamic(
-  () => import('@/components/card/TopImageCard').then(mod => mod.TopImageCardItems)
-)
-const Card              = dynamic(
-  () => import('@/components/card').then(mod => mod.Card)
-)
-const Article           = dynamic(
-  () => import('./Article').then(mod => mod.Article)
-)
+const TopImageCardItems = dynamic(() =>
+  import('@/components/card/TopImageCard').then((mod) => mod.TopImageCardItems),
+);
+const Card = dynamic(() => import('@/components/card').then((mod) => mod.Card));
+const Article = dynamic(() => import('./Article').then((mod) => mod.Article));
 export default function DynamicPage({ pageData, config, seo, posts }) {
-
   const data =
     pageData?.page_dynamic_sections || pageData?.page_dynamic_sections_blog;
   const heroImage = data

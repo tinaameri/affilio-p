@@ -1,5 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Text, Box, Col, Flex, Skeleton, Title, Container } from '@mantine/core';
+import {
+  Text,
+  Box,
+  //Col,
+  Flex,
+  Skeleton,
+  Title,
+  Container,
+} from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 //import Image from 'next/image';
@@ -97,8 +105,8 @@ export default function HeroSection(props) {
                   <Markdown text={topTitle} />
                 </Text>
               )}
-              <Title 
-                order={1} 
+              <Title
+                order={1}
                 className={classes.animateSlideUp}
                 style={{ animationDelay: '0.2s' }}
                 color={color ?? 'primary.4'}
@@ -133,10 +141,10 @@ export default function HeroSection(props) {
                 </Text>
               )}
               {button && (
-                <Flex 
+                <Flex
                   className={`${classes.button} ${classes.animateSlideUp}`}
                   style={{ animationDelay: '0.5s' }}
-                  gap="md" 
+                  gap="md"
                   wrap="wrap"
                   mt="xl"
                 >
@@ -154,7 +162,7 @@ export default function HeroSection(props) {
               )}
             </Box>
 
-            <Box 
+            <Box
               className={classes.animateFadeIn}
               style={{ animationDelay: '0.6s' }}
               w={{ base: '100%', lg: '50%' }}
