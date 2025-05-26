@@ -19,7 +19,7 @@ export default function BlogSection({
           <Grid.Col
             pt="0"
             xs={12}
-            md={6}
+            md={7}
             lg={4}
             m="auto"
             className="blog-section"

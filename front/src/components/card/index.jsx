@@ -87,8 +87,9 @@ export function CardItem(props) {
       }, 500);
     }
   }, [src]);
-
+  const altTitle = multiText?.map((item) => item?.title);
   return (
+  
     <Fade top distance="10%" duration={1000}>
       <Layout
         bgFluid={bgSection}
@@ -132,7 +133,7 @@ export function CardItem(props) {
               <Image
                 style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
                 src={media}
-                alt={title}
+                alt={altTitle}
                 width={500}
                 height={500}
               />

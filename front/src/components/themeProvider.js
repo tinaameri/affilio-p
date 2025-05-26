@@ -167,10 +167,22 @@ export default function ThemeProvider(props) {
                         },
 
                         [theme.fn.largerThan('xs')]: {
-                          '&:is(h1),&:is(h2),&:is(h3)': {
-                            fontSize: '26px',
+                          '&:is(h1)': {
+                            fontSize: '32px',
+                          },
+                          '&:is(h2)': {
+                            fontSize: '25px',
+                          },
+                          '&:is(h3)': {
+                            fontSize: '22px',
                           },
                           '&:is(h4)': {
+                            fontSize: '18px',
+                          },
+                          '&:is(h5)': {
+                            fontSize: '18px',
+                          },
+                          '&:is(h6)': {
                             fontSize: '18px',
                           },
                         },
@@ -180,7 +192,7 @@ export default function ThemeProvider(props) {
                           },
 
                           '&:is(h3)': {
-                            fontSize: '28px',
+                            fontSize: '20px',
                           },
                           '&:is(h4)': {
                             fontSize: '20px',
@@ -194,13 +206,13 @@ export default function ThemeProvider(props) {
                             fontSize: '32px',
                           },
                           '&:is(h3)': {
-                            fontSize: '30px',
+                            fontSize: '25px',
                           },
                           '&:is(h4)': {
-                            fontSize: '24px',
+                            fontSize: '20px',
                           },
                           '&:is(h5)': {
-                            fontSize: '21px',
+                            fontSize: '18px',
                           },
                           '&:is(h6)': {
                             fontSize: '18px',

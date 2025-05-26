@@ -118,7 +118,7 @@ export default function TopImageCard(props) {
 
                             </Title>     */}
 
-              <Title order={5} color={text_color}>
+              <Title order={3} color={text_color}>
                 {step_number && (
                   <Text component="span" color="primary.0" pr="2px">
                     {step_number}
