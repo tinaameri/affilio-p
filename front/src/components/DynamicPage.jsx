@@ -4,7 +4,7 @@ import HeroSection from '@/components/heroSection/HeroSection';
 //import CustomersCarousel from '@/components/CustomersCarousel';
 //import Heading from '@/components/Heading';
 import { pages } from '/public/assets/contentJson';
-import { Card } from '@/components/card';
+//import { Card } from '@/components/card';
 //import BlogSection from '@/components/blog/BlogSection';
 //import RequestDemo from '@/components/RequestDemo';
 // import Bubble from '@/components/sections/homePage/Bubble'
@@ -17,31 +17,60 @@ import {
   INFO_COLOR,
   BACKGROUNDS,
 } from '@/utils/constants';
-import Banner from '@/components/Banner';
-import Video from '@/components/Video';
-import Testimonial from '@/components/Testimonial';
-import ContactUs from '@/components/ContactUs';
-import Campaign from '@/components/Campaign';
+//import Banner from '@/components/Banner';
+//import Video from '@/components/Video';
+//import Testimonial from '@/components/Testimonial';
+//import ContactUs from '@/components/ContactUs';
+//import Campaign from '@/components/Campaign';
 import { IMAGES } from '@/utils/constants';
 import React from 'react';
-import Carousel from '@/components/CustomersCarousel';
-import ImageCarousel from '@/components/carousel/CustomersImageCarousel';
-import CardBnanner from '@/components/card/CardBanner';
+//import Carousel from '@/components/CustomersCarousel';
+//import ImageCarousel from '@/components/carousel/CustomersImageCarousel';
+//import CardBnanner from '@/components/card/CardBanner';
 import { IMAGES_BASE_UR } from '@/api/clinet';
-import TimelineComponent from '@/components/timeline/TimelineComponent';
-import CounterAnimation from '@/components/counterAnimation/CounterAnimation';
-import { TopImageCardItems } from '@/components/card/TopImageCard';
-import BlogSection from '@/components/blog/BlogSection';
+//import TimelineComponent from '@/components/timeline/TimelineComponent';
+//import CounterAnimation from '@/components/counterAnimation/CounterAnimation';
+//import { TopImageCardItems } from '@/components/card/TopImageCard';
+//import BlogSection from '@/components/blog/BlogSection';
 import AccordionComponent from './accordion/Accordion';
 import { getKeyByValue } from '@/utils/helpers';
-import Tabs from '@/components/tabs/StepsTabs';
+//import Tabs from '@/components/tabs/StepsTabs';
 import Seo from '@/components/seo/Seo';
-import SimpleTextSection from '@/components/SimpleTextSection';
-import Article from './Article';
+//import SimpleTextSection from '@/components/SimpleTextSection';
+//import Article from './Article';
 import ButtonComponent from './button/Button';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
+
+// —————— default-exported components ——————
+const Banner            = dynamic(() => import('@/components/Banner'))
+const Video             = dynamic(() => import('@/components/Video'))
+const Testimonial       = dynamic(() => import('@/components/Testimonial'))
+const ContactUs         = dynamic(() => import('@/components/ContactUs'))
+const Campaign          = dynamic(() => import('@/components/Campaign'))
+const CustomersCarousel = dynamic(() => import('@/components/CustomersCarousel'))
+const ImageCarousel     = dynamic(() => import('@/components/carousel/CustomersImageCarousel'))
+const CardBanner        = dynamic(() => import('@/components/card/CardBanner'))
+const TimelineComponent = dynamic(() => import('@/components/timeline/TimelineComponent'))
+const CounterAnimation  = dynamic(() => import('@/components/counterAnimation/CounterAnimation'))
+const BlogSection       = dynamic(() => import('@/components/blog/BlogSection'))
+const SimpleTextSection = dynamic(() => import('@/components/SimpleTextSection'))
+// if Button.js does a `export default Button`
+const Tabs              = dynamic(() => import('@/components/tabs/StepsTabs'))
+
+// —————— named-exported components ——————
+const TopImageCardItems = dynamic(
+  () => import('@/components/card/TopImageCard').then(mod => mod.TopImageCardItems)
+)
+const Card              = dynamic(
+  () => import('@/components/card').then(mod => mod.Card)
+)
+const Article           = dynamic(
+  () => import('./Article').then(mod => mod.Article)
+)
 export default function DynamicPage({ pageData, config, seo, posts }) {
+
   const data =
     pageData?.page_dynamic_sections || pageData?.page_dynamic_sections_blog;
   const heroImage = data
@@ -227,7 +256,7 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
                   />
                 </>
               ) : section.__typename === 'ComponentPageSectionCardBanner' ? (
-                <CardBnanner
+                <CardBanner
                   bgBanner={`url(${IMAGES}/bg/bg-orange-pattern.png) left/100% no-repeat`}
                   title={section?.title}
                   description={section?.description}

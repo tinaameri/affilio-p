@@ -26,7 +26,7 @@ export default function Logo({ position, logo }) {
               }
               alt={logo?.footer?.data?.attributes?.alternativeText}
               fit="contain"
-              width={150}
+              width={130}
               height={48}
             />
           </a>

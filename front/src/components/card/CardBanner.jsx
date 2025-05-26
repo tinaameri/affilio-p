@@ -74,7 +74,6 @@ export default function CardBnanner({
       <Layout pb="xl" bgLayout="#FDFDFD" fluid="fluid">
         <Heading title={heading_title} description={heading_description} />
       </Layout>
-
       <Zoom>
         <Layout
           className={`${classes.box}`}

@@ -41,6 +41,7 @@
 import { getPagesSlugs, getSinglePage } from '@/api//query/staticPages';
 import DynamicPage from '@/components/DynamicPage';
 import { REVALIDATE_RATE } from '@/api/clinet';
+import { useRouter } from 'next/router';
 
 export async function getStaticProps({ params }) {
   const res = await getSinglePage(params.dynamicPageSlug);
@@ -72,13 +73,18 @@ export async function getStaticPaths() {
       },
     })),
 
-    fallback: true,
+     fallback: 'blocking',
   };
 
   return data;
 }
 
 export default function Page({ pageData, posts, config }) {
+    const router = useRouter()
+  if (router.isFallback) {
+    return <p>در حال بارگذاری...</p>
+  }
+
   return (
     <>
       <DynamicPage

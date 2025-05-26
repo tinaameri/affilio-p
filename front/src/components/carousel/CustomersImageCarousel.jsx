@@ -10,6 +10,7 @@ import Heading from '@/components/Heading';
 import Layout from '../LayoutComponent';
 import { useRouter } from 'next/router';
 import Bubble from '@/components/carousel/Bubble';
+import Image from 'next/image';
 
 export default function CustomersCarousel({
   customers,
@@ -64,7 +65,24 @@ export default function CustomersCarousel({
             {customers?.map((item, index) => (
               <SwiperSlide key={index}>
                 <Box pb="50px" h="160px" className="flex-center">
-                  <figure
+                  <Box
+                    className={`flex-center customer-box ${
+                      home && 'customer-box-mini'
+                    } `}
+                  >
+                    <Image
+                      src={`${IMAGES_BASE_UR}${item?.attributes?.url}`}
+                      style={{
+                        objectFit: 'contain',
+                        width: '70%',
+                        height: 'auto',
+                      }}
+                      alt={item?.attributes?.alt}
+                      height={45}
+                      width={100}
+                    />
+                  </Box>
+                  {/* <figure
                     className={`flex-center customer-box ${
                       home && 'customer-box-mini'
                     } `}
@@ -77,7 +95,7 @@ export default function CustomersCarousel({
                       alt={item?.attributes?.alt}
                       src={`${IMAGES_BASE_UR}${item?.attributes?.url}`}
                     />
-                  </figure>
+                  </figure> */}
                 </Box>
               </SwiperSlide>
             ))}

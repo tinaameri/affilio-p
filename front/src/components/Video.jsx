@@ -1,7 +1,6 @@
 import { Box, Grid } from '@mantine/core';
-import React from 'react';
+import React, { Suspense } from 'react';
 import Layout from '@/components/LayoutComponent';
-import LazyLoad from 'react-lazy-load';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 // import { CARD_BACKGROUNDS } from '@/utils/constants';
 
@@ -23,8 +22,23 @@ export default function Video({ content, bgSection }) {
                         ></iframe>
                     </div> */}
           <Box mih="400px">
-            <LazyLoad width="100%" offsetVertical={300}>
-              <video controls width="100%" style={{ borderRadius: '20px' }}>
+            <Suspense fallback={
+              <div style={{
+                minHeight: '400px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                Loading video...
+              </div>
+            }>
+              <video 
+                controls 
+                width="100%" 
+                style={{ borderRadius: '20px' }}
+                preload="metadata"
+                poster={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.previewUrl || ''}`}
+              >
                 <source
                   src={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.url}`}
                   type="video/mp4"
@@ -35,8 +49,14 @@ export default function Video({ content, bgSection }) {
                     height: '550px',
                   }}
                 />
+                <track 
+                  kind="captions"
+                  label="Persian"
+                  srcLang="fa"
+                  src={`${IMAGES_BASE_UR}${content?.video?.data?.attributes?.captionsUrl || ''}`}
+                />
               </video>
-            </LazyLoad>
+            </Suspense>
           </Box>
 
           {/* <Box mih='500px' height='auto'>

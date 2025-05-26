@@ -13,6 +13,7 @@ import ButtonComponent from '@/components/button/Button';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import Bubble from './BubbleCard';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 const useStyles = createStyles((theme) => ({
   box: {
     height: 50,
@@ -93,7 +94,7 @@ export function CardItem(props) {
         bgFluid={bgSection}
         //pt="45px"
         fluid
-        pb="30px"
+        pt="50px"
         className="flex-align-center"
       >
         {heading_title && (
@@ -128,7 +129,8 @@ export function CardItem(props) {
             </Box>
           ) : (
             <Box pos="relative" mx="auto" className="responsive-img">
-              <figure>
+              <Image style={{objectFit: 'contain',width: '100%',height: 'auto'}} src={media} alt={title} width={500} height={500}/>
+              {/* <figure>
                 <img
                   width="100%"
                   height="auto"
@@ -138,7 +140,7 @@ export function CardItem(props) {
                   src={media}
                   alt={title}
                 />
-              </figure>
+              </figure> */}
             </Box>
           )}
         </Grid.Col>

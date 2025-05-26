@@ -1,6 +1,6 @@
 import React from 'react';
-import { Flex, Box, Image } from '@mantine/core';
-// import Image from 'next/image';
+import { Flex, Box } from '@mantine/core';
+import Image from 'next/image';
 
 export default function Customers({ customers }) {
   return (

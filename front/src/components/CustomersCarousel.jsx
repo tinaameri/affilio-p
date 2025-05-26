@@ -1,9 +1,9 @@
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Container, Box, Flex, Title, Image } from '@mantine/core';
+import { Container, Box, Flex, Title } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-//import Image from 'next/image';
+import Image from 'next/image';
 import 'swiper/css/free-mode';
 import { pages } from 'public/assets/contentJson';
 import { IMAGES_BASE_UR } from '@/api/clinet';

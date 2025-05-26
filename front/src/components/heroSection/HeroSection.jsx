@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Text, Box, Col, Flex, Skeleton, Title } from '@mantine/core';
+import { Text, Box, Col, Flex, Skeleton, Title, Container } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 //import Image from 'next/image';
@@ -11,6 +11,7 @@ import classes from '@/components/heroSection/HeroSection.module.scss';
 import Bubble from '@/components/heroSection/Bubble';
 import DarkBubble from '@/components/heroSection/DarkBubble';
 import { useRouter } from 'next/router';
+import Image from 'next/image';
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
 export default function HeroSection(props) {
@@ -54,20 +55,11 @@ export default function HeroSection(props) {
   }, [src]);
   useEffect(() => {
     const handleResize = () => {
-      //setShowComponent(true);
-
-      if (window.innerHeight < 500) {
-        setShowComponent(false);
-      } else {
-        setShowComponent(true);
-      }
+      setShowComponent(window.innerHeight >= 500);
     };
 
     window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
   //const { dispatch } = useContext(ModalWithReducer);
   const router = useRouter();
@@ -80,90 +72,128 @@ export default function HeroSection(props) {
     <>
       <Layout
         containerClassName={classes.wrapper}
-        className={classes.innerWrapper}
+        className={`${classes.innerWrapper} ${classes.heroGradient}`}
         fluid
         bgFluid={bg}
         mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '80px' : '85px'}
         ptFluid="xl"
         pbFluid={home ? '100px' : '50px'}
-        //ml={midScreen && '5%!important'}
       >
-        <Col span={12} lg={6} px="0">
-          <Box className={classes.content}>
-            {topTitle && (
-              <Text
-                fz={smallerXsScreen ? '14px' : '16px'}
-                color={topTitleColor}
+        <Container size="xl">
+          <Flex
+            direction={{ base: 'column', lg: 'row' }}
+            align="center"
+            justify="space-between"
+            gap={{ base: 'xl', lg: '2rem' }}
+          >
+            <Box className={classes.content} w={{ base: '100%', lg: '50%' }}>
+              {topTitle && (
+                <Text
+                  className={classes.animateSlideUp}
+                  fz={smallerXsScreen ? '14px' : '16px'}
+                  color={topTitleColor}
+                  mb="md"
+                >
+                  <Markdown text={topTitle} />
+                </Text>
+              )}
+              <Title 
+                order={1} 
+                className={classes.animateSlideUp}
+                style={{ animationDelay: '0.2s' }}
+                color={color ?? 'primary.4'}
               >
-                <Markdown text={topTitle} />
-              </Text>
-            )}
-            <Title order={1} mx="auto" w="100%" color={color ?? 'primary.4'}>
-              <Markdown text={title} />
-            </Title>
-            {top_subtitle && (
-              <Text
-                component="p"
-                mt="xl"
-                fw="700"
-                fz={largerSmallScreen ? 'lg' : 'sm'}
-                color={color}
-              >
-                {top_subtitle}
-              </Text>
-            )}
-            {subtitle && (
-              <Text
-                w={{ lg: '90%', md: '90%', sm: '78%', xs: '98%' }}
-                my={smallerXsScreen ? 'xs' : 'xl'}
-                color={color}
-                fz={largerSmallScreen ? 'lg' : 'md'}
-                fw="400"
-              >
-                <Markdown text={subtitle} />
-              </Text>
-            )}
-            {button && (
-              <Flex className={classes.button}>
-                {button?.map((button, index) => (
-                  <Box key={index} m={'xs'}>
-                    <ButtonComponent
-                      type={button?.type}
-                      href={button?.link}
-                      title={button?.title}
-                      targetBlank={button?.newPage}
-                    />
-                  </Box>
-                ))}
-              </Flex>
-            )}
-          </Box>
-        </Col>
-        <Col span={12} lg={6} sx={{ alignSelf: 'center' }}>
-          {image === undefined ? (
-            <Skeleton height={'400px'} mt={6} width="100%" radius="1rem" />
-          ) : media && lottie === true ? (
-            <Box h={smallerLgScreen ? '400px' : '506px'}>
-              <DotLottiePlayer
-                autoplay
-                loop
-                mode="normal"
-                src={media}
-                style={{ height: '100%', width: '100%', zIndex: '999' }}
-              />
+                <Markdown text={title} />
+              </Title>
+              {top_subtitle && (
+                <Text
+                  className={classes.animateSlideUp}
+                  style={{ animationDelay: '0.3s' }}
+                  component="p"
+                  mt="xl"
+                  fw="700"
+                  fz={largerSmallScreen ? 'lg' : 'sm'}
+                  color={color}
+                >
+                  {top_subtitle}
+                </Text>
+              )}
+              {subtitle && (
+                <Text
+                  className={classes.animateSlideUp}
+                  style={{ animationDelay: '0.4s' }}
+                  w={{ base: '100%', sm: '90%' }}
+                  my={smallerXsScreen ? 'xs' : 'xl'}
+                  color={color}
+                  fz={largerSmallScreen ? 'lg' : 'md'}
+                  fw="400"
+                  lh="1.7"
+                >
+                  <Markdown text={subtitle} />
+                </Text>
+              )}
+              {button && (
+                <Flex 
+                  className={`${classes.button} ${classes.animateSlideUp}`}
+                  style={{ animationDelay: '0.5s' }}
+                  gap="md" 
+                  wrap="wrap"
+                  mt="xl"
+                >
+                  {button?.map((btn, index) => (
+                    <Box key={index}>
+                      <ButtonComponent
+                        type={btn?.type}
+                        href={btn?.link}
+                        title={btn?.title}
+                        targetBlank={btn?.newPage}
+                      />
+                    </Box>
+                  ))}
+                </Flex>
+              )}
             </Box>
-          ) : (
-            <figure className={classes.image}>
-              <img
-                src={media}
-                width="auto"
-                height="auto"
-                loading="lazy"
-                alt={title}
-              />
-            </figure>
-          )}
-        </Col>
+
+            <Box 
+              className={classes.animateFadeIn}
+              style={{ animationDelay: '0.6s' }}
+              w={{ base: '100%', lg: '50%' }}
+            >
+              {image === undefined ? (
+                <Skeleton height="400px" radius="lg" />
+              ) : media && lottie === true ? (
+                <Box h={smallerLgScreen ? '400px' : '506px'}>
+                  <DotLottiePlayer
+                    autoplay
+                    loop
+                    mode="normal"
+                    src={media}
+                    style={{ height: '100%', width: '100%', zIndex: '999' }}
+                  />
+                </Box>
+              ) : (
+                <Box className={classes.imageWrapper}>
+                  <Image
+                    width={400}
+                    height={600}
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      maxHeight: '600px',
+                      objectFit: 'contain',
+                      transition: 'transform 0.3s ease',
+                    }}
+                    src={media}
+                    alt={title}
+                    priority
+                    quality={100}
+                    className={classes.heroImage}
+                  />
+                </Box>
+              )}
+            </Box>
+          </Flex>
+        </Container>
       </Layout>
       {type === 'dark' ? <DarkBubble /> : <Bubble />}
     </>

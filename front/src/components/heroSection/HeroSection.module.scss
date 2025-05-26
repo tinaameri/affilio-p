@@ -1,89 +1,188 @@
 .wrapper {
-    //height:100vh,
     min-height: 720px;
     height: auto;
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+
     @media (max-width: 90em) {
         min-height: 620px;
     }
+
     @media (max-width: 64em) {
         margin: 0;
-        padding: 0;                    
+        padding: 0;
+    }
+
+    @media (max-width: 64em) and (min-width: 37.5em) {
+        margin-right: 5% !important;
+    }
+}
+
+.innerWrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+
+    @media (max-width: 64em) {
+        margin: 0;
+        padding: 0;
+    }
+
+    .image {
+        position: relative;
+        height: 500px;
+        // height: 450px;
+        // background-size: contain;
+        // background-repeat: no-repeat;
+
+        img {
+            position: absolute;
+            //max-width: 100%;
+            max-height: 500px;
+            max-width: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
 
     }
 
-    @media (max-width: 64em) and (min-width: 37.5em){
-        margin-right: 5%!important;
-    }
-    .innerWrapper {
+    // .wrapperImage {
+    //     position: relative;
+    //     height: 500px;
 
-        width: 100%;
-        height: 100%;
+    //     .image {
+    //         position: absolute;
+    //         height: 500px;
+    //         background-size: contain;
+    //         background-repeat: no-repeat;
+
+    //     }
+
+    // }
+
+    .content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
 
         @media (max-width: 64em) {
-            margin: 0;
-            padding: 0;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
 
-
-        }
-
-        .image {
-            position: relative;
-            height: 500px;
-            // height: 450px;
-            // background-size: contain;
-            // background-repeat: no-repeat;
-
-            img {
-                position: absolute;
-                //max-width: 100%;
-                max-height: 500px;
-                max-width: 100%;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
+            * {
+                text-align: center;
             }
 
-        }
-
-        // .wrapperImage {
-        //     position: relative;
-        //     height: 500px;
-
-        //     .image {
-        //         position: absolute;
-        //         height: 500px;
-        //         background-size: contain;
-        //         background-repeat: no-repeat;
-
-        //     }
-
-        // }
-
-        .content {
-            display: flex;
-            flex-wrap: wrap;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-
-            @media (max-width: 64em) {
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 30px;
-
-                * {
-                    text-align: center;
-                }
-
-                .button {
-                    flex-direction: column;
-                }
-
-
+            .button {
+                flex-direction: column;
             }
         }
     }
+}
 
+// .heroGradient {
+//     background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+//     backdrop-filter: blur(10px);
+// }
+
+.imageWrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    height: 600px !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    @media (max-width: 64em) {
+        padding: 0.5rem;
+
+    }
+
+    @media (max-width: 48em) {
+        height: 550px !important;
+
+    }
+
+    @media (max-width: 37.5em) {
+        height: 490px !important;
+
+    }
+
+    @media (max-width: 30em) {
+        height: 500px !important;
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.button {
+    position: relative;
+    z-index: 2;
+}
+
+.animateSlideUp {
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+}
+
+.animateFadeIn {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.heroImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+
+    @media (max-width: 64em) {
+        max-height: 500px;
+    }
+
+    @media (max-width: 48em) {
+        max-height: 400px;
+    }
+
+    &:hover {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

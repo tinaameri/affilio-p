@@ -99,11 +99,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/about-us`,
-        destination: '/about-us',
-        permanent: true,
-      },
-      {
         source: '/publisher-landing',
         destination: '/publisher',
         permanent: true,

@@ -1,10 +1,10 @@
 //import { useContext, useState, useEffect } from 'react';
-import { Text, Grid, Box, Flex, Image } from '@mantine/core';
+import { Text, Grid, Box, Flex } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 //import { ModalWithReducer } from '@/context/ModalProvider';
 // import { IconArrowLeft } from '@tabler/icons-react';
 import { useMediaQuery } from '@mantine/hooks';
-// import Image from 'next/image';
+import Image from 'next/image';
 // import LoaderHeroSection from './LoaderHeroSection';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 // import { ColoredText, textColorSplitter, textSplitter } from '@/utils/helpers';
@@ -206,6 +206,7 @@ export default function HeroSection(props) {
                 fit="contain"
                 src={src}
                 alt={title}
+                priority
                 className="flex-align-selft-center-img"
               />
               //   <Image

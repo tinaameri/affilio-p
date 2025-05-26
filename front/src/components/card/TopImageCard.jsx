@@ -9,6 +9,7 @@ import Bubble from './Bubble';
 import classes from '@/components/card/card.module.scss';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 export default function TopImageCard(props) {
   const {
@@ -74,19 +75,28 @@ export default function TopImageCard(props) {
                   </Box>
                 </>
               ) : (
-                <figure
+                // <figure
+                //   className={
+                //     !step_number && three_column && 'back-mini-img flex-center'
+                //   }
+                // >
+                //   <img
+                //     src={media}
+                //     loading="lazy"
+                //     alt={title}
+                //     height={!step_number && three_column ? '32px' : 'auto'}
+                //     width="100%"
+                //   />
+                // </figure>
+                <Box
                   className={
                     !step_number && three_column && 'back-mini-img flex-center'
                   }
                 >
-                  <img
-                    src={media}
-                    loading="lazy"
-                    alt={title}
-                    height={!step_number && three_column ? '32px' : 'auto'}
-                    width="100%"
-                  />
-                </figure>
+                  <Image src={media}
+                  
+                  height={!step_number && three_column ? '300px' : '300px'} width={500} style={{objectFit: 'contain',width: '100%'}} alt={title} />
+                </Box>
               )}
             </Grid.Col>
 

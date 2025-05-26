@@ -591,9 +591,10 @@ export default function ThemeProvider(props) {
                     },
                   },
                   '.back-mini-img': {
-                    width: ' 61.384px',
-                    height: '60px',
+                    width: '80px',
+                    //height: '360px',
                     borderRadius: '16px',
+                    padding: '10px 0',
                     background:
                       'radial-gradient(141.42% 141.42% at 0% 0%, rgba(250, 250, 250, 0.30) 0%, rgba(246, 246, 246, 0.00) 100%)',
 
