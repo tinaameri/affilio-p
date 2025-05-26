@@ -1,4 +1,3 @@
-import React from 'react';
 const EXTERNAL_DATA_URL = 'https://affilio.ir';
 import { requestAllPosts } from '@/api/query/blogPosts';
 import { getSlug } from '@/api/query/shared';
@@ -27,7 +26,9 @@ function generateSiteMap(posts, pages, postsPaths) {
      ${postsPaths
        .map(
          ({ params: { category, post } }) => `
-    <url><loc>${`${EXTERNAL_DATA_URL}/blog/${category || 'post'}/${post}`}</loc></url>
+    <url><loc>${`${EXTERNAL_DATA_URL}/blog/${
+      category || 'post'
+    }/${post}`}</loc></url>
     `,
        )
        .join('')}

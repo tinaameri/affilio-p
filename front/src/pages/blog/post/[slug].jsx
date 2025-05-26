@@ -46,13 +46,14 @@ export async function getStaticProps({ params }) {
     };
   }
 
-  const category = response?.post?.attributes?.categories?.data[0]?.attributes?.slug;
+  const category =
+    response?.post?.attributes?.categories?.data[0]?.attributes?.slug;
   if (category) {
     return {
       redirect: {
         destination: `/blog/${category}/${slug}`,
         permanent: true,
-      }
+      },
     };
   }
 
