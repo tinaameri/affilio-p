@@ -1,7 +1,13 @@
+import React from 'react';
 const EXTERNAL_DATA_URL = 'https://affilio.ir';
+import { requestAllPosts } from '@/api/query/blogPosts';
 import { getSlug } from '@/api/query/shared';
-
-function generateSiteMap(posts, pages) {
+/**
+ * @param {Array<{params:{category:string,post:string}}>} postsPaths
+ * @param {Array} posts
+ * @param {Array} pages
+ */
+function generateSiteMap(posts, pages, postsPaths) {
   const getSlugName = (title) => {
     if (title) {
       return title.replace(/ /g, '_');
@@ -18,16 +24,14 @@ function generateSiteMap(posts, pages) {
       <url>
        <loc>${EXTERNAL_DATA_URL}/blog</loc>
      </url>
-     ${posts
-       ?.map((post) => {
-         const slug = getSlugName(post?.attributes?.slug);
-         return `
-      <url>
-          <loc>${EXTERNAL_DATA_URL}/blog/post/${slug}</loc>
-      </url>
-    `;
-       })
-       .join('')} 
+     ${postsPaths
+       .map(
+         ({ params: { category, post } }) => `
+    <url><loc>${`${EXTERNAL_DATA_URL}/blog/${category || 'post'}/${post}`}</loc></url>
+    `,
+       )
+       .join('')}
+
        ${pages
          ?.map((page) => {
            const slug = getSlugName(page?.attributes?.slug);
@@ -42,16 +46,32 @@ function generateSiteMap(posts, pages) {
  `;
 }
 
-function SiteMap() {
-  // getServerSideProps will do the heavy lifting
-}
+const SiteMap = () => {
+  return null;
+};
+
+export default SiteMap;
 
 export async function getServerSideProps({ res }) {
   const response = await getSlug();
+  const allPostsResponse = await requestAllPosts();
 
   const posts = response?.blogPosts?.data;
   const pages = response?.staticPages?.data;
-  const sitemap = generateSiteMap(posts, pages);
+  const postsPaths = allPostsResponse?.blogPosts?.data?.flatMap((post) => {
+    const categories = post?.attributes?.categories?.data || [];
+
+    return categories.map((category) => ({
+      params: {
+        category: category.attributes.slug,
+        post:
+          post.attributes.english_slug ||
+          post.attributes.title.replace(/ /g, '_'),
+      },
+    }));
+  });
+  const sitemap = generateSiteMap(posts, pages, postsPaths);
+
   res.setHeader('Content-Type', 'text/xml');
   // we send the XML to the browser
   res.write(sitemap);
@@ -61,5 +81,3 @@ export async function getServerSideProps({ res }) {
     props: {},
   };
 }
-
-export default SiteMap;

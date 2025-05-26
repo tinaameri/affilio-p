@@ -89,7 +89,6 @@ export function CardItem(props) {
   }, [src]);
   const altTitle = multiText?.map((item) => item?.title);
   return (
-  
     <Fade top distance="10%" duration={1000}>
       <Layout
         bgFluid={bgSection}

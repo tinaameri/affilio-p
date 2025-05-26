@@ -45,6 +45,17 @@ export async function getStaticProps({ params }) {
       notFound: true,
     };
   }
+
+  const category = response?.post?.attributes?.categories?.data[0]?.attributes?.slug;
+  if (category) {
+    return {
+      redirect: {
+        destination: `/blog/${category}/${slug}`,
+        permanent: true,
+      }
+    };
+  }
+
   return {
     props: {
       allPosts: allPostsResponse?.blogPosts?.data,
