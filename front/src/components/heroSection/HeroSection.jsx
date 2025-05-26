@@ -20,6 +20,7 @@ import Bubble from '@/components/heroSection/Bubble';
 import DarkBubble from '@/components/heroSection/DarkBubble';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
+import { cleanAlt } from '@/utils/helpers';
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
 export default function HeroSection(props) {
@@ -192,8 +193,9 @@ export default function HeroSection(props) {
                       transition: 'transform 0.3s ease',
                     }}
                     src={media}
-                    alt={title}
+                    alt={cleanAlt(title)}
                     priority
+                    loading="eager"
                     quality={100}
                     className={classes.heroImage}
                   />

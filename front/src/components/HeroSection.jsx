@@ -103,6 +103,7 @@ export default function HeroSection(props) {
             direction="column"
             wrap="wrap"
             mih={largerMidScreen ? '400px' : '300px'}
+            bg="red"
             h="auto"
             // w='80%'
           >

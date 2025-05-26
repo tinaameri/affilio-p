@@ -34,3 +34,10 @@ export const replaceBaseUrlsInMarkdown = (markdown) => {
   const regex = new RegExp(oldBaseUrl, 'g');
   return markdown?.replace(regex, newBaseUrl);
 };
+export const cleanAlt = (text) => {
+  return text
+    .replace(/<[^>]+>/g, ' ') // حذف HTML tags مثل <br>
+    .replace(/[*_~`]+/g, '') // حذف Markdown formatting symbols
+    .replace(/\s+/g, ' ') // حذف فاصله‌های اضافه
+    .trim();
+};

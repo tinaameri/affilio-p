@@ -72,7 +72,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-
+        min-height: 400px;
         @media (max-width: 64em) {
             align-items: center;
             justify-content: center;
