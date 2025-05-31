@@ -54,8 +54,8 @@ export default function LatestPost({ posts }) {
           <BlogCardItem
             key={index}
             post={post.attributes}
-            imgHeight="440px"
-            imgWidth="520px"
+            imgHeight={400}
+            imgWidth={520}
             latestTxt={12}
             imgHeightLoader="390px"
             marginRightImg="auto"
@@ -73,9 +73,9 @@ export default function LatestPost({ posts }) {
             key={post?.attributes?.slug}
             latestImg={5}
             latestTxt={7}
-            imgHeight={'120px'}
+            imgHeight={110}
             //imgRadius='16px'
-            imgWidth="120px"
+            imgWidth={139}
             orderImg={0}
             imgAlign="right"
             imgHeightLoader="90px"

@@ -177,7 +177,7 @@ export function TopImageCardItems({
 
   return (
     <>
-      <Layout pb={step_number ? '120px' : '40'} fluid bgFluid={bgSection}>
+      <Layout pb={step_number ? '40px' : '10px'} fluid bgFluid={bgSection}>
         {content?.heading_title && (
           <Heading
             title={content?.heading_title}

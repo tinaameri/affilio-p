@@ -107,7 +107,7 @@ export const pages = {
   blue_gradient_bg:
     'radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',
   bg_caroucel_image:
-    'url("/assets/images/bg/bg-blur-caroucel.png") left/cover no-repeat',
+    'url("/assets/images/bg/bg-blur-caroucel-min.png") left/cover no-repeat',
   bg_card: '/assets/images/bg/bg-blur-card.svg',
   bg_form: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
   bg_contactUs: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 

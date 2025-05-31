@@ -2,7 +2,6 @@
   transform: translateY(-80px);
   padding: 13px 13px 0 13px;
   height: 232px;
-  background-color: red !important;
 
   @media (max-width: 64em) {
     height: 350px;
@@ -11,6 +10,7 @@
   @media screen and (max-width: 37.5em) {
     height: 580px;
   }
+
   @media screen and (max-width: 22.5625em) {
     height: 678px;
   }
@@ -23,13 +23,24 @@
   margin: -12px -11px !important;
   height: 230px;
 
+  .counterItem {
+    height: 150px;
+  }
+
   @media (max-width: 64em) {
     height: 348px;
+    .counterItem {
+      height: 120px;
+    }
   }
 
   @media screen and (max-width: 37.5em) {
     height: 578px;
+    .counterItem {
+      height: 100px;
+    }
   }
+
   @media screen and (max-width: 22.5625em) {
     height: 675px;
   }

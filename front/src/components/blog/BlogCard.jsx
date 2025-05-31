@@ -13,6 +13,7 @@ import { ImageLoader, TxtLoader } from '@/components/blog/Loader';
 import { useState } from 'react';
 import Zoom from 'react-reveal/Zoom';
 import { IMAGES_BASE_UR } from '@/api/clinet';
+import Image from 'next/image';
 
 const getSlug = (title) => {
   if (!title) return '';
@@ -29,6 +30,7 @@ export default function BlogCard(props) {
     latestTxt,
     latestImg,
     imgHeight,
+    imgWidth,
     orderImg,
     imgAlign,
     dateDisplay,
@@ -106,13 +108,7 @@ export default function BlogCard(props) {
                     />
                   )}
                   {img ? (
-                    <figure className="img-responsive">
-                      <img
-                        loading="lazy"
-                        alt="title"
-                        src={`${IMAGES_BASE_UR}${img}`}
-                      />
-                    </figure>
+                    <Image src={`${IMAGES_BASE_UR}${img}`} alt={title}  className="img-responsive"  width={imgWidth ?? 300} height={imgHeight ?? 210} />
                   ) : (
                     <ImageLoader imgHeight={200} />
                   )}

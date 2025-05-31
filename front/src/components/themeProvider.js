@@ -192,10 +192,10 @@ export default function ThemeProvider(props) {
                           },
 
                           '&:is(h3)': {
-                            fontSize: '20px',
+                            fontSize: '18px',
                           },
                           '&:is(h4)': {
-                            fontSize: '20px',
+                            fontSize: '18px',
                           },
                         },
                         [theme.fn.largerThan('lg')]: {

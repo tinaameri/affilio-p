@@ -1,6 +1,6 @@
 import Link from 'next/link';
-// import Image from 'next/image'
-import { Box, Image } from '@mantine/core';
+import Image from 'next/image';
+import { Box } from '@mantine/core';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import { useMediaQuery } from '@mantine/hooks';
 
@@ -18,17 +18,22 @@ export default function Logo({ position, logo }) {
             className="cursor-pointer flex-align-center"
             aria-label={logo?.footer?.data?.attributes?.alternativeText}
           >
-            <Image
-              src={
-                position === 'footer'
-                  ? `${IMAGES_BASE_UR}${logo?.footer?.data?.attributes?.url}`
-                  : `${IMAGES_BASE_UR}${logo?.header?.data?.attributes?.url}`
-              }
-              alt={logo?.footer?.data?.attributes?.alternativeText}
-              fit="contain"
-              width={130}
-              height={48}
-            />
+            {(position === 'footer' && !logo?.footer?.data?.attributes?.url) ||
+            (position === 'header' && !logo?.header?.data?.attributes?.url) ? (
+              <Skeleton height={48} width={130} />
+            ) : (
+              <Image
+                src={
+                  position === 'footer'
+                    ? `${IMAGES_BASE_UR}${logo?.footer?.data?.attributes?.url}`
+                    : `${IMAGES_BASE_UR}${logo?.header?.data?.attributes?.url}`
+                }
+                alt={logo?.header?.data?.attributes?.alternativeText}
+                fit="contain"
+                width={130}
+                height={48}
+              />
+            )}
           </a>
         </Link>
       </Box>

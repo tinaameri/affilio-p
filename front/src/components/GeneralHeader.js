@@ -20,6 +20,7 @@ import {
   Accordion,
   Image,
   Flex,
+  Skeleton,
 } from '@mantine/core';
 import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 
@@ -140,6 +141,33 @@ const useStyles = createStyles((theme) => ({
       background: '#F6FFF2',
     },
   },
+  // Styles for preventing layout shift
+  navigationSkeleton: {
+    display: 'flex',
+    gap: '20px',
+    alignItems: 'center',
+    height: '100%',
+    minWidth: '400px', // حداقل عرض برای جلوگیری از layout shift
+  },
+  navigationContainer: {
+    minHeight: '50px', // حداقل ارتفاع ثابت
+    display: 'flex',
+    alignItems: 'center',
+  },
+  logoContainer: {
+    minWidth: '120px', // حداقل عرض برای logo
+    display: 'flex',
+    alignItems: 'center',
+    [theme.fn.smallerThan('lg')]: {
+      order: 1,
+    },
+  },
+  buttonContainer: {
+    minWidth: '100px', // حداقل عرض برای button
+    display: 'flex',
+    justifyContent: 'flex-end',
+    marginRight: '10px',
+  },
 }));
 
 export default function GeneralHeader({
@@ -152,6 +180,7 @@ export default function GeneralHeader({
 }) {
   //?change style menu after scroll */
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -168,6 +197,13 @@ export default function GeneralHeader({
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  // تنظیم loading state بر اساس وجود links
+  useEffect(() => {
+    if (links !== undefined) {
+      setIsLoading(false);
+    }
+  }, [links]);
   //const button = content.header?.button[0]
   // const { modalOpenState, dispatch } = useContext(ModalWithReducer);
   // const [collapseStates,setCollapseStates]=useState('false')
@@ -209,11 +245,16 @@ export default function GeneralHeader({
           px="md"
           className={isScrolled ? 'headerBlur' : 'wrapperHeader'}
           h="100%"
+          sx={{
+            // جلوگیری از layout shift
+            minHeight: !top_banner && smallerXsScreen ? '66px' : '85px',
+            display: 'flex',
+            alignItems: 'center',
+          }}
         >
-          <Container size="1344px" h="100%" p="0">
+          <Container size="1344px" w="100%" h="100%" p="0">
             <Group
               position="apart"
-              className="tina"
               sx={{
                 flexWrap: 'nowrap',
                 justifyContent: 'space-between',
@@ -234,7 +275,9 @@ export default function GeneralHeader({
                 }}
                 className="flex-align-center"
               >
-                <Logo logo={logo} />
+                <Box className={classes.logoContainer}>
+                  <Logo position='header' logo={logo} />
+                </Box>
                 <Group
                   sx={{
                     height: '100%',
@@ -242,18 +285,49 @@ export default function GeneralHeader({
                     flex: '1',
                     flexGrow: 1,
                     marginLeft: '50px',
+                    minWidth: '980px', // حداقل عرض ثابت
+                    //backgroundColor: 'red',
+                    '@media (max-width: 90em)': {
+                      minWidth: '980px',
+                    }, 
+                      '@media (max-width: 85em)': {
+                        minWidth: '900px',
+
+                      },
+                      '@media (max-width: 83em)': {
+                        minWidth: '800px',
+
+                      },
+                       '@media (max-width: 80em)': {
+                        minWidth: '670px',
+
+                      },
                   }}
                   spacing={10}
                   className={classes.hiddenMobile}
                 >
-                  {/* <NavbarItem services={services} home={home} company={company} /> */}
-                  {links?.length ? <NavItem links={links} slug={slug} /> : null}
+                  {/* نمایش skeleton در صورت عدم وجود links */}
+                  {!isLoading && links?.length ? (
+                    <NavItem links={links} slug={slug} />
+                  ) : isLoading ? (
+                    <div className={classes.navigationSkeleton}>
+                      <Skeleton height={20} width={80} />
+                      <Skeleton height={20} width={90} />
+                      <Skeleton height={20} width={70} />
+                      <Skeleton height={20} width={85} />
+                      <Skeleton height={20} width={75} />
+                    </div>
+                  ) : null}
                 </Group>
-                {button && (
-                  <Group mr={{ xs: 'lg', lg: '0' }} className={`dropDownMenu`}>
-                    <DropDownButton button={button} />
-                  </Group>
-                )}
+                <Box className={classes.buttonContainer}>
+                  {button ? (
+                    <Group mr={{ xs: 'lg', lg: '0' }} className={`dropDownMenu`}>
+                      <DropDownButton button={button} />
+                    </Group>
+                  ) : (
+                    <Skeleton height={36} width={100} />
+                  )}
+                </Box>
               </Box>
             </Group>
           </Container>
