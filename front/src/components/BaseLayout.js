@@ -76,37 +76,37 @@ const initAnalytics = () => {
 const thirdPartyScriptManager = {
   // لیست scriptهای third party
   scripts: [],
-  
+
   // اضافه کردن script جدید
-  addScript: function(name, loadFunction, priority = 'low') {
+  addScript: function (name, loadFunction, priority = 'low') {
     this.scripts.push({
       name,
       loadFunction,
       priority,
-      loaded: false
+      loaded: false,
     });
   },
-  
+
   // بارگذاری scriptها بر اساس اولویت و وضعیت صفحه
-  loadScripts: function() {
+  loadScripts: function () {
     const loadHighPriorityScripts = () => {
       this.scripts
-        .filter(script => script.priority === 'high' && !script.loaded)
-        .forEach(script => {
+        .filter((script) => script.priority === 'high' && !script.loaded)
+        .forEach((script) => {
           script.loadFunction();
           script.loaded = true;
         });
     };
-    
+
     const loadLowPriorityScripts = () => {
       this.scripts
-        .filter(script => script.priority === 'low' && !script.loaded)
-        .forEach(script => {
+        .filter((script) => script.priority === 'low' && !script.loaded)
+        .forEach((script) => {
           script.loadFunction();
           script.loaded = true;
         });
     };
-    
+
     // اگر صفحه آماده است
     if (document.readyState === 'complete') {
       loadHighPriorityScripts();
@@ -114,21 +114,21 @@ const thirdPartyScriptManager = {
     } else {
       // منتظر DOMContentLoaded برای scriptهای high priority
       document.addEventListener('DOMContentLoaded', loadHighPriorityScripts);
-      
+
       // منتظر load کامل برای scriptهای low priority
       window.addEventListener('load', () => {
         setTimeout(loadLowPriorityScripts, 500);
       });
     }
   },
-  
+
   // بارگذاری lazy با Intersection Observer
-  loadOnScroll: function(scriptName) {
-    const script = this.scripts.find(s => s.name === scriptName);
+  loadOnScroll: function (scriptName) {
+    const script = this.scripts.find((s) => s.name === scriptName);
     if (!script || script.loaded) return;
-    
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           script.loadFunction();
           script.loaded = true;
@@ -136,13 +136,13 @@ const thirdPartyScriptManager = {
         }
       });
     });
-    
+
     // مشاهده footer یا هر element مناسب
     const footer = document.querySelector('footer') || document.body;
     if (footer) {
       observer.observe(footer);
     }
-  }
+  },
 };
 
 export default function BaseLayout({ config, children, slug }) {
@@ -160,7 +160,7 @@ export default function BaseLayout({ config, children, slug }) {
     if (analytics === true) {
       thirdPartyScriptManager.addScript('analytics', initAnalytics, 'low');
     }
-    
+
     // اضافه کردن InTrack
     initIntrack();
 

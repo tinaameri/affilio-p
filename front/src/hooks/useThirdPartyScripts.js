@@ -2,7 +2,6 @@ import { useEffect, useCallback } from 'react';
 
 // Custom hook برای مدیریت third party scripts
 export const useThirdPartyScripts = () => {
-  
   // بارگذاری script با تأخیر برای بهینه‌سازی پرفورمنس
   const loadScriptWithDelay = useCallback((scriptFunction, delay = 300) => {
     if (document.readyState === 'complete') {
@@ -17,14 +16,14 @@ export const useThirdPartyScripts = () => {
   // بارگذاری script هنگام scroll
   const loadScriptOnScroll = useCallback((scriptFunction, threshold = 0.1) => {
     let hasLoaded = false;
-    
+
     const handleScroll = () => {
       if (hasLoaded) return;
-      
+
       const scrollPosition = window.scrollY + window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
       const scrollPercentage = scrollPosition / documentHeight;
-      
+
       if (scrollPercentage >= threshold) {
         scriptFunction();
         hasLoaded = true;
@@ -33,7 +32,7 @@ export const useThirdPartyScripts = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    
+
     // پاکسازی event listener
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -41,35 +40,44 @@ export const useThirdPartyScripts = () => {
   }, []);
 
   // بارگذاری script با Intersection Observer
-  const loadScriptOnIntersection = useCallback((scriptFunction, targetSelector = 'footer') => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          scriptFunction();
-          observer.disconnect();
-        }
-      });
-    }, {
-      threshold: 0.1
-    });
+  const loadScriptOnIntersection = useCallback(
+    (scriptFunction, targetSelector = 'footer') => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              scriptFunction();
+              observer.disconnect();
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+        },
+      );
 
-    const target = document.querySelector(targetSelector);
-    if (target) {
-      observer.observe(target);
-    } else {
-      // اگر target پیدا نشد، پس از 2 ثانیه بارگذاری کن
-      setTimeout(scriptFunction, 2000);
-    }
+      const target = document.querySelector(targetSelector);
+      if (target) {
+        observer.observe(target);
+      } else {
+        // اگر target پیدا نشد، پس از 2 ثانیه بارگذاری کن
+        setTimeout(scriptFunction, 2000);
+      }
 
-    return () => observer.disconnect();
-  }, []);
+      return () => observer.disconnect();
+    },
+    [],
+  );
 
   // بارگذاری script با Idle Callback
   const loadScriptOnIdle = useCallback((scriptFunction) => {
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => {
-        scriptFunction();
-      }, { timeout: 3000 });
+      requestIdleCallback(
+        () => {
+          scriptFunction();
+        },
+        { timeout: 3000 },
+      );
     } else {
       // fallback برای مرورگرهای قدیمی
       setTimeout(scriptFunction, 1000);
@@ -80,7 +88,7 @@ export const useThirdPartyScripts = () => {
     loadScriptWithDelay,
     loadScriptOnScroll,
     loadScriptOnIntersection,
-    loadScriptOnIdle
+    loadScriptOnIdle,
   };
 };
 
@@ -99,7 +107,6 @@ export const useAnalyticsScripts = (userConsent = false) => {
 
     // بارگذاری با تأخیر برای بهینه‌سازی پرفورمنس
     loadScriptWithDelay(loadGoogleAnalytics, 500);
-
   }, [userConsent, loadScriptWithDelay]);
 };
 
@@ -118,6 +125,5 @@ export const useMarketingScripts = (userConsent = false) => {
 
     // بارگذاری در زمان idle برای کاهش تأثیر روی پرفورمنس
     loadScriptOnIdle(loadMarketingScripts);
-
   }, [userConsent, loadScriptOnIdle]);
-}; 
+};
