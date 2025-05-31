@@ -10,37 +10,43 @@ import { NextSeo } from 'next-seo';
 // import LineScrollAnimation from './LineScrollAnimation';
 
 const initIntrack = () => {
-  (function (i, n, t, r, a, c, k) {
-    let o = (i['InTrack'] = i['InTrack'] || {});
-    i[a] =
-      i[a] ||
-      function () {
-        (o.q = o.q || []).push(arguments);
+  // تابع بارگذاری InTrack
+  const loadIntrackScript = () => {
+    (function (i, n, t, r, a, c, k) {
+      let o = (i['InTrack'] = i['InTrack'] || {});
+      i[a] =
+        i[a] ||
+        function () {
+          (o.q = o.q || []).push(arguments);
+        };
+      let s = n.createElement(t);
+      s.async = true;
+      s.src = r;
+      s.onload = function () {
+        o.init && o.init(c);
       };
-    let s = n.createElement(t);
-    s.async = true;
-    s.src = r;
-    s.onload = function () {
-      o.init && o.init(c);
-    };
-    let e = n.getElementsByTagName(t)[0];
-    e.parentNode.insertBefore(s, k);
-  })(
-    window,
-    document,
-    'script',
-    '//static1.intrack.ir/api/web/download/sdk/v1/inTrack.min.js',
-    'Intk',
-    {
-      app_key: 'AAAAGg',
-      auth_key: 'a8cf0ed4-d915-44bf-9645-2b72a349036c',
-      public_key:
-        'BPbiuDzDiduVxrx4pxSZynQ9ianfmIYD7oC_GJ-Mg7bQvyzkAf8NuPDHuBicjRVkMPkwmg-xurke8kgC12TRLD4=',
-      yektanet_syncing: true,
-      mediaad_syncing: true,
-    },
-  );
-  window?.Intk('initOnSiteMessaging', {});
+      let e = n.getElementsByTagName(t)[0];
+      e.parentNode.insertBefore(s, k);
+    })(
+      window,
+      document,
+      'script',
+      '//static1.intrack.ir/api/web/download/sdk/v1/inTrack.min.js',
+      'Intk',
+      {
+        app_key: 'AAAAGg',
+        auth_key: 'a8cf0ed4-d915-44bf-9645-2b72a349036c',
+        public_key:
+          'BPbiuDzDiduVxrx4pxSZynQ9ianfmIYD7oC_GJ-Mg7bQvyzkAf8NuPDHuBicjRVkMPkwmg-xurke8kgC12TRLD4=',
+        yektanet_syncing: true,
+        mediaad_syncing: true,
+      },
+    );
+    window?.Intk('initOnSiteMessaging', {});
+  };
+
+  // اضافه کردن به مدیر third party scripts
+  thirdPartyScriptManager.addScript('intrack', loadIntrackScript, 'low');
 };
 const initAnalytics = () => {
   (function (w, d, s, l, i) {
@@ -65,6 +71,80 @@ const initAnalytics = () => {
   //   //**  a.appendChild(r);
   //   //**})(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
 };
+
+// مدیریت کلی third party scripts برای بهینه‌سازی پرفورمنس
+const thirdPartyScriptManager = {
+  // لیست scriptهای third party
+  scripts: [],
+  
+  // اضافه کردن script جدید
+  addScript: function(name, loadFunction, priority = 'low') {
+    this.scripts.push({
+      name,
+      loadFunction,
+      priority,
+      loaded: false
+    });
+  },
+  
+  // بارگذاری scriptها بر اساس اولویت و وضعیت صفحه
+  loadScripts: function() {
+    const loadHighPriorityScripts = () => {
+      this.scripts
+        .filter(script => script.priority === 'high' && !script.loaded)
+        .forEach(script => {
+          script.loadFunction();
+          script.loaded = true;
+        });
+    };
+    
+    const loadLowPriorityScripts = () => {
+      this.scripts
+        .filter(script => script.priority === 'low' && !script.loaded)
+        .forEach(script => {
+          script.loadFunction();
+          script.loaded = true;
+        });
+    };
+    
+    // اگر صفحه آماده است
+    if (document.readyState === 'complete') {
+      loadHighPriorityScripts();
+      setTimeout(loadLowPriorityScripts, 300);
+    } else {
+      // منتظر DOMContentLoaded برای scriptهای high priority
+      document.addEventListener('DOMContentLoaded', loadHighPriorityScripts);
+      
+      // منتظر load کامل برای scriptهای low priority
+      window.addEventListener('load', () => {
+        setTimeout(loadLowPriorityScripts, 500);
+      });
+    }
+  },
+  
+  // بارگذاری lazy با Intersection Observer
+  loadOnScroll: function(scriptName) {
+    const script = this.scripts.find(s => s.name === scriptName);
+    if (!script || script.loaded) return;
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          script.loadFunction();
+          script.loaded = true;
+          observer.disconnect();
+        }
+      });
+    });
+    
+    // مشاهده footer یا هر element مناسب
+    const footer = document.querySelector('footer') || document.body;
+    if (footer) {
+      observer.observe(footer);
+    }
+  }
+};
+
 export default function BaseLayout({ config, children, slug }) {
   const { modalOpenState } = useContext(ModalWithReducer);
   const router = useRouter();
@@ -76,29 +156,39 @@ export default function BaseLayout({ config, children, slug }) {
     //const essential = storageStateOption?.essential;
     const visited = localStorage.getItem('visited');
 
+    // اضافه کردن scriptها به مدیر
     if (analytics === true) {
-      initAnalytics();
+      thirdPartyScriptManager.addScript('analytics', initAnalytics, 'low');
     }
-    // if (essential === true) {
-    // }
+    
+    // اضافه کردن InTrack
     initIntrack();
+
+    // شروع بارگذاری scriptهای third party
+    thirdPartyScriptManager.loadScripts();
 
     if (!visited) {
       localStorage.setItem('visited', 'true');
-      window?.Intk('updateProfile', {
-        attributes: {
-          visites_affilio: true,
-        },
-      });
+      // این کد پس از بارگذاری InTrack اجرا خواهد شد
+      setTimeout(() => {
+        window?.Intk('updateProfile', {
+          attributes: {
+            visites_affilio: true,
+          },
+        });
+      }, 1000);
     }
 
     if (storageStateOption !== null) {
-      window?.Intk('InitWebPush', {
-        isRTL: true,
-        widget: {
-          enable: true,
-        },
-      });
+      // این کد نیز پس از بارگذاری InTrack اجرا خواهد شد
+      setTimeout(() => {
+        window?.Intk('InitWebPush', {
+          isRTL: true,
+          widget: {
+            enable: true,
+          },
+        });
+      }, 1000);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
