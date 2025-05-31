@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Box } from '@mantine/core';
+import { Box, Skeleton } from '@mantine/core';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import { useMediaQuery } from '@mantine/hooks';
 

@@ -28,7 +28,14 @@ const CounterAnimation = ({ content }) => {
         py="30px"
       >
         {content?.map((item, index) => (
-          <Grid.Col sx={12} md={6} lg={home ? 3 : 4} key={index} mb="xl" className={classes.counterItem}>
+          <Grid.Col
+            sx={12}
+            md={6}
+            lg={home ? 3 : 4}
+            key={index}
+            mb="xl"
+            className={classes.counterItem}
+          >
             <Box>
               <Flex
                 fw="900"

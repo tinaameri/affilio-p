@@ -108,7 +108,13 @@ export default function BlogCard(props) {
                     />
                   )}
                   {img ? (
-                    <Image src={`${IMAGES_BASE_UR}${img}`} alt={title}  className="img-responsive"  width={imgWidth ?? 300} height={imgHeight ?? 210} />
+                    <Image
+                      src={`${IMAGES_BASE_UR}${img}`}
+                      alt={title}
+                      className="img-responsive"
+                      width={imgWidth ?? 300}
+                      height={imgHeight ?? 210}
+                    />
                   ) : (
                     <ImageLoader imgHeight={200} />
                   )}

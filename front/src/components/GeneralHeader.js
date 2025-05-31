@@ -276,7 +276,7 @@ export default function GeneralHeader({
                 className="flex-align-center"
               >
                 <Box className={classes.logoContainer}>
-                  <Logo position='header' logo={logo} />
+                  <Logo position="header" logo={logo} />
                 </Box>
                 <Group
                   sx={{
@@ -289,19 +289,16 @@ export default function GeneralHeader({
                     //backgroundColor: 'red',
                     '@media (max-width: 90em)': {
                       minWidth: '980px',
-                    }, 
-                      '@media (max-width: 85em)': {
-                        minWidth: '900px',
-
-                      },
-                      '@media (max-width: 83em)': {
-                        minWidth: '800px',
-
-                      },
-                       '@media (max-width: 80em)': {
-                        minWidth: '670px',
-
-                      },
+                    },
+                    '@media (max-width: 85em)': {
+                      minWidth: '900px',
+                    },
+                    '@media (max-width: 83em)': {
+                      minWidth: '800px',
+                    },
+                    '@media (max-width: 80em)': {
+                      minWidth: '670px',
+                    },
                   }}
                   spacing={10}
                   className={classes.hiddenMobile}
@@ -321,7 +318,10 @@ export default function GeneralHeader({
                 </Group>
                 <Box className={classes.buttonContainer}>
                   {button ? (
-                    <Group mr={{ xs: 'lg', lg: '0' }} className={`dropDownMenu`}>
+                    <Group
+                      mr={{ xs: 'lg', lg: '0' }}
+                      className={`dropDownMenu`}
+                    >
                       <DropDownButton button={button} />
                     </Group>
                   ) : (
