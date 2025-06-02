@@ -29,34 +29,34 @@ export default class _Document extends Document {
           <link
             rel="preconnect"
             href="https://fonts.gstatic.com"
-            crossOrigin="true"
+            crossOrigin="anonymous"
           />
           <link
             rel="preload"
             href="/assets/fonts/yekan bakh en 04 regular.woff2"
             as="font"
-            crossOrigin="true"
+            crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
             href="/assets/fonts/yekan bakh en 05 medium.woff"
             as="font"
-            crossOrigin="true"
+            crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
             href="/assets/fonts/yekan bakh en 06 bold.woff2"
             as="font"
-            crossOrigin="true"
+            crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
             href="/assets/fonts/yekan bakh en 07 heavy.woff2"
             as="font"
-            crossOrigin="true"
+            crossOrigin="anonymous"
             type="font/woff2"
           />
           <meta name="theme-color" content="#3651DE" />

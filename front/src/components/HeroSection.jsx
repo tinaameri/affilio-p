@@ -32,7 +32,7 @@ export default function HeroSection(props) {
     button,
     src,
     bg,
-
+    media,
     lottie,
     contentOrder,
     wordsAnimation,
@@ -197,7 +197,7 @@ export default function HeroSection(props) {
                 autoplay
                 loop
                 mode="normal"
-                src={src}
+                src={media}
                 style={{ height: '100%', width: '100%', zIndex: '999' }}
               />
             ) : (

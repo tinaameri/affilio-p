@@ -1,11 +1,15 @@
 import { ThemeContextProvider } from '@/context/theme';
 import ModalWithReducerProvider from '@/context/ModalProvider';
 import { useState } from 'react';
-import { MantineProvider, ColorSchemeProvider, em } from '@mantine/core';
+import { ColorSchemeProvider, em } from '@mantine/core';
 // import { CustomFonts } from '@/components/CustomFonts';
 import { ModalsProvider } from '@mantine/modals';
 import rtlCache from '@/components/rtl-cache';
 import { CustomFonts } from './CustomFonts';
+import dynamic from 'next/dynamic';
+const MantineProvider = dynamic(() =>
+  import('@mantine/core').then((mod) => mod.MantineProvider),
+);
 export default function ThemeProvider(props) {
   const { children } = props;
   const [colorScheme, setColorScheme] = useState(props.colorScheme);

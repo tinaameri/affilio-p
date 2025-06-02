@@ -21,6 +21,7 @@ import { IMaskInput } from 'react-imask';
 import ButtonComponent from '@/components/button/Button';
 //import Markdown from '@/components/Markdown';
 import Heading from './Heading';
+import { useInTrackSDK } from '@/hooks/useInTrackSDK';
 
 //import Image from 'next/image';
 
@@ -44,6 +45,7 @@ export default function RequestDemo({
   form_description,
 }) {
   const { dispatch } = useContext(ModalWithReducer);
+  const { sendEvent, login, isInitialized } = useInTrackSDK();
 
   const id = useId();
 
@@ -100,17 +102,16 @@ export default function RequestDemo({
       },
     };
 
-    // eslint-disable-next-line no-undef
-    Intk('login', userDetails);
-    // eslint-disable-next-line no-undef
-    Intk('sendEvent', {
-      eventName: 'contactUs-message',
-      eventData: {
+    if (isInitialized) {
+      login(userDetails);
+      sendEvent('contactUs-message', {
         message: values?.message,
         'site-position': source,
-        source: 'affilio',
-      },
-    });
+      });
+    } else {
+      console.warn('InTrack SDK not ready, skipping tracking');
+    }
+
     dispatch({ type: 'SUCCESS' });
     form.reset();
   };

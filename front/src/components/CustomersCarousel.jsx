@@ -58,7 +58,7 @@ export default function CustomersCarousel({ customers }) {
                 >
                   <Image
                     height="40px"
-                    fit="contain"
+                    objectFit="contain"
                     className="white-images"
                     alt={item?.attributes?.alt}
                     src={`${IMAGES_BASE_UR}${item?.attributes?.url}`}

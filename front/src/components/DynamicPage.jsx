@@ -107,6 +107,13 @@ export default function DynamicPage({ pageData, config, seo, posts }) {
               // ) :
               section.__typename === 'ComponentPageSectionHero' ? (
                 <>
+                  <Head>
+                    <link
+                      rel="preload"
+                      href={`${IMAGES_BASE_UR}${section?.media?.data?.attributes?.url}`}
+                      as="image"
+                    />
+                  </Head>
                   <HeroSection
                     bg={HERO_BACKGROUNDS[section?.heroBackground]}
                     title={section?.title}

@@ -1,4 +1,12 @@
-import { Text, Title, Box, Grid, Flex, createStyles } from '@mantine/core';
+import {
+  Text,
+  Title,
+  Box,
+  Grid,
+  Flex,
+  createStyles,
+  Skeleton,
+} from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 
 import Layout from '@/components/LayoutComponent';
@@ -78,7 +86,7 @@ export function CardItem(props) {
   //       onClick;
   //     }
   //   };
-  const [media, setMedia] = useState(src);
+  const [media, setMedia] = useState(src || null);
   useEffect(() => {
     if (src !== media) {
       setMedia(null);
@@ -129,13 +137,17 @@ export function CardItem(props) {
             </Box>
           ) : (
             <Box pos="relative" mx="auto" className="responsive-img">
-              <Image
-                style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
-                src={media}
-                alt={altTitle}
-                width={500}
-                height={500}
-              />
+              {media ? (
+                <Image
+                  fit="contain"
+                  src={media}
+                  alt={altTitle}
+                  width={500}
+                  height={500}
+                />
+              ) : (
+                <Skeleton height="400px" radius="lg" />
+              )}
               {/* <figure>
                 <img
                   width="100%"

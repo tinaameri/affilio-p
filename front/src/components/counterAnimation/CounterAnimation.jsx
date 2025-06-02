@@ -29,17 +29,23 @@ const CounterAnimation = ({ content }) => {
       >
         {content?.map((item, index) => (
           <Grid.Col
-            sx={12}
+            xs={12}
             md={6}
             lg={home ? 3 : 4}
             key={index}
             mb="xl"
             className={classes.counterItem}
+            sx={{
+              aspectRatio: '3/2',
+              width: '100%',
+            }}
           >
             <Box>
               <Flex
                 fw="900"
                 fz="36px"
+                w="200px"
+                h="50px"
                 c={
                   home
                     ? homeColorArray[index % homeColorArray.length]

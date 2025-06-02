@@ -17,24 +17,29 @@
 // });
 
 const nextConfig = {
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      config.module.rules.push({
-        sideEffects: false,
-        test: /\.(jsx?|tsx?)$/,
-      });
-    }
-    return config;
-  },
-  output: 'standalone',
+  reactStrictMode: true,
+
+  // فعال‌سازی Minify با SWC (فشرده‌سازی خودکار JS)
+  swcMinify: true,
+
+  // تنظیمات مربوط به تصاویر
   images: {
-    unoptimized: true,
-    // loader: 'custom',
-    // loaderFile: './staticloader.js',
+    // دامنه‌هایی که می‌خواهیم Next.js روی آن‌ها optimize کند
+    domains: ['127.0.0.1', 'localhost', 'affilio.ir', 'static1.intrack.ir'],
+    // دیگر نیازی به "unoptimized: true" نیست؛ Next.js خودش بهینه می‌کند.
   },
 
+  // تنظیمات Sass (اگر SCSS استفاده می‌کنید)
   sassOptions: {
     prependData: `@import "@/styles/_mantine.scss";`,
+  },
+  webpack: (config, { isServer }) => {
+    // همهٔ فایل‌های JS/TS را به عنوان "no side effects" علامت‌گذاری می‌کنیم
+    config.module.rules.push({
+      test: /\.(jsx?|tsx?)$/,
+      sideEffects: false,
+    });
+    return config;
   },
   async redirects() {
     return [
@@ -129,37 +134,49 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/marketing-general-articles/${encodeURIComponent('ایجاد-مشتریان-وفادار-در-fmcg')}`,
+        source: `/blog/blog/marketing-general-articles/${encodeURIComponent(
+          'ایجاد-مشتریان-وفادار-در-fmcg',
+        )}`,
         destination:
           '/blog/post/چند_نکته_برای_ایجاد_مشتریان_وفادار_در_صنعت_FMCG',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('راهنمای-جامع-همکاری-در-فروش')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'راهنمای-جامع-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/راهنمای_جامع_همکاری_در_فروش؛_از_کجا_باید_شروع_کرد؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('راهنمای_جامع_همکاری_در_فروش؛_از_کجا_باید_شروع_کرد؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'راهنمای_جامع_همکاری_در_فروش؛_از_کجا_باید_شروع_کرد؟',
+        )}`,
         destination:
           '/blog/post/راهنمای_جامع_همکاری_در_فروش؛_از_کجا_باید_شروع_کرد؟',
         permanent: true,
       },
       {
-        source: `/blog/post/${encodeURIComponent('آشنایی_با_پنل_ناشران_افیلیو')}`,
+        source: `/blog/post/${encodeURIComponent(
+          'آشنایی_با_پنل_ناشران_افیلیو',
+        )}`,
         destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
 
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('آموزش-استفاده-از-پنل-کاربری-افیلیو-برا')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'آموزش-استفاده-از-پنل-کاربری-افیلیو-برا',
+        )}`,
         destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
 
         permanent: true,
       },
       {
-        source: `/blog/guide/${encodeURIComponent('آموزش-استفاده-از-پنل-کاربری-افیلیو-برا')}`,
+        source: `/blog/guide/${encodeURIComponent(
+          'آموزش-استفاده-از-پنل-کاربری-افیلیو-برا',
+        )}`,
         destination: '/blog/post/آموزش_قدم_به_قدم_کار_با_پنل_افیلیو',
         permanent: true,
       },
@@ -187,7 +204,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('شروع-افیلیت-مارکتینگ')}/feed`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'شروع-افیلیت-مارکتینگ',
+        )}/feed`,
         destination:
           '/blog/post/6_توصیه_برای_شروع_افیلیت_مارکتینگ_و_کسب_بهترین_نتیجه',
         permanent: true,
@@ -199,7 +218,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('میانگین-ارزش-سفارش-چیست')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'میانگین-ارزش-سفارش-چیست',
+        )}`,
         destination:
           '/blog/post/میانگین_ارزش_سفارش_چیست_و_چگونه_آن_را_افزایش_دهیم_؟',
         permanent: true,
@@ -210,18 +231,24 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('پیشنهاد-فروش-رد-نشدنی')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'پیشنهاد-فروش-رد-نشدنی',
+        )}`,
         destination: '/blog/post/چگونه_یک_پیشنهاد_فروش_رد_نشدنی_ارائه_دهیم؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('جزئیات_ساختار_کمیسیون_فروشگاه_دیجی‌کالا')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'جزئیات_ساختار_کمیسیون_فروشگاه_دیجی‌کالا',
+        )}`,
         destination:
           '/blog/post/جزئیات_ساختار_کمیسیون_فروشگاه_دیجی%E2%80%8Cکالا',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('تاکتیک‌های_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'تاکتیک‌های_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
+        )}`,
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
         permanent: true,
@@ -233,24 +260,32 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('میکرواینفلوئنسر-مارکتینگ-در-fmcg')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'میکرواینفلوئنسر-مارکتینگ-در-fmcg',
+        )}`,
         destination:
           '/blog/post/تاکتیک%E2%80%8Cهای_میکرواینفلوئنسر_مارکتینگ_در_FMCG_برای_جذب_و_حفظ_مشتریان',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('6_نکته_برای_درآمدزایی_با_همکاری_در_فروش_در_بلاگ_مد_و_فشن')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          '6_نکته_برای_درآمدزایی_با_همکاری_در_فروش_در_بلاگ_مد_و_فشن',
+        )}`,
         destination:
           '/blog/post/6_نکته_برای_درآمدزایی_با_همکاری_در_فروش_در_بلاگ_مد_و_فشن',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('5_اشتباه_ناشران_تازه‌کار')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          '5_اشتباه_ناشران_تازه‌کار',
+        )}`,
         destination: '/blog/post/5_اشتباه_ناشران_تازه%E2%80%8Cکار',
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('سودآورترین-نیچ-های-افیلیت-مارکتینگ')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'سودآورترین-نیچ-های-افیلیت-مارکتینگ',
+        )}`,
         destination:
           '/blog/post/سودآورترین_نیچ_ها_برای_افیلیت_مارکتینگ_کدامند؟',
         permanent: true,
@@ -262,7 +297,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('معیار-در-افیلیت-مارکتینگ')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'معیار-در-افیلیت-مارکتینگ',
+        )}`,
         destination:
           '/blog/post/8_معیار_در_افیلیت_مارکتینگ_باید_به_آن_توجه_ویژه_کرد',
         permanent: true,
@@ -274,17 +311,23 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('6_راه_برای_اثبات_فواید_سیستم_همکاری_در_فروش')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          '6_راه_برای_اثبات_فواید_سیستم_همکاری_در_فروش',
+        )}`,
         destination: '/blog/post/6_راه_برای_اثبات_فواید_سیستم_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('فواید-سیستم-همکاری-در-فروش')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'فواید-سیستم-همکاری-در-فروش',
+        )}`,
         destination: '/blog/post/6_راه_برای_اثبات_فواید_سیستم_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چگونه_از_بازاریابی_ایمیلی_در_افیلیت_مارکتینگ_بهره_ببریم؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چگونه_از_بازاریابی_ایمیلی_در_افیلیت_مارکتینگ_بهره_ببریم؟',
+        )}`,
         destination:
           '/blog/post/چگونه_از_بازاریابی_ایمیلی_در_افیلیت_مارکتینگ_بهره_ببریم؟',
         permanent: true,
@@ -297,18 +340,24 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('سودآورترین_نیچ_ها_برای_افیلیت_مارکتینگ_کدامند؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'سودآورترین_نیچ_ها_برای_افیلیت_مارکتینگ_کدامند؟',
+        )}`,
         destination:
           '/blog/post/سودآورترین_نیچ_ها_برای_افیلیت_مارکتینگ_کدامند؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('همکاری-در-فروش-یا-اینفلوئنسر-مارکتینگ')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'همکاری-در-فروش-یا-اینفلوئنسر-مارکتینگ',
+        )}`,
         destination: '/blog/post/همکاری_در_فروش_یا_اینفلوئنسر_مارکتینگ',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('اینفلوئنسر-مارکتینگ-برای-همکاری-در-فر')}/feed`,
+        source: `/blog/blog/${encodeURIComponent(
+          'اینفلوئنسر-مارکتینگ-برای-همکاری-در-فر',
+        )}/feed`,
         destination: '/blog/post/همکاری_در_فروش_یا_اینفلوئنسر_مارکتینگ',
         permanent: true,
       },
@@ -318,12 +367,16 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('اینفلوئنسر-مارکتینگ-برای-همکاری-در-فر')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'اینفلوئنسر-مارکتینگ-برای-همکاری-در-فر',
+        )}`,
         destination: '/blog/post/همکاری_در_فروش_یا_اینفلوئنسر_مارکتینگ',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('8_علامتی_که_نشانگر_آمادگی_برند_برای_شروع_افیلیت_مارکتینگ_است')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          '8_علامتی_که_نشانگر_آمادگی_برند_برای_شروع_افیلیت_مارکتینگ_است',
+        )}`,
         destination:
           '/blog/post/8_علامتی_که_نشانگر_آمادگی_برند_برای_شروع_افیلیت_مارکتینگ_است',
         permanent: true,
@@ -349,12 +402,16 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/affilio-news/${encodeURIComponent('کمیسیون-سطح-فروشگاهی')}`,
+        source: `/blog/affilio-news/${encodeURIComponent(
+          'کمیسیون-سطح-فروشگاهی',
+        )}`,
         destination: '/blog/post/سطوح_رسانه_و_کمیسیون_به_همراه_جزئیات',
         permanent: true,
       },
       {
-        source: `/blog/blog/marketing-general-articles/${encodeURIComponent('برنامه-وفاداری-مشتریان')}`,
+        source: `/blog/blog/marketing-general-articles/${encodeURIComponent(
+          'برنامه-وفاداری-مشتریان',
+        )}`,
         destination:
           '/blog/post/چگونه_با_برنامه_وفاداری_مشتریان،_برند_خود_را_ارتقا_دهیم؟',
         permanent: true,
@@ -366,37 +423,49 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('وفاداری-مشتری-با-همکاری-در-فروش')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'وفاداری-مشتری-با-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/چگونه_با_برنامه_وفاداری_مشتریان،_برند_خود_را_ارتقا_دهیم؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('تحقیقات-بازار-افیلیت-مارکتین')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'تحقیقات-بازار-افیلیت-مارکتین',
+        )}`,
         destination:
           '/blog/post/چگونه_برای_کمپین%E2%80%8Cهای_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چگونه_برای_کمپین‌های_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چگونه_برای_کمپین‌های_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
+        )}`,
         destination:
           '/blog/post/چگونه_برای_کمپین%E2%80%8Cهای_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
         permanent: true,
       },
       {
-        source: `/blog/online-marketing/${encodeURIComponent('تحقیقات-بازار-افیلیت-مارکتینگ')}`,
+        source: `/blog/online-marketing/${encodeURIComponent(
+          'تحقیقات-بازار-افیلیت-مارکتینگ',
+        )}`,
         destination:
           '/blog/post/چگونه_برای_کمپین%E2%80%8Cهای_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
         permanent: true,
       },
 
       {
-        source: `/blog/publishers/${encodeURIComponent('سوشال_مدیا_مارکتینگ_برای_FMCG')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'سوشال_مدیا_مارکتینگ_برای_FMCG',
+        )}`,
         destination: '/blog/post/سوشال_مدیا_مارکتینگ_برای_FMCG',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('سوشال-مدیا-مارکتینگ-برای-fmcg')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'سوشال-مدیا-مارکتینگ-برای-fmcg',
+        )}`,
         destination: '/blog/post/سوشال_مدیا_مارکتینگ_برای_FMCG',
         permanent: true,
       },
@@ -406,31 +475,41 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('تحقیق-کلمه-کلیدی-همکاری-در-فروش')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'تحقیق-کلمه-کلیدی-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/آموزش_تحقیق_کلمات_کلیدی_برای_بازاریابان_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('تحقیق-کلمه-کلیدی-همکاری-در-فروش')}/feed`,
+        source: `/blog/blog/${encodeURIComponent(
+          'تحقیق-کلمه-کلیدی-همکاری-در-فروش',
+        )}/feed`,
         destination:
           '/blog/post/آموزش_تحقیق_کلمات_کلیدی_برای_بازاریابان_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/blog/online-marketing/${encodeURIComponent('تحقیق-کلمه-کلیدی-همکاری-در-فروش')}`,
+        source: `/blog/online-marketing/${encodeURIComponent(
+          'تحقیق-کلمه-کلیدی-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/آموزش_تحقیق_کلمات_کلیدی_برای_بازاریابان_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('ارتباط-با-ناشران-جدید-همکاری-در-فروش')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'ارتباط-با-ناشران-جدید-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/4_نکته_مهم_در_برقراری_ارتباط_با_ناشران_جدید_همکاری_در_فروش',
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('ارتباط-با-ناشران-جدید-همکاری-در-فروش')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'ارتباط-با-ناشران-جدید-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/4_نکته_مهم_در_برقراری_ارتباط_با_ناشران_جدید_همکاری_در_فروش',
         permanent: true,
@@ -448,18 +527,24 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('صرف-زمان-کمتر-برای-همکاری-در-فروش')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'صرف-زمان-کمتر-برای-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/چگونه_زمان_کمتری_برای_سیستم_همکاری_در_فروش_صرف_کنیم؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'دیجیتال-مارکتینگ-برای-fmcg',
+        )}`,
         destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('دیجیتال-مارکتینگ-برای-fmcg')}/feed`,
+        source: `/blog/blog/${encodeURIComponent(
+          'دیجیتال-مارکتینگ-برای-fmcg',
+        )}/feed`,
         destination: '/blog/post/دیجیتال_مارکتینگ_برای_FMCG',
         permanent: true,
       },
@@ -469,23 +554,31 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('مفاهیم-اولیه-افیلیت-مارکتینگ')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'مفاهیم-اولیه-افیلیت-مارکتینگ',
+        )}`,
         destination: '/blog/post/مفاهیم_اولیه_افیلیت_مارکتینگ',
         permanent: true,
       },
 
       {
-        source: `/blog/publishers/${encodeURIComponent('مفاهیم-اولیه-افیلیت-مارکتینگ')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'مفاهیم-اولیه-افیلیت-مارکتینگ',
+        )}`,
         destination: '/blog/post/مفاهیم_اولیه_افیلیت_مارکتینگ',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('مفاهیم-اولیه-افیلیت-مارکتینگ')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'مفاهیم-اولیه-افیلیت-مارکتینگ',
+        )}`,
         destination: '/blog/post/مفاهیم_اولیه_افیلیت_مارکتینگ',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('۸_دلیل_برای_اثبات_موثر_بودن_افیلیت_مارکتینگ_در_صنعت_توریسم')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          '۸_دلیل_برای_اثبات_موثر_بودن_افیلیت_مارکتینگ_در_صنعت_توریسم',
+        )}`,
         destination:
           '/blog/post/۸_دلیل_برای_اثبات_موثر_بودن_افیلیت_مارکتینگ_در_صنعت_توریسم',
         permanent: true,
@@ -512,25 +605,33 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/guide/${encodeURIComponent('وبینار-معرفی-و-بررسی-نسخه-جدید-پلتفرم-ا')}`,
+        source: `/blog/guide/${encodeURIComponent(
+          'وبینار-معرفی-و-بررسی-نسخه-جدید-پلتفرم-ا',
+        )}`,
         destination:
           '/blog/post/ویدئو_وبینار_معرفی_و_بررسی_نسخه_جدید_پلتفرم_افیلیو',
         permanent: true,
       },
       {
-        source: `/blog/affilio-news/${encodeURIComponent('امکانات-نسخه-جدید-پلتفرم-همکاری-در-فرو')}`,
+        source: `/blog/affilio-news/${encodeURIComponent(
+          'امکانات-نسخه-جدید-پلتفرم-همکاری-در-فرو',
+        )}`,
         destination:
           '/blog/post/ویدئو_وبینار_معرفی_و_بررسی_نسخه_جدید_پلتفرم_افیلیو',
         permanent: true,
       },
       {
-        source: `/blog/blog/marketing-general-articles/${encodeURIComponent('ارزش-طول-عمر-مشتری')}`,
+        source: `/blog/blog/marketing-general-articles/${encodeURIComponent(
+          'ارزش-طول-عمر-مشتری',
+        )}`,
         destination:
           '/blog/post/ارزش_طول_عمر_مشتری_CLV_چیست_و_چگونه_محاسبه_می%E2%80%8Cشود؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('ارزش_طول_عمر_مشتری_CLV_چیست_و_چگونه_محاسبه_می‌شود؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'ارزش_طول_عمر_مشتری_CLV_چیست_و_چگونه_محاسبه_می‌شود؟',
+        )}`,
         destination:
           '/blog/post/ارزش_طول_عمر_مشتری_CLV_چیست_و_چگونه_محاسبه_می%E2%80%8Cشود؟',
         permanent: true,
@@ -546,17 +647,23 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('چگونه-برای-افیلیت-مارکتینگ-تولید-محتو')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'چگونه-برای-افیلیت-مارکتینگ-تولید-محتو',
+        )}`,
         destination: '/blog/post/چگونه_برای_افیلیت_مارکتینگ_تولید_محتوا_کنیم؟',
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('چگونه-برای-افیلیت-مارکتینگ-تولید-محتو')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'چگونه-برای-افیلیت-مارکتینگ-تولید-محتو',
+        )}`,
         destination: '/blog/post/چگونه_برای_افیلیت_مارکتینگ_تولید_محتوا_کنیم؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('5_مدل_پرداخت_کمیسیون_افیلیت_مارکتینگ_برای_برندها_تا_بهترین_نتیجه_را_بگیرند')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          '5_مدل_پرداخت_کمیسیون_افیلیت_مارکتینگ_برای_برندها_تا_بهترین_نتیجه_را_بگیرند',
+        )}`,
         destination:
           '/blog/post/5_مدل_پرداخت_کمیسیون_افیلیت_مارکتینگ_برای_برندها_تا_بهترین_نتیجه_را_بگیرند',
         permanent: true,
@@ -576,7 +683,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چگونه_با_پاپ_آپ_نرخ_تبدیل_را_در_افیلیت_مارکتینگ_افزایش_دهیم؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چگونه_با_پاپ_آپ_نرخ_تبدیل_را_در_افیلیت_مارکتینگ_افزایش_دهیم؟',
+        )}`,
         destination:
           '/blog/post/چگونه_با_پاپ_آپ_نرخ_تبدیل_را_در_افیلیت_مارکتینگ_افزایش_دهیم؟',
         permanent: true,
@@ -604,29 +713,39 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('ویژگی-های-یک-وبسایت-مناسب-برای-شروع-ه')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'ویژگی-های-یک-وبسایت-مناسب-برای-شروع-ه',
+        )}`,
         destination: '/blog/post/ویژگی%E2%80%8Cهای_یک_وبسایت_مناسب_برای_شروع',
         permanent: true,
       },
       {
-        source: `/blog/blog/marketing-general-articles/${encodeURIComponent('اعتبار-در-بازاریابی')}`,
+        source: `/blog/blog/marketing-general-articles/${encodeURIComponent(
+          'اعتبار-در-بازاریابی',
+        )}`,
         destination:
           '/blog/post/چرا_امروزه_اعتبار_در_بازاریابی_بیش_از_هر_زمان_دیگری_اهمیت_دارد؟',
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('۵-اشتباه-ناشران-تازه-کار')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          '۵-اشتباه-ناشران-تازه-کار',
+        )}`,
         destination: '/blog/post/5_اشتباه_ناشران_تازه%E2%80%8Cکار',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('ریفرال-مارکتینگ-در-صنایع-b2b')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'ریفرال-مارکتینگ-در-صنایع-b2b',
+        )}`,
         destination:
           '/blog/post/آیا_ریفرال_مارکتینگ_در_صنایع_b2b_هم_جواب_می_دهد؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('آیا_ریفرال_مارکتینگ_در_صنایع_b2b_هم_جواب_می_دهد؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'آیا_ریفرال_مارکتینگ_در_صنایع_b2b_هم_جواب_می_دهد؟',
+        )}`,
         destination:
           '/blog/post/آیا_ریفرال_مارکتینگ_در_صنایع_b2b_هم_جواب_می_دهد؟',
         permanent: true,
@@ -674,12 +793,16 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('افیلیت-مارکتینگ-برای-saas')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'افیلیت-مارکتینگ-برای-saas',
+        )}`,
         destination: '/blog/post/افیلیت_مارکتینگ_برای_SaaSها',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('افیلیت-مارکتینگ-برای-saas')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'افیلیت-مارکتینگ-برای-saas',
+        )}`,
         destination: '/blog/post/افیلیت_مارکتینگ_برای_SaaSها',
         permanent: true,
       },
@@ -694,25 +817,33 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('روابط-عمومی-و-همکاری-در-فروش')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'روابط-عمومی-و-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/چگونه_از_همکاری_در_فروش_برای_بررسی_عملکرد_روابط_عمومی_استفاده_کنیم؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/affiliate-marketing-articles/${encodeURIComponent('روابط-عمومی-و-همکاری-در-فروش')}`,
+        source: `/blog/blog/affiliate-marketing-articles/${encodeURIComponent(
+          'روابط-عمومی-و-همکاری-در-فروش',
+        )}`,
         destination:
           '/blog/post/چگونه_از_همکاری_در_فروش_برای_بررسی_عملکرد_روابط_عمومی_استفاده_کنیم؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چرا_افیلیت_مارکتینگ_جایگزین_مناسبی_برای_تبلیغات_پولی_است؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چرا_افیلیت_مارکتینگ_جایگزین_مناسبی_برای_تبلیغات_پولی_است؟',
+        )}`,
         destination:
           '/blog/post/چرا_افیلیت_مارکتینگ_جایگزین_مناسبی_برای_تبلیغات_پولی_است؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('طرح_تشویقی_ناشران_برای_اولین_بار')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'طرح_تشویقی_ناشران_برای_اولین_بار',
+        )}`,
         destination: '/blog/post/طرح_تشویقی_ناشران_برای_اولین_بار',
         permanent: true,
       },
@@ -741,17 +872,23 @@ const nextConfig = {
       //   permanent: true,
       // },
       {
-        source: `/blog/blog/${encodeURIComponent('خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg',
+        )}`,
         destination: '/blog/post/خلاقیت_در_محتوای_تبلیغاتی_برای_FMCG',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg')}/feed`,
+        source: `/blog/blog/${encodeURIComponent(
+          'خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg',
+        )}/feed`,
         destination: '/blog/post/خلاقیت_در_محتوای_تبلیغاتی_برای_FMCG',
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'خلاقیت-در-محتوای-تبلیغاتی-برای-fmcg',
+        )}`,
         destination: '/blog/post/خلاقیت_در_محتوای_تبلیغاتی_برای_FMCG',
         permanent: true,
       },
@@ -761,7 +898,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/guide/${encodeURIComponent('سطوح-رسانه-و-کمیسیون-به-همراه-جزئیات')}`,
+        source: `/blog/guide/${encodeURIComponent(
+          'سطوح-رسانه-و-کمیسیون-به-همراه-جزئیات',
+        )}`,
         destination: '/blog/post/سطوح_رسانه_و_کمیسیون_به_همراه_جزئیات',
         permanent: true,
       },
@@ -781,7 +920,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('انواع-افیلیت-مارکتینگ')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'انواع-افیلیت-مارکتینگ',
+        )}`,
         destination: '/blog/post/انواع_افیلیت_مارکتینگ',
         permanent: true,
       },
@@ -791,13 +932,17 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('ایجاد-مشتریان-وفادار-در-fmcg')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'ایجاد-مشتریان-وفادار-در-fmcg',
+        )}`,
         destination:
           '/blog/post/چند_نکته_برای_ایجاد_مشتریان_وفادار_در_صنعت_FMCG',
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('افیلیت-مارکتینگ-محصول-فیزیکی-دیجیتال')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          'افیلیت-مارکتینگ-محصول-فیزیکی-دیجیتال',
+        )}`,
         destination: '/blog/post/تفاوت_افیلیت_مارکتینگ_محصول_فیزیکی_و_دیجیتال ',
         permanent: true,
       },
@@ -840,18 +985,24 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/online-marketing/${encodeURIComponent('بازاریابی-پاسخ-مستقیم-چیست')}`,
+        source: `/blog/online-marketing/${encodeURIComponent(
+          'بازاریابی-پاسخ-مستقیم-چیست',
+        )}`,
         destination: '/blog/post/بازاریابی_پاسخ_مستقیم_چیست؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چگونه_همکاری_در_فروش_به_رشد_برند_در_زمان_رکود_اقتصادی_کمک_می_کند؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چگونه_همکاری_در_فروش_به_رشد_برند_در_زمان_رکود_اقتصادی_کمک_می_کند؟',
+        )}`,
         destination:
           '/blog/post/چگونه_همکاری_در_فروش_به_رشد_برند_در_زمان_رکود_اقتصادی_کمک_می_کند؟',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('تغییرات_مدل_کسب_درآمد_از_فروشگاه_دیجی‌کالا')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'تغییرات_مدل_کسب_درآمد_از_فروشگاه_دیجی‌کالا',
+        )}`,
         destination:
           '/blog/post/جزئیات_ساختار_کمیسیون_فروشگاه_دیجی%E2%80%8Cکالا',
         permanent: true,
@@ -863,7 +1014,9 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/publishers/${encodeURIComponent('7-معیار-افزایش-فروش-ناشران')}`,
+        source: `/blog/publishers/${encodeURIComponent(
+          '7-معیار-افزایش-فروش-ناشران',
+        )}`,
         destination: '/blog/post/7_معیار_برای_کمک_به_افزایش_فروش_ناشران',
         permanent: true,
       },
@@ -874,24 +1027,32 @@ const nextConfig = {
       //   permanent: true,
       // },
       {
-        source: `/api/blog/post/${encodeURIComponent('افیلیت_مارکتینگ_چگونه_باعث_رشد_استارت‌آپ‌ها_می‌شود؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'افیلیت_مارکتینگ_چگونه_باعث_رشد_استارت‌آپ‌ها_می‌شود؟',
+        )}`,
         destination: '/blog/post',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چرا_اینفلوئنسرها_همکاران_فروش_فوق‌العاده‌ای_هستند؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چرا_اینفلوئنسرها_همکاران_فروش_فوق‌العاده‌ای_هستند؟',
+        )}`,
         destination:
           '/blog/post/چرا_اینفلوئنسرها_همکاران_فروش_فوق%E2%80%8Cالعاده%E2%80%8Cای_هستند؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('8_معیار_در_افیلیت_مارکتینگ_باید_به_آن_توجه_ویژه_کرد')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          '8_معیار_در_افیلیت_مارکتینگ_باید_به_آن_توجه_ویژه_کرد',
+        )}`,
         destination:
           '/blog/post/8_معیار_در_افیلیت_مارکتینگ_باید_به_آن_توجه_ویژه_کرد',
         permanent: true,
       },
       {
-        source: `/api/blog/post/${encodeURIComponent('چگونه_برای_کمپین‌های_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          'چگونه_برای_کمپین‌های_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
+        )}`,
         destination:
           '/blog/post/چگونه_برای_کمپین%E2%80%8Cهای_افیلیت_مارکتینگ_تحقیقات_بازار_انجام_دهیم؟',
         permanent: true,
@@ -946,12 +1107,16 @@ const nextConfig = {
       //   permanent: true,
       // },
       {
-        source: `/api/blog/post/${encodeURIComponent('4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران')}`,
+        source: `/api/blog/post/${encodeURIComponent(
+          '4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران',
+        )}`,
         destination: '/blog/post/4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران',
         permanent: true,
       },
       {
-        source: `/blog/online-marketing/${encodeURIComponent('افزایش-نرخ-بازگشت-کاربران')}`,
+        source: `/blog/online-marketing/${encodeURIComponent(
+          'افزایش-نرخ-بازگشت-کاربران',
+        )}`,
         destination: '/blog/post/4_استراتژی_خوب_برای_افزایش_نرخ_بازگشت_کاربران',
         permanent: true,
       },
@@ -961,13 +1126,17 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/sellers/${encodeURIComponent('استفاده-از-نظرسنجی-در-افیلیت-مارکتینگ')}`,
+        source: `/blog/sellers/${encodeURIComponent(
+          'استفاده-از-نظرسنجی-در-افیلیت-مارکتینگ',
+        )}`,
         destination:
           '/blog/post/چگونه_از_نظرسنجی_برای_بهبود_برنامه_افیلیت_استفاده_کنیم؟',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('چگونه-اینفلوئنسر-شویم')}/feed`,
+        source: `/blog/blog/${encodeURIComponent(
+          'چگونه-اینفلوئنسر-شویم',
+        )}/feed`,
         destination: '/blog/post',
         permanent: true,
       },
@@ -982,13 +1151,17 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('استراتژی-همکاری-در-فروش-اینستاگرام')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'استراتژی-همکاری-در-فروش-اینستاگرام',
+        )}`,
         destination:
           '/blog/post/آموزش_ایجاد_استراتژی_همکاری_در_فروش_در_اینستاگرام',
         permanent: true,
       },
       {
-        source: `/blog/blog/${encodeURIComponent('ویژگیهای-یک-برنامه-وفاداری-مشتری')}`,
+        source: `/blog/blog/${encodeURIComponent(
+          'ویژگیهای-یک-برنامه-وفاداری-مشتری',
+        )}`,
         destination:
           '/blog/post/۷_ویژگی_یک_برنامه_وفاداری_مشتری_موفق_در_سال_۲۰۲۲',
         permanent: true,

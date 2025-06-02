@@ -16,11 +16,14 @@ import Markdown from '@/components/Markdown';
 import ButtonComponent from '@/components/button/Button';
 //import { ModalWithReducer } from '@/context/ModalProvider';
 import classes from '@/components/heroSection/HeroSection.module.scss';
-import Bubble from '@/components/heroSection/Bubble';
-import DarkBubble from '@/components/heroSection/DarkBubble';
+// import Bubble from '@/components/heroSection/Bubble';
+// import DarkBubble from '@/components/heroSection/DarkBubble';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { cleanAlt } from '@/utils/helpers';
+import dynamic from 'next/dynamic';
+const DarkBubble = dynamic(() => import('@/components/heroSection/DarkBubble'));
+const Bubble = dynamic(() => import('@/components/heroSection/Bubble'));
 // const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
 export default function HeroSection(props) {
@@ -52,16 +55,16 @@ export default function HeroSection(props) {
 
   // eslint-disable-next-line no-unused-vars
   const [showComponent, setShowComponent] = useState(true);
-  const [media, setMedia] = useState(src);
+  const [media, setMedia] = useState(src || null);
 
   useEffect(() => {
-    if (src !== media) {
+    if (src && src !== media) {
       setMedia(null);
       setTimeout(() => {
         setMedia(src);
       }, 500);
     }
-  }, [src]);
+  }, [src, media]);
   useEffect(() => {
     const handleResize = () => {
       setShowComponent(window.innerHeight >= 500);
@@ -180,26 +183,22 @@ export default function HeroSection(props) {
                     style={{ height: '100%', width: '100%', zIndex: '999' }}
                   />
                 </Box>
-              ) : (
+              ) : media ? (
                 <Box className={classes.imageWrapper}>
                   <Image
                     width={400}
                     height={600}
-                    style={{
-                      width: '100%',
-                      height: 'auto',
-                      maxHeight: '600px',
-                      objectFit: 'contain',
-                      transition: 'transform 0.3s ease',
-                    }}
+                    objectFit="contain"
                     src={media}
                     alt={cleanAlt(title)}
                     priority
                     loading="eager"
-                    quality={100}
+                    quality={80}
                     className={classes.heroImage}
                   />
                 </Box>
+              ) : (
+                <Skeleton height="400px" radius="lg" />
               )}
             </Box>
           </Flex>

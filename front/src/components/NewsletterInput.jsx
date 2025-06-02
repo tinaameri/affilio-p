@@ -3,9 +3,11 @@ import React, { useState } from 'react';
 import { useForm } from '@mantine/form';
 import { pages } from 'public/assets/contentJson';
 import ButtonComponent from './button/Button';
+import { useInTrackSDK } from '@/hooks/useInTrackSDK';
 
 export default function NewsletterInput({ source, newsletter, mt }) {
   const [send, setSend] = useState(false);
+  const { sendEvent, updateProfile, isInitialized } = useInTrackSDK();
   const form = useForm({
     initialValues: {
       email: '',
@@ -35,16 +37,18 @@ export default function NewsletterInput({ source, newsletter, mt }) {
         affilio: true,
       },
     };
+
     try {
-      await window?.Intk('updateProfile', userDetails);
-      await window?.Intk('sendEvent', {
-        eventName: 'newsletter',
-        eventData: {
+      if (isInitialized) {
+        await updateProfile(userDetails);
+        await sendEvent('newsletter', {
           'site-position': source,
           email: values.email,
-          source: 'affilio',
-        },
-      });
+        });
+      } else {
+        console.warn('InTrack SDK not ready, skipping tracking');
+      }
+
       form.reset();
       setSend(false);
     } catch (error) {

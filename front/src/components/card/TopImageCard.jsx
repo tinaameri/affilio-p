@@ -1,6 +1,6 @@
 import React from 'react';
 import Layout from '@/components/LayoutComponent';
-import { Text, Title, Grid, Flex, Box } from '@mantine/core';
+import { Text, Title, Grid, Flex, Box, Skeleton } from '@mantine/core';
 import { Fade } from 'react-reveal';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import ButtonComponent from '../button/Button';
@@ -93,13 +93,17 @@ export default function TopImageCard(props) {
                     !step_number && three_column && 'back-mini-img flex-center'
                   }
                 >
-                  <Image
-                    src={media}
-                    height={!step_number && three_column ? '300px' : '300px'}
-                    width={500}
-                    style={{ objectFit: 'contain', width: '100%' }}
-                    alt={title}
-                  />
+                  {media ? (
+                    <Image
+                      src={media}
+                      height={!step_number && three_column ? '300px' : '300px'}
+                      width={500}
+                      fit="contain"
+                      alt={title}
+                    />
+                  ) : (
+                    <Skeleton height="300px" radius="lg" />
+                  )}
                 </Box>
               )}
             </Grid.Col>
