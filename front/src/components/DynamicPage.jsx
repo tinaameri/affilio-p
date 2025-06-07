@@ -72,7 +72,7 @@ const TopImageCardItems = dynamic(() =>
   import('@/components/card/TopImageCard').then((mod) => mod.TopImageCardItems),
 );
 const Card = dynamic(() => import('@/components/card').then((mod) => mod.Card));
-const Article = dynamic(() => import('./Article').then((mod) => mod.Article));
+const Article = dynamic(() => import('./Article'));
 export default function DynamicPage({ pageData, config, seo, posts }) {
   const data =
     pageData?.page_dynamic_sections || pageData?.page_dynamic_sections_blog;

@@ -17,6 +17,10 @@
 // });
 
 const nextConfig = {
+  compress: true,
+  experimental: {
+    optimizeCss: true,
+  },
   reactStrictMode: true,
 
   // فعال‌سازی Minify با SWC (فشرده‌سازی خودکار JS)

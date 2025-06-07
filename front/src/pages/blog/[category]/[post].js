@@ -222,7 +222,7 @@ export default function Post({ post, allPosts, config }) {
           </Flex>
         </Grid.Col>
       </Layout>
-
+      {console.log(post, 'post')}
       <article className="article-post">
         <DynamicPage
           pageData={post}
