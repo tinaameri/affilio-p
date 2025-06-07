@@ -1,13 +1,9 @@
-import { useContext, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Script from 'next/script';
 import { useRouter } from 'next/router';
 import { NextSeo } from 'next-seo';
 
 import Header from '@/components/GeneralHeader';
 import Footer from '@/components/GeneralFooter';
-import { ModalWithReducer } from '@/context/ModalProvider';
-import { displaySDKStatus } from '@/utils/sdkDebugger';
 
 // داینامیک ایمپورت کردن مدال‌ها (SSR=false) تا bundle اولیه کوچک بماند
 const RequestDemoModal = dynamic(
@@ -30,7 +26,6 @@ export default function BaseLayout({ config, children, slug }) {
     <>
       {/* ۱. NextSeo برای تنظیم عنوان و متا */}
       <NextSeo titleTemplate="%s - افیلیو" />
-
 
       {/* ۴. Header */}
       <Header
