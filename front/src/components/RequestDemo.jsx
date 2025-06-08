@@ -14,7 +14,7 @@ import {
   Textarea,
 } from '@mantine/core';
 // import PhoneInput from "react-phone-input-2";
-import 'react-phone-input-2/lib/style.css';
+//import 'react-phone-input-2/lib/style.css';
 //import { Fade } from 'react-reveal';
 // import { IconArrowLeft } from '@tabler/icons-react';
 import { IMaskInput } from 'react-imask';
