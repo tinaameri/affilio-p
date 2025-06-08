@@ -6,6 +6,11 @@ import Layout from '@/components/BaseLayout';
 import '@/styles/nprogress.css';
 import NProgress from 'nprogress';
 import Router from 'next/router';
+import { Buffer } from 'buffer';
+
+if (typeof window !== 'undefined') {
+  window.Buffer = Buffer;
+}
 export default function App(props) {
   const { Component, pageProps } = props;
   Router.events.on('routeChangeStart', () => {

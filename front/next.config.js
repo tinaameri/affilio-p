@@ -38,11 +38,18 @@ const nextConfig = {
     prependData: `@import "@/styles/_mantine.scss";`,
   },
   webpack: (config, { isServer }) => {
-    // همهٔ فایل‌های JS/TS را به عنوان "no side effects" علامت‌گذاری می‌کنیم
+    // ۱) ruleِ sideEffects شما (همان‌طور که هست)
     config.module.rules.push({
       test: /\.(jsx?|tsx?)$/,
       sideEffects: false,
     });
+
+    // ۲) اضافه کردن fallback برای buffer
+    config.resolve.fallback = {
+      ...(config.resolve.fallback || {}),
+      buffer: require.resolve('buffer/'),  // ← این خط جدید
+    };
+
     return config;
   },
   async redirects() {

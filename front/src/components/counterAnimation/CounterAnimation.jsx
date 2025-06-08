@@ -36,7 +36,6 @@ const CounterAnimation = ({ content }) => {
             mb="xl"
             className={classes.counterItem}
             sx={{
-              aspectRatio: '3/2',
               width: '100%',
             }}
           >

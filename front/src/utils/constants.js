@@ -16,21 +16,21 @@ export const HERO_BACKGROUNDS = {
   blue: 'radial-gradient(51.57% 51.71% at 50% 48.57%, #1B3D76 0%, #11264B 100%);',
 };
 export const CARD_BACKGROUNDS = {
-  blueRightBgBlueBlur: `url(${IMAGES}/bg/bg-blur-right-white.svg) left no-repeat,#F2F6FE`,
+  blueRightBgBlueBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left no-repeat,#F2F6FE`,
   blueLeftBlur: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
-  blueRightBlur: `url(${IMAGES}/bg/bg-blur-right-white.svg) left no-repeat,#FFF`,
+  blueRightBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left no-repeat,#FFF`,
   blueRightBottomBlur: `url(${IMAGES}/bg/blueRightBottomBlur.svg)  bottom left/contain no-repeat,#FFF`,
   orangeLeftBlur: `url(${IMAGES}/bg/orangeLeftBlur.svg)  right/contain no-repeat,#FFF`,
 };
 export const VERTICAL_CARD_BACKGROUNDS = {
   dark: 'url("/assets/images/top-right-blue.png") no-repeat left top,url("/assets/images/bottom-left-blue.png") no-repeat right bottom,radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',
   blur: `url(${IMAGES}/bg/bg-blur-card.svg) top/cover no-repeat,#F2F6FE`,
-  blurWhiteBg: `url("/assets/images/bg/bg-blur-caroucel-min.png") 0px 11px/100% no-repeat`,
+  blurWhiteBg: `url("/assets/images/bg/bg-blur-caroucel-min.webp") 0px 11px/100% no-repeat`,
 };
 export const BACKGROUNDS = {
   darkCircle:
     'url("/assets/images/top-right-blue.png") no-repeat left top,url("/assets/images/bottom-left-blue.png") no-repeat right bottom,radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',
-  blur: `url("/assets/images/bg/bg-blur-caroucel-min.png") left/cover no-repeat`,
+  blur: `url("/assets/images/bg/bg-blur-caroucel-min.webp") left/cover no-repeat`,
 };
 export const COLOR = {
   green: '#F4FBEC',

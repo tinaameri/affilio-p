@@ -102,12 +102,12 @@ export const pages = {
   header_blog: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 
   no-repeat`,
   blur_left: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat`,
-  blog_section_bg: `url('${IMAGES}/bg/bg-blur-right-white.svg') left no-repeat`,
+  blog_section_bg: `url('${IMAGES}/bg/bg-blur-right-white.webp') left no-repeat`,
   counter_bg: `radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)`,
   blue_gradient_bg:
     'radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',
   bg_caroucel_image:
-    'url("/assets/images/bg/bg-blur-caroucel-min.png") left/cover no-repeat',
+    'url("/assets/images/bg/bg-blur-caroucel-min.webp") left/cover no-repeat',
   bg_card: '/assets/images/bg/bg-blur-card.svg',
   bg_form: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
   bg_contactUs: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 

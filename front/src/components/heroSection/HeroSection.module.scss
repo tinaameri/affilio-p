@@ -74,6 +74,13 @@
         justify-content: center;
         min-height: 400px;
 
+        .title {
+            min-height: 110px;
+        }
+
+        .subtitle {
+            min-height: 136px;
+        }
         @media (max-width: 64em) {
             align-items: center;
             justify-content: center;

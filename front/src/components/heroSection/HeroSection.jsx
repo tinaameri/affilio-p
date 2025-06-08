@@ -109,14 +109,17 @@ export default function HeroSection(props) {
                   <Markdown text={topTitle} />
                 </Text>
               )}
-              <Title
-                order={1}
-                className={classes.animateSlideUp}
-                style={{ animationDelay: '0.2s' }}
-                color={color ?? 'primary.4'}
-              >
-                <Markdown text={title} />
-              </Title>
+              <Box className={classes.title}>
+                <Title
+                  order={1}
+                  className={classes.animateSlideUp}
+                  style={{ animationDelay: '0.2s' }}
+                  color={color ?? 'primary.4'}
+                >
+                  <Markdown text={title} />
+                </Title>
+              </Box>
+
               {top_subtitle && (
                 <Text
                   className={classes.animateSlideUp}
@@ -130,20 +133,23 @@ export default function HeroSection(props) {
                   {top_subtitle}
                 </Text>
               )}
-              {subtitle && (
-                <Text
-                  className={classes.animateSlideUp}
-                  style={{ animationDelay: '0.4s' }}
-                  w={{ base: '100%', sm: '90%' }}
-                  my={smallerXsScreen ? 'xs' : 'xl'}
-                  color={color}
-                  fz={largerSmallScreen ? 'lg' : 'md'}
-                  fw="400"
-                  lh="1.7"
-                >
-                  <Markdown text={subtitle} />
-                </Text>
-              )}
+              <Box className={classes.subtitle}>
+                {subtitle && (
+                  <Text
+                    className={classes.animateSlideUp}
+                    style={{ animationDelay: '0.4s' }}
+                    w={{ base: '100%', sm: '90%' }}
+                    my={smallerXsScreen ? 'xs' : 'xl'}
+                    color={color}
+                    fz={largerSmallScreen ? 'lg' : 'md'}
+                    fw="400"
+                    lh="1.7"
+                  >
+                    <Markdown text={subtitle} />
+                  </Text>
+                )}
+              </Box>
+
               {button && (
                 <Flex
                   className={`${classes.button} ${classes.animateSlideUp}`}
