@@ -1,5 +1,4 @@
 import { Title, Grid, Text } from '@mantine/core';
-import { Fade } from 'react-reveal';
 
 export default function Heading({
   title,
@@ -17,29 +16,27 @@ export default function Heading({
           mb={!description ? '50px' : '10px'}
           className={className}
         >
-          <Fade top distance="15%" duration={1000}>
-            <Grid>
-              <Grid.Col
-                xs={12}
-                sm={12}
-                md={12}
-                lg={12}
-                xl={12}
-                m="auto"
-                align="center"
+          <Grid>
+            <Grid.Col
+              xs={12}
+              sm={12}
+              md={12}
+              lg={12}
+              xl={12}
+              m="auto"
+              align="center"
+            >
+              <Title
+                h="60px"
+                order={2}
+                ta="center"
+                color={heading_color ?? 'primary.4'}
+                className="icon-bottom"
               >
-                <Title
-                  h="60px"
-                  order={2}
-                  ta="center"
-                  color={heading_color ?? 'primary.4'}
-                  className="icon-bottom"
-                >
-                  {title}
-                </Title>
-              </Grid.Col>
-            </Grid>
-          </Fade>
+                {title}
+              </Title>
+            </Grid.Col>
+          </Grid>
         </Grid.Col>
       )}
       {description && (

@@ -149,27 +149,27 @@ export default function HeroSection(props) {
                   </Text>
                 )}
               </Box>
-
-              {button && (
-                <Flex
-                  className={`${classes.button} ${classes.animateSlideUp}`}
-                  style={{ animationDelay: '0.5s' }}
-                  gap="md"
-                  wrap="wrap"
-                  mt="xl"
-                >
-                  {button?.map((btn, index) => (
-                    <Box key={index}>
-                      <ButtonComponent
-                        type={btn?.type}
-                        href={btn?.link}
-                        title={btn?.title}
-                        targetBlank={btn?.newPage}
-                      />
-                    </Box>
-                  ))}
-                </Flex>
-              )}
+              <Box className={classes.button}>
+                {button && (
+                  <Flex
+                    className={`${classes.animateSlideUp}`}
+                    style={{ animationDelay: '0.5s' }}
+                    gap="md"
+                    wrap="wrap"
+                  >
+                    {button?.map((btn, index) => (
+                      <Box key={index}>
+                        <ButtonComponent
+                          type={btn?.type}
+                          href={btn?.link}
+                          title={btn?.title}
+                          targetBlank={btn?.newPage}
+                        />
+                      </Box>
+                    ))}
+                  </Flex>
+                )}
+              </Box>
             </Box>
 
             <Box

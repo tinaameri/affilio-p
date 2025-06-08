@@ -11,7 +11,6 @@ import Layout from '@/components/LayoutComponent';
 // import { useContext } from 'react';
 // import { ModalWithReducer } from '@/context/ModalProvider';
 import { useMediaQuery } from '@mantine/hooks';
-import { Zoom } from 'react-reveal';
 //import Image from 'next/image';
 
 import Heading from '@/components/Heading';
@@ -74,49 +73,47 @@ export default function CardBnanner({
       <Layout pb="xl" bgLayout="#FDFDFD" fluid="fluid">
         <Heading title={heading_title} description={heading_description} />
       </Layout>
-      <Zoom>
-        <Layout
-          className={`${classes.box}`}
-          bgColor={largerMidScreen && bgBanner}
-          my={largerMidScreen && '53px'}
-          py="xl"
-        >
-          <Grid.Col xs={12} sm={12} md={8} lg={6} xl={6} m="auto">
-            <Flex
-              align="center"
-              pos="relative"
-              px={largerMidScreen && 'md'}
-              mih={largerMidScreen ? `${image_height}px` : '300px'}
-              w="100%"
-            >
-              <Image
-                //layout='fill'
-                fit="contain"
-                width="100%"
-                height="100%"
-                src={image}
-                alt={title}
-              />
-            </Flex>
-          </Grid.Col>
-          <Grid.Col
-            xs={12}
-            sm={12}
-            md={12}
-            lg={6}
-            m="auto"
-            pb={largerMidScreen ? '0' : '100px'}
+      <Layout
+        className={`${classes.box}`}
+        bgColor={largerMidScreen && bgBanner}
+        my={largerMidScreen && '53px'}
+        py="xl"
+      >
+        <Grid.Col xs={12} sm={12} md={8} lg={6} xl={6} m="auto">
+          <Flex
+            align="center"
+            pos="relative"
             px={largerMidScreen && 'md'}
+            mih={largerMidScreen ? `${image_height}px` : '300px'}
+            w="100%"
           >
-            <Title order={4} color={color} fw="900" align="left">
-              {title}
-            </Title>
-            <Text color={color} align="left" mt="xl">
-              <Markdown text={description} />
-            </Text>
-          </Grid.Col>
-        </Layout>
-      </Zoom>
+            <Image
+              //layout='fill'
+              fit="contain"
+              width="100%"
+              height="100%"
+              src={image}
+              alt={title}
+            />
+          </Flex>
+        </Grid.Col>
+        <Grid.Col
+          xs={12}
+          sm={12}
+          md={12}
+          lg={6}
+          m="auto"
+          pb={largerMidScreen ? '0' : '100px'}
+          px={largerMidScreen && 'md'}
+        >
+          <Title order={4} color={color} fw="900" align="left">
+            {title}
+          </Title>
+          <Text color={color} align="left" mt="xl">
+            <Markdown text={description} />
+          </Text>
+        </Grid.Col>
+      </Layout>
     </Box>
   );
 }

@@ -286,4 +286,3 @@ export default function BaseLayout({ config, children, slug }) {
     </>
   );
 }
-

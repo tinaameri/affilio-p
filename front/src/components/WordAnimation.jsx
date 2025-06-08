@@ -1,6 +1,5 @@
 import { Text } from '@mantine/core';
 import { useState, useEffect } from 'react';
-import Fade from 'react-reveal/Fade';
 
 export default function WordAnimation({ content }) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -16,9 +15,7 @@ export default function WordAnimation({ content }) {
 
   return (
     <Text component="strong" fw="400" fz="28px">
-      <Fade top key={currentWordIndex}>
-        {content[currentWordIndex]?.title}
-      </Fade>
+      {content[currentWordIndex]?.title}
     </Text>
   );
 }

@@ -3,7 +3,6 @@ import { useMediaQuery } from '@mantine/hooks';
 // import { IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-react';
 import Layout from '@/components/LayoutComponent';
 import Heading from '@/components/Heading';
-import { Fade } from 'react-reveal';
 // import { content } from 'public/assets/contentJson';
 // import RequestDemo from '@/components/RequestDemo';
 import Social from '@/components/Social';
@@ -39,55 +38,53 @@ export default function ContactInfo({ content }) {
           pt={smallerLgScreen ? '0' : '90px'}
           //mt={smallerLgScreen && '-38%'}
         >
-          <Fade right>
-            <>
-              <Text c="primary.4" component="p" fw="900" fz="lg" mt="xl">
-                {content?.info_description}
-              </Text>
-              <Box my="40px" c="primary.4">
-                {content?.info?.map((item, index) => (
-                  <>
-                    {/* {item?.map((info, index) => (
+          <>
+            <Text c="primary.4" component="p" fw="900" fz="lg" mt="xl">
+              {content?.info_description}
+            </Text>
+            <Box my="40px" c="primary.4">
+              {content?.info?.map((item, index) => (
+                <>
+                  {/* {item?.map((info, index) => (
                       console.log(info, 'info')
                     ))} */}
-                    <Box key={index}>
-                      {/* <Title order={4} color="primary.0">
+                  <Box key={index}>
+                    {/* <Title order={4} color="primary.0">
                       {item?.title}
                     </Title> */}
 
-                      <Box>
-                        <Flex align="start" key={index} mt="xs">
-                          <Text mr="8px" fw="700" fz="md" c="primary.4">
-                            {item?.title}:
-                          </Text>
-                          {/* <Link passHref prefetch={false} > */}
-                          <Text
-                            component="a"
-                            fw="400"
-                            fz="md"
-                            target="_blank"
-                            title={item?.info}
-                            href={item?.link}
-                            c="primary.4"
-                          >
-                            {item?.info}
-                          </Text>
-                          {/* </Link> */}
-                        </Flex>
-                      </Box>
+                    <Box>
+                      <Flex align="start" key={index} mt="xs">
+                        <Text mr="8px" fw="700" fz="md" c="primary.4">
+                          {item?.title}:
+                        </Text>
+                        {/* <Link passHref prefetch={false} > */}
+                        <Text
+                          component="a"
+                          fw="400"
+                          fz="md"
+                          target="_blank"
+                          title={item?.info}
+                          href={item?.link}
+                          c="primary.4"
+                        >
+                          {item?.info}
+                        </Text>
+                        {/* </Link> */}
+                      </Flex>
                     </Box>
-                  </>
-                ))}
-              </Box>
-              <Text component="strong" c="primary.4" fz="lg" fw="900">
-                {content?.social_title}
-              </Text>
-              <Text component="p" c="primary.4" fw="400" mt="xs" mb="xs">
-                {content?.social_description}
-              </Text>
-              <Social social={content?.social_media} position="page" />
-            </>
-          </Fade>
+                  </Box>
+                </>
+              ))}
+            </Box>
+            <Text component="strong" c="primary.4" fz="lg" fw="900">
+              {content?.social_title}
+            </Text>
+            <Text component="p" c="primary.4" fw="400" mt="xs" mb="xs">
+              {content?.social_description}
+            </Text>
+            <Social social={content?.social_media} position="page" />
+          </>
         </Grid.Col>
         <Grid.Col
           xs={12}
@@ -99,29 +96,27 @@ export default function ContactInfo({ content }) {
           ta="center"
           order={smallerLgScreen && 1}
         >
-          <Fade left>
-            {content?.lottie_image_animation === true ? (
-              <DotLottiePlayer
-                autoplay
-                loop
-                mode="normal"
+          {content?.lottie_image_animation === true ? (
+            <DotLottiePlayer
+              autoplay
+              loop
+              mode="normal"
+              src={`${IMAGES_BASE_UR}${content?.image?.data?.attributes?.url}`}
+              style={{ height: '100%', width: '100%', zIndex: '999' }}
+            />
+          ) : (
+            <figure
+            //className={classes.image}
+            >
+              <img
                 src={`${IMAGES_BASE_UR}${content?.image?.data?.attributes?.url}`}
-                style={{ height: '100%', width: '100%', zIndex: '999' }}
+                width="auto"
+                height="auto"
+                loading="lazy"
+                alt="contact-us"
               />
-            ) : (
-              <figure
-              //className={classes.image}
-              >
-                <img
-                  src={`${IMAGES_BASE_UR}${content?.image?.data?.attributes?.url}`}
-                  width="auto"
-                  height="auto"
-                  loading="lazy"
-                  alt="contact-us"
-                />
-              </figure>
-            )}
-          </Fade>
+            </figure>
+          )}
         </Grid.Col>
       </Layout>
       {/* <RequestDemo source='contact-us' py='40px' /> */}

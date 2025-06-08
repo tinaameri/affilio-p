@@ -1,7 +1,6 @@
 import React from 'react';
 import Layout from '@/components/LayoutComponent';
 import { Text, Title, Grid, Flex, Box, Skeleton } from '@mantine/core';
-import { Fade } from 'react-reveal';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import ButtonComponent from '../button/Button';
 import Heading from '../Heading';
@@ -49,117 +48,115 @@ export default function TopImageCard(props) {
         mx="auto"
         className={step_number && classes.step}
       >
-        <Fade top distance="10%" duration={1000}>
-          {/* <span className={classes.dashed}></span> */}
+        {/* <span className={classes.dashed}></span> */}
 
-          <Grid>
-            <Grid.Col
-              xs={12}
-              sm={12}
-              md={12}
-              lg={12}
-              xl={12}
-              m="auto"
-              align="center"
-            >
-              {media && lottie ? (
-                <>
-                  <Box pos="relative" h="195px" w="100%">
-                    <DotLottiePlayer
-                      autoplay
-                      loop
-                      mode="normal"
-                      src={media}
-                      style={{ height: '100%', width: '100%', zIndex: '999' }}
-                    />
-                  </Box>
-                </>
-              ) : (
-                // <figure
-                //   className={
-                //     !step_number && three_column && 'back-mini-img flex-center'
-                //   }
-                // >
-                //   <img
-                //     src={media}
-                //     loading="lazy"
-                //     alt={title}
-                //     height={!step_number && three_column ? '32px' : 'auto'}
-                //     width="100%"
-                //   />
-                // </figure>
-                <Box
-                  className={
-                    !step_number && three_column && 'back-mini-img flex-center'
-                  }
-                >
-                  {media ? (
-                    <Image
-                      src={media}
-                      height={!step_number && three_column ? '300px' : '300px'}
-                      width={500}
-                      fit="contain"
-                      alt={title}
-                    />
-                  ) : (
-                    <Skeleton height="300px" radius="lg" />
-                  )}
+        <Grid>
+          <Grid.Col
+            xs={12}
+            sm={12}
+            md={12}
+            lg={12}
+            xl={12}
+            m="auto"
+            align="center"
+          >
+            {media && lottie ? (
+              <>
+                <Box pos="relative" h="195px" w="100%">
+                  <DotLottiePlayer
+                    autoplay
+                    loop
+                    mode="normal"
+                    src={media}
+                    style={{ height: '100%', width: '100%', zIndex: '999' }}
+                  />
                 </Box>
-              )}
-            </Grid.Col>
+              </>
+            ) : (
+              // <figure
+              //   className={
+              //     !step_number && three_column && 'back-mini-img flex-center'
+              //   }
+              // >
+              //   <img
+              //     src={media}
+              //     loading="lazy"
+              //     alt={title}
+              //     height={!step_number && three_column ? '32px' : 'auto'}
+              //     width="100%"
+              //   />
+              // </figure>
+              <Box
+                className={
+                  !step_number && three_column && 'back-mini-img flex-center'
+                }
+              >
+                {media ? (
+                  <Image
+                    src={media}
+                    height={!step_number && three_column ? '300px' : '300px'}
+                    width={500}
+                    fit="contain"
+                    alt={title}
+                  />
+                ) : (
+                  <Skeleton height="300px" radius="lg" />
+                )}
+              </Box>
+            )}
+          </Grid.Col>
 
-            <Grid.Col
-              xs={12}
-              sm={12}
-              md={12}
-              lg={12}
-              xl={12}
-              align={textAlign}
-              mt="lg"
-            >
-              {/* <Title order={4} color='primary.4' mb='sm'>
+          <Grid.Col
+            xs={12}
+            sm={12}
+            md={12}
+            lg={12}
+            xl={12}
+            align={textAlign}
+            mt="lg"
+          >
+            {/* <Title order={4} color='primary.4' mb='sm'>
                                 {header}
 
                             </Title>     */}
 
-              <Title order={3} color={text_color}>
-                {step_number && (
-                  <Text component="span" color="primary.0" pr="2px">
-                    {step_number}
-                  </Text>
-                )}
-
-                {title}
-              </Title>
-              <Text
-                component="p"
-                color={description_color}
-                mih="120px"
-                mah="170px"
-                mt="xl"
-              >
-                {/* {textSplitter({ text: description, style: { pt: "xl" } })} */}
-                {description}
-              </Text>
-              {Object.keys(button).length !== 0 && (
-                <Flex mt="40px" className="flex-wrap">
-                  {button?.map((button, index) => (
-                    <Box mt="sm" key={index}>
-                      <ButtonComponent
-                        mr="xs"
-                        key={index}
-                        type={button?.type}
-                        href={button?.link}
-                        title={button?.title}
-                        targetBlank={button?.newPage}
-                      />
-                    </Box>
-                  ))}
-                </Flex>
+            <Title order={3} color={text_color}>
+              {step_number && (
+                <Text component="span" color="primary.0" pr="2px">
+                  {step_number}
+                </Text>
               )}
-            </Grid.Col>
-          </Grid>
-        </Fade>
+
+              {title}
+            </Title>
+            <Text
+              component="p"
+              color={description_color}
+              mih="120px"
+              mah="170px"
+              mt="xl"
+            >
+              {/* {textSplitter({ text: description, style: { pt: "xl" } })} */}
+              {description}
+            </Text>
+            {Object.keys(button).length !== 0 && (
+              <Flex mt="40px" className="flex-wrap">
+                {button?.map((button, index) => (
+                  <Box mt="sm" key={index}>
+                    <ButtonComponent
+                      mr="xs"
+                      key={index}
+                      type={button?.type}
+                      href={button?.link}
+                      title={button?.title}
+                      targetBlank={button?.newPage}
+                    />
+                  </Box>
+                ))}
+              </Flex>
+            )}
+          </Grid.Col>
+        </Grid>
       </Grid.Col>
     </>
   );

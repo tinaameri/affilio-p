@@ -1,7 +1,6 @@
 import { List, Flex, Loader, Box } from '@mantine/core';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Bounce } from 'react-reveal';
 import { content } from '/public/assets/contentJson';
 
 export default function Categories({
@@ -20,23 +19,22 @@ export default function Categories({
   };
   return (
     categories && (
-      <Bounce>
-        <Box display={categoriesTab}>
-          <Flex align="center" justify="center" direction="column">
-            <List
-              listStyleType="none"
-              display="flex"
-              sx={{
-                flexWrap: 'wrap',
-                minHeight: '110px',
-                justifyContent: 'flex-start',
-                alignItems: 'center',
-              }}
-            >
-              <List.Item mx="2px" mt="10px!important">
-                <Link href={`/blog/`} passHref>
-                  <a aria-label={allPosts?.title}>
-                    {/* <Button
+      <Box display={categoriesTab}>
+        <Flex align="center" justify="center" direction="column">
+          <List
+            listStyleType="none"
+            display="flex"
+            sx={{
+              flexWrap: 'wrap',
+              minHeight: '110px',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+            }}
+          >
+            <List.Item mx="2px" mt="10px!important">
+              <Link href={`/blog/`} passHref>
+                <a aria-label={allPosts?.title}>
+                  {/* <Button
                       className="text-medium"
                       bg={!currentCategory && 'secondary.0'}
                       // onClick={() => toggleLoaderAllCategory()}
@@ -48,57 +46,56 @@ export default function Categories({
                     >
                       {allPosts.title}
                     </Button> */}
+                  <button
+                    className={`${
+                      currentCategory
+                        ? 'simple-button-outline'
+                        : 'simple-button-secondary'
+                    } simple-button`}
+                  >
+                    {allPosts?.title}
+                  </button>
+                </a>
+              </Link>
+            </List.Item>
+
+            {categories?.map((category) => {
+              if (!uniqueCategories.has(category?.attributes?.slug)) {
+                uniqueCategories.add(category?.attributes?.slug);
+                return (
+                  <List.Item
+                    key={category?.attributes?.slug}
+                    mx="2px"
+                    mt="10px!important"
+                  >
                     <button
+                      // loading={loadingStates[index]}
+                      // onClick={() => toggleLoader(index)}
+                      onClick={() => toggleLoading()}
                       className={`${
-                        currentCategory
-                          ? 'simple-button-outline'
-                          : 'simple-button-secondary'
+                        currentCategory === category?.attributes?.slug
+                          ? 'simple-button-secondary'
+                          : 'simple-button-outline'
                       } simple-button`}
                     >
-                      {allPosts?.title}
-                    </button>
-                  </a>
-                </Link>
-              </List.Item>
-
-              {categories?.map((category) => {
-                if (!uniqueCategories.has(category?.attributes?.slug)) {
-                  uniqueCategories.add(category?.attributes?.slug);
-                  return (
-                    <List.Item
-                      key={category?.attributes?.slug}
-                      mx="2px"
-                      mt="10px!important"
-                    >
-                      <button
-                        // loading={loadingStates[index]}
-                        // onClick={() => toggleLoader(index)}
-                        onClick={() => toggleLoading()}
-                        className={`${
-                          currentCategory === category?.attributes?.slug
-                            ? 'simple-button-secondary'
-                            : 'simple-button-outline'
-                        } simple-button`}
+                      <Link
+                        href={`/blog/category/${category?.attributes?.slug}/page/1`}
+                        passHref
                       >
-                        <Link
-                          href={`/blog/category/${category?.attributes?.slug}/page/1`}
-                          passHref
-                        >
-                          <a aria-label={category?.attributes?.title}>
-                            {category?.attributes?.title}
-                          </a>
-                        </Link>
-                      </button>
-                    </List.Item>
-                  );
-                }
-                return null;
-              })}
-            </List>
-            <Box h="20px">{categoryLoader && <Loader mr="sm" size="xs" />}</Box>
-          </Flex>
-        </Box>
-      </Bounce>
+                        <a aria-label={category?.attributes?.title}>
+                          {category?.attributes?.title}
+                        </a>
+                      </Link>
+                    </button>
+                  </List.Item>
+                );
+              }
+              return null;
+            })}
+          </List>
+          <Box h="20px">{categoryLoader && <Loader mr="sm" size="xs" />}</Box>
+        </Flex>
+      </Box>
     )
   );
 }

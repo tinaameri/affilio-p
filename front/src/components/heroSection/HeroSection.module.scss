@@ -75,23 +75,35 @@
         min-height: 400px;
 
         .title {
-            min-height: 110px;
+            min-height: 128px;
+            width: 470px;
         }
 
         .subtitle {
             min-height: 136px;
+            width: 470px;
         }
+
         @media (max-width: 64em) {
             align-items: center;
             justify-content: center;
-            margin-bottom: 30px;
+            //margin-bottom: 30px;
 
             * {
                 text-align: center;
             }
 
+            .title,
+            .subtitle {
+                width: 100%;
+            }
+
             .button {
                 flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 120px !important;
+                width: 100%;
             }
         }
     }
@@ -141,12 +153,17 @@
 .button {
     position: relative;
     z-index: 2;
+    height: 50px !important;
+
 }
 
 .animateSlideUp {
     opacity: 0;
+    width: 100%;
     transform: translateY(30px);
     animation: slideUp 0.6s ease forwards;
+    justify-content: center;
+    align-items: center;
 
 }
 
