@@ -5,7 +5,7 @@ import React from 'react';
 import ButtonComponent from './button/Button';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export default function ContactUs({
   bg,
@@ -51,7 +51,7 @@ export default function ContactUs({
               alt="contact-us"
               fit="contain"
             /> */}
-          <DotLottiePlayer
+          <DotLottieReact
             autoplay
             loop
             mode="normal"

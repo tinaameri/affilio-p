@@ -140,7 +140,7 @@ export default function Banner({
                   <Box pos="relative" h={imgHeight ?? '538px'} w="100%">
                     <Image
                       layout="fill"
-                      objectFit="contain"
+                      style={{ objectFit: 'contain' }}
                       src={image}
                       alt={title}
                     />

@@ -44,25 +44,24 @@ export default function TopFooter({ links, trust, logo, newsletter, article }) {
                         //onClick={() => handleRouteClick(subItem?.value)}
                       >
                         {subItem?.link && subItem?.type !== 'disable' && (
-                          <Link prefetch={false} href={subItem?.link}>
-                            <a
-                              target={subItem.newPage ? '_blank' : '_self'}
-                              // onClick={(e) => handleDeactive(e, subItem?.type)}
+                          <Link
+                            prefetch={false}
+                            href={subItem?.link}
+                            target={subItem.newPage ? '_blank' : '_self'}
+                          >
+                            <Text
+                              component="span"
+                              color="gray.2"
+                              fz="md"
+                              fw="800"
+                              sx={(theme) => ({
+                                '&:hover': {
+                                  color: theme.colors.secondary[0],
+                                },
+                              })}
                             >
-                              <Text
-                                component="span"
-                                color="gray.2"
-                                fz="md"
-                                fw="800"
-                                sx={(theme) => ({
-                                  '&:hover': {
-                                    color: theme.colors.secondary[0],
-                                  },
-                                })}
-                              >
-                                {subItem?.title}
-                              </Text>
-                            </a>
+                              {subItem?.title}
+                            </Text>
                           </Link>
                         )}
                         {(subItem?.link === null ||

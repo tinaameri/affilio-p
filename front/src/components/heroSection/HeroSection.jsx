@@ -11,7 +11,7 @@ import {
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 //import Image from 'next/image';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import Markdown from '@/components/Markdown';
 import ButtonComponent from '@/components/button/Button';
 //import { ModalWithReducer } from '@/context/ModalProvider';
@@ -181,10 +181,9 @@ export default function HeroSection(props) {
                 <Skeleton height="400px" radius="lg" />
               ) : media && lottie === true ? (
                 <Box h={smallerLgScreen ? '400px' : '506px'}>
-                  <DotLottiePlayer
+                  <DotLottieReact
                     autoplay
                     loop
-                    mode="normal"
                     src={media}
                     style={{ height: '100%', width: '100%', zIndex: '999' }}
                   />
@@ -194,7 +193,7 @@ export default function HeroSection(props) {
                   <Image
                     width={400}
                     height={600}
-                    objectFit="contain"
+                    style={{ objectFit: 'contain' }}
                     src={media}
                     alt={cleanAlt(title)}
                     priority

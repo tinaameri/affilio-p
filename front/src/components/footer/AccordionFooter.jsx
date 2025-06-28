@@ -82,22 +82,22 @@ export default function AccordionFooter({
                     onClick={() => handleClose(subItem?.value)}
                   >
                     {subItem?.link ? (
-                      <Link prefetch={false} href={subItem?.link}>
-                        <a
-                          target={subItem?.newPage ? '_blank' : '_self'}
-                          aria-label={subItem?.title}
+                      <Link
+                        prefetch={false}
+                        href={subItem?.link}
+                        target={subItem?.newPage ? '_blank' : '_self'}
+                        aria-label={subItem?.title}
+                      >
+                        <Text
+                          component="span"
+                          sx={(theme) => ({
+                            '&:hover': {
+                              color: theme.colors.secondary[1],
+                            },
+                          })}
                         >
-                          <Text
-                            component="span"
-                            sx={(theme) => ({
-                              '&:hover': {
-                                color: theme.colors.secondary[1],
-                              },
-                            })}
-                          >
-                            {subItem?.title}
-                          </Text>
-                        </a>
+                          {subItem?.title}
+                        </Text>
                       </Link>
                     ) : (
                       <Text

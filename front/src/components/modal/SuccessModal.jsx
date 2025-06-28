@@ -1,7 +1,7 @@
 import { Container, Title, Text, Box, Modal } from '@mantine/core';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import { useContext } from 'react';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { pages } from 'public/assets/contentJson';
 import { textSplitter } from '@/utils/helpers';
 import ButtonComponent from '../button/Button';
@@ -22,13 +22,13 @@ export default function SuccessModal() {
     >
       <Container size="md" pb="xl">
         <Box align="center">
-          <DotLottiePlayer
+          <DotLottieReact
             autoplay
             loop
             mode="normal"
             src="/assets/animations/Submission Complete.lottie"
             style={{ height: '200px', width: '200px', zIndex: '999' }}
-          ></DotLottiePlayer>
+          ></DotLottieReact>
           <Title order={3} color="success.1">
             {submission?.header}
           </Title>

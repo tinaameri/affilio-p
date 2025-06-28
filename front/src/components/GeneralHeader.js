@@ -365,7 +365,7 @@ export default function GeneralHeader({
                       <Accordion.Control>{menuItem.title}</Accordion.Control>
                       {menuItem?.sub_links?.map((subItem, idx) => (
                         <Accordion.Panel key={idx} px="md">
-                          <Link prefetch={false} href={subItem.link} passHref>
+                          <Link prefetch={false} href={subItem.link}>
                             <Group
                               noWrap
                               align="flex-start"
@@ -406,15 +406,11 @@ export default function GeneralHeader({
                     <Link
                       prefetch={false}
                       href={menuItem?.link || '#'}
-                      passHref
+                      aria-label={menuItem?.title}
+                      className="link-section"
+                      style={{ justifyContent: 'flex-start' }}
                     >
-                      <a
-                        aria-label={menuItem?.title}
-                        className="link-section"
-                        style={{ justifyContent: 'flex-start' }}
-                      >
-                        {menuItem.title}
-                      </a>
+                      {menuItem.title}
                     </Link>
                   </Box>
                 )}

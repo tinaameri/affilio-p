@@ -122,23 +122,26 @@ export function SubMenu({ item, onClick }) {
     <>
       {item?.subMenu?.map((subItem, idx) => (
         <UnstyledButton className={classes.subLink} key={idx} onClick={onClick}>
-          <Link prefetch={false} href={subItem?.link}>
-            <a className={classes.subLinkTitle} aria-label={item?.title}>
-              <Image
-                src={subItem?.icon}
-                alt={subItem?.title}
-                width={80}
-                height={80}
-              />
+          <Link
+            prefetch={false}
+            href={subItem?.link}
+            className={classes.subLinkTitle}
+            aria-label={item?.title}
+          >
+            <Image
+              src={subItem?.icon}
+              alt={subItem?.title}
+              width={80}
+              height={80}
+            />
 
-              <Text component="span" fz="sm" fw="700" ml="sm" color="primary.1">
-                {subItem?.title}
-              </Text>
+            <Text component="span" fz="sm" fw="700" ml="sm" color="primary.1">
+              {subItem?.title}
+            </Text>
 
-              {/* <Text component='p' color={theme.colors.dark[5]} lineClamp={2} className='text-body3r'>
+            {/* <Text component='p' color={theme.colors.dark[5]} lineClamp={2} className='text-body3r'>
                                         {subItem.description}
                                     </Text> */}
-            </a>
           </Link>
         </UnstyledButton>
       ))}
@@ -166,9 +169,11 @@ export function CardSubMenu({ item, onClick }) {
           onClick={onClick}
           className={classes.cardItem}
         >
-          <Link href={subItem?.link}>
-            <a className="card-link-section" aria-label={subItem?.title}></a>
-          </Link>
+          <Link
+            href={subItem?.link}
+            className="card-link-section"
+            aria-label={subItem?.title}
+          ></Link>
           <Box mb="md">
             <Image
               src={subItem?.icon}
@@ -397,14 +402,14 @@ export default function NavbarItem({ services, company, home }) {
       className={`${classes.link} menu-link ${activeHome === true && 'active'}`}
       onClick={() => handleCloseHome(true)}
     >
-      <Link prefetch={false} href={link} passHref>
-        <a
-          className="link-section"
-          aria-label={title}
-          style={{ justifyContent: 'flex-start' }}
-        >
-          {title}
-        </a>
+      <Link
+        prefetch={false}
+        href={link}
+        className="link-section"
+        aria-label={title}
+        style={{ justifyContent: 'flex-start' }}
+      >
+        {title}
       </Link>
     </Box>
   );
@@ -422,14 +427,14 @@ export default function NavbarItem({ services, company, home }) {
               onClick={() => handleClose(subIndex)}
               key={subIndex}
             >
-              <Link prefetch={false} href={menu.link} passHref>
-                <a
-                  className="link-section"
-                  aria-label={menu?.title}
-                  style={{ justifyContent: 'flex-start' }}
-                >
-                  {menu.title}
-                </a>
+              <Link
+                prefetch={false}
+                href={menu.link}
+                className="link-section"
+                aria-label={menu?.title}
+                style={{ justifyContent: 'flex-start' }}
+              >
+                {menu.title}
               </Link>
             </Box>
           )),

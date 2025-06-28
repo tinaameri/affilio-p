@@ -110,7 +110,7 @@ export default function TabsTopImg({ imgHeight }) {
                   >
                     <Image
                       layout="fill"
-                      objectFit="contain"
+                      style={{ objectFit: 'contain' }}
                       src={item?.img}
                       alt=""
                     />

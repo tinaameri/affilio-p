@@ -52,39 +52,37 @@ const Pagination = ({ currentPage, totalPages }) => {
   return (
     <ul className={classes.pagination}>
       <li className={classes.paginationButton}>
-        <Link href={`/blog/page/${parseInt(currentPage) - 1}`} passHref>
-          <a
-            className={cx(classes.link, {
-              [classes.disabled]: currentPage == 1,
-            })}
-          >
-            <IconChevronLeft />
-          </a>
+        <Link
+          href={`/blog/page/${parseInt(currentPage) - 1}`}
+          className={cx(classes.link, {
+            [classes.disabled]: currentPage == 1,
+          })}
+        >
+          <IconChevronLeft />
         </Link>
       </li>
 
       {pagesToShow.map((page) => (
         <li key={page} className={classes.paginationButton}>
-          <Link key={page} href={`/blog/page/${page}`} passHref>
-            <a
-              className={cx(classes.link, {
-                [classes.active]: page == currentPage,
-              })}
-            >
-              {page}
-            </a>
+          <Link
+            key={page}
+            href={`/blog/page/${page}`}
+            className={cx(classes.link, {
+              [classes.active]: page == currentPage,
+            })}
+          >
+            {page}
           </Link>
         </li>
       ))}
       <li className={classes.paginationButton}>
-        <Link href={`/blog/page/${parseInt(currentPage) + 1}`} passHref>
-          <a
-            className={cx(classes.link, {
-              [classes.disabled]: currentPage == totalPages,
-            })}
-          >
-            <IconChevronRight />
-          </a>
+        <Link
+          href={`/blog/page/${parseInt(currentPage) + 1}`}
+          className={cx(classes.link, {
+            [classes.disabled]: currentPage == totalPages,
+          })}
+        >
+          <IconChevronRight />
         </Link>
       </li>
     </ul>

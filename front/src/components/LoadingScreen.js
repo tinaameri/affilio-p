@@ -1,17 +1,16 @@
 import React from 'react';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { Flex } from '@mantine/core';
 
 const LoadingScreen = () => {
   return (
     <Flex bg="white" h="100vh" justify="center" align="center">
-      <DotLottiePlayer
+      <DotLottieReact
         autoplay
         loop
-        mode="normal"
         src="/assets/animations/Logo animation.lottie"
         style={{ height: '300px', width: '300px' }}
-      ></DotLottiePlayer>
+      ></DotLottieReact>
     </Flex>
   );
 };

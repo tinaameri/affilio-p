@@ -10,8 +10,7 @@ import {
 import { useMediaQuery } from '@mantine/hooks';
 
 import Layout from '@/components/LayoutComponent';
-import { DotLottiePlayer } from '@dotlottie/react-player';
-import '@dotlottie/react-player/dist/index.css';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 // import Image from 'next/image';
 import Markdown from '@/components/Markdown';
 //import { useThemeContext } from '@/context/theme';
@@ -125,7 +124,7 @@ export function CardItem(props) {
       >
         {media && lottie === true ? (
           <Box pos="relative" h="460px" w="100%">
-            <DotLottiePlayer
+            <DotLottieReact
               autoplay
               loop
               mode="normal"

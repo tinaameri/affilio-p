@@ -117,18 +117,21 @@ const SimpleSubMenu = ({ link, onClick, imageData, title }) => {
 
   return (
     <UnstyledButton className={classes.subLink} onClick={onClick}>
-      <Link prefetch={false} href={link} as={link}>
-        <a className={classes.subLinkTitle}>
-          <Image
-            src={`${IMAGES_BASE_UR}${imageData?.url}`}
-            alt={imageData?.caption}
-            width={80}
-            height={80}
-          />
-          <Text component="span" fz="sm" fw="700" ml="sm" color="primary.1">
-            {title}
-          </Text>
-        </a>
+      <Link
+        prefetch={false}
+        href={link}
+        as={link}
+        className={classes.subLinkTitle}
+      >
+        <Image
+          src={`${IMAGES_BASE_UR}${imageData?.url}`}
+          alt={imageData?.caption}
+          width={80}
+          height={80}
+        />
+        <Text component="span" fz="sm" fw="700" ml="sm" color="primary.1">
+          {title}
+        </Text>
       </Link>
     </UnstyledButton>
   );
@@ -144,9 +147,7 @@ const CardSubMenu = ({ link, onClick, imageData, title, description }) => {
       onClick={onClick}
       className={classes.cardItem}
     >
-      <Link href={link}>
-        <a className="card-link-section" aria-label={title}></a>
-      </Link>
+      <Link href={link} className="card-link-section" aria-label={title}></Link>
       <Box mb="md">
         <Image
           src={`${IMAGES_BASE_UR}${imageData?.url}`}
@@ -213,16 +214,13 @@ export default function NavbarItem({ links, slug }) {
                   as={item?.link}
                   activeClassName="active"
                 >
-                  <a
+                  <span
                     className="link-section"
                     style={{ justifyContent: 'flex-start' }}
                   >
                     {item?.title}
-                  </a>
+                  </span>
                 </ActiveLink>
-                // <Link prefetch={false} href={item?.link || '#'} passHref>
-
-                // </Link>
               )}
             </Box>
           </HoverCard.Target>

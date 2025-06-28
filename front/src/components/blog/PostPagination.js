@@ -82,55 +82,46 @@ export default function PostPagination({ totalPages, currentPage }) {
             <>
               <li className={classes.paginationButtonArrow}>
                 <Link
-                  passHref
                   href={`${
                     currentPage == totalPages
                       ? `/blog/page/${parseInt(currentPage) - 1}`
                       : 'javascript:void(0)'
                   }
                     `}
+                  className={cx(classes.link, {
+                    [classes.disabled]: currentPage == 1,
+                  })}
                 >
-                  <a
-                    className={cx(classes.link, {
-                      [classes.disabled]: currentPage == 1,
-                    })}
-                  >
-                    <IconChevronLeft />
-                  </a>
+                  <IconChevronLeft />
                 </Link>
               </li>
 
               {data?.map((pageNumber) => (
                 <li className={classes.paginationButton} key={pageNumber}>
-                  <Link href={`/blog/page/${pageNumber}`} passHref>
-                    <a
-                      className={cx(classes.link, {
-                        [classes.active]: pageNumber == currentPage,
-                      })}
-                    >
-                      {persianjs(pageNumber).englishNumber().toString()}
-                    </a>
+                  <Link
+                    href={`/blog/page/${pageNumber}`}
+                    className={cx(classes.link, {
+                      [classes.active]: pageNumber == currentPage,
+                    })}
+                  >
+                    {persianjs(pageNumber).englishNumber().toString()}
                   </Link>
                 </li>
               ))}
 
               <li className={classes.paginationButtonArrow}>
                 <Link
-                  passHref
                   href={`${
                     currentPage == totalPages
                       ? 'javascript:void(0)'
                       : `/blog/page/${parseInt(currentPage) + 1}`
                   }
                     `}
+                  className={cx(classes.link, {
+                    [classes.disabled]: currentPage == totalPages,
+                  })}
                 >
-                  <a
-                    className={cx(classes.link, {
-                      [classes.disabled]: currentPage == totalPages,
-                    })}
-                  >
-                    <IconChevronRight />
-                  </a>
+                  <IconChevronRight />
                 </Link>
               </li>
             </>
@@ -139,7 +130,6 @@ export default function PostPagination({ totalPages, currentPage }) {
             <>
               <li className={classes.paginationButton}>
                 <Link
-                  passHref
                   href={`${
                     currentPage == totalPages
                       ? `/blog/category/${slug}/page/${
@@ -148,14 +138,11 @@ export default function PostPagination({ totalPages, currentPage }) {
                       : 'javascript:void(0)'
                   }
                     `}
+                  className={cx(classes.link, {
+                    [classes.disabled]: currentPage == 1,
+                  })}
                 >
-                  <a
-                    className={cx(classes.link, {
-                      [classes.disabled]: currentPage == 1,
-                    })}
-                  >
-                    <IconChevronLeft />
-                  </a>
+                  <IconChevronLeft />
                 </Link>
               </li>
 
@@ -163,22 +150,17 @@ export default function PostPagination({ totalPages, currentPage }) {
                 <li className={classes.paginationButton} key={pageNumber}>
                   <Link
                     href={`/blog/category/${slug}/page/${pageNumber}`}
-                    passHref
+                    className={cx(classes.link, {
+                      [classes.active]: pageNumber == currentPage,
+                    })}
                   >
-                    <a
-                      className={cx(classes.link, {
-                        [classes.active]: pageNumber == currentPage,
-                      })}
-                    >
-                      {persianjs(pageNumber).englishNumber().toString()}
-                    </a>
+                    {persianjs(pageNumber).englishNumber().toString()}
                   </Link>
                 </li>
               ))}
 
               <li className={classes.paginationButton}>
                 <Link
-                  passHref
                   href={`${
                     currentPage == totalPages
                       ? 'javascript:void(0)'
@@ -187,14 +169,11 @@ export default function PostPagination({ totalPages, currentPage }) {
                         }`
                   }
                     `}
+                  className={cx(classes.link, {
+                    [classes.disabled]: currentPage == totalPages,
+                  })}
                 >
-                  <a
-                    className={cx(classes.link, {
-                      [classes.disabled]: currentPage == totalPages,
-                    })}
-                  >
-                    <IconChevronRight />
-                  </a>
+                  <IconChevronRight />
                 </Link>
               </li>
             </>

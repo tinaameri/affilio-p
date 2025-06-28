@@ -13,28 +13,29 @@ export default function Logo({ position, logo }) {
         className="flex-align-center"
         sx={{ order: !largerMidScreen && 1, height: '48px' }}
       >
-        <Link prefetch={false} href="/" as="/">
-          <a
-            className="cursor-pointer flex-align-center"
-            aria-label={logo?.footer?.data?.attributes?.alternativeText}
-          >
-            {(position === 'footer' && !logo?.footer?.data?.attributes?.url) ||
-            (position === 'header' && !logo?.header?.data?.attributes?.url) ? (
-              <Skeleton height={48} width={130} />
-            ) : (
-              <Image
-                src={
-                  position === 'footer'
-                    ? `${IMAGES_BASE_UR}${logo?.footer?.data?.attributes?.url}`
-                    : `${IMAGES_BASE_UR}${logo?.header?.data?.attributes?.url}`
-                }
-                alt={logo?.header?.data?.attributes?.alternativeText}
-                fit="contain"
-                width={130}
-                height={48}
-              />
-            )}
-          </a>
+        <Link
+          prefetch={false}
+          href="/"
+          as="/"
+          className="cursor-pointer flex-align-center"
+          aria-label={logo?.footer?.data?.attributes?.alternativeText}
+        >
+          {(position === 'footer' && !logo?.footer?.data?.attributes?.url) ||
+          (position === 'header' && !logo?.header?.data?.attributes?.url) ? (
+            <Skeleton height={48} width={130} />
+          ) : (
+            <Image
+              src={
+                position === 'footer'
+                  ? `${IMAGES_BASE_UR}${logo?.footer?.data?.attributes?.url}`
+                  : `${IMAGES_BASE_UR}${logo?.header?.data?.attributes?.url}`
+              }
+              alt={logo?.header?.data?.attributes?.alternativeText}
+              fit="contain"
+              width={130}
+              height={48}
+            />
+          )}
         </Link>
       </Box>
     </>

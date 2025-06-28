@@ -19,18 +19,32 @@
 const nextConfig = {
   compress: true,
   experimental: {
-    optimizeCss: true,
+    // optimizeCss در Next.js 14 دیگر پشتیبانی نمی‌شود - حذف شد
   },
   reactStrictMode: true,
 
-  // فعال‌سازی Minify با SWC (فشرده‌سازی خودکار JS)
-  swcMinify: true,
+  // swcMinify در Next.js 14 به صورت پیش‌فرض فعال است - حذف شد
 
-  // تنظیمات مربوط به تصاویر
+  // تنظیمات مربوط به تصاویر - domains deprecated شده، از remotePatterns استفاده می‌کنیم
   images: {
-    // دامنه‌هایی که می‌خواهیم Next.js روی آن‌ها optimize کند
-    domains: ['127.0.0.1', 'localhost', 'affilio.ir', 'static1.intrack.ir'],
-    // دیگر نیازی به "unoptimized: true" نیست؛ Next.js خودش بهینه می‌کند.
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: '127.0.0.1',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+      {
+        protocol: 'https',
+        hostname: 'affilio.ir',
+      },
+      {
+        protocol: 'https',
+        hostname: 'static1.intrack.ir',
+      },
+    ],
   },
 
   // تنظیمات Sass (اگر SCSS استفاده می‌کنید)

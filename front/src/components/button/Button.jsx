@@ -20,116 +20,115 @@ export default function ButtonComponent({
   return (
     <>
       {href ? (
-        <Link href={href} passHref>
-          <Button
-            ml={ml}
-            mr={mr}
-            mt={mt}
-            className={classes.button ?? className}
-            component="a"
-            target={targetBlank ? '_blank' : '_self'}
-            type={actionType}
-            onClick={onClick}
-            p={size === 'sm' ? '21px 24px' : '21px 32px'}
-            h={size === 'sm' && '42px'}
-            radius={
-              type === 'primary' && size === 'sm'
-                ? '3px 14px 14px 14px'
-                : type === 'secondary' && size === 'sm'
-                  ? '14px 3px 14px 14px'
-                  : type === 'primary'
-                    ? '4px 16px 16px 16px'
-                    : type === 'secondary'
-                      ? '16px 3px 16px 16px'
-                      : '3px 16px 16px 16px'
-            }
-            bg={
-              type === 'primaryArrow' || type === 'primary'
-                ? 'primary.7'
-                : type === 'primaryOutline' ||
-                    type === 'secondary' ||
-                    type === 'secondaryArrow'
-                  ? 'white'
-                  : type === 'disable'
-                    ? '#EAEEF6'
-                    : ''
-            }
-            sx={(theme) => ({
-              cursor: !href && !onClick && 'unset',
+        <Button
+          ml={ml}
+          mr={mr}
+          mt={mt}
+          className={classes.button ?? className}
+          component={Link}
+          href={href}
+          target={targetBlank ? '_blank' : '_self'}
+          type={actionType}
+          onClick={onClick}
+          p={size === 'sm' ? '21px 24px' : '21px 32px'}
+          h={size === 'sm' && '42px'}
+          radius={
+            type === 'primary' && size === 'sm'
+              ? '3px 14px 14px 14px'
+              : type === 'secondary' && size === 'sm'
+                ? '14px 3px 14px 14px'
+                : type === 'primary'
+                  ? '4px 16px 16px 16px'
+                  : type === 'secondary'
+                    ? '16px 3px 16px 16px'
+                    : '3px 16px 16px 16px'
+          }
+          bg={
+            type === 'primaryArrow' || type === 'primary'
+              ? 'primary.7'
+              : type === 'primaryOutline' ||
+                  type === 'secondary' ||
+                  type === 'secondaryArrow'
+                ? 'white'
+                : type === 'disable'
+                  ? '#EAEEF6'
+                  : ''
+          }
+          sx={(theme) => ({
+            cursor: !href && !onClick && 'unset',
 
-              '&:hover': {
-                border: `1px solid ${theme.colors.primary[0]}`,
-                color:
-                  type === 'primaryArrow' || type === 'primary'
-                    ? theme.colors.primary[0]
-                    : 'white',
-                // background:
-                //   type === 'primaryArrow' || type === 'primary'
-                //     ? 'white!important'
-                //     : theme.colors.primary[7],
-              },
-            })}
-            variant={
+            '&:hover': {
+              border: `1px solid ${theme.colors.primary[0]}`,
+              color:
+                type === 'primaryArrow' || type === 'primary'
+                  ? theme.colors.primary[0]
+                  : 'white',
+              // background:
+              //   type === 'primaryArrow' || type === 'primary'
+              //     ? 'white!important'
+              //     : theme.colors.primary[7],
+            },
+          })}
+          variant={
+            type === 'primaryOutline' ||
+            type === 'primaryOutlineArrow' ||
+            type === 'secondary'
+              ? 'outline'
+              : 'filled'
+          }
+          rightIcon={
+            rightIcon ??
+            ((type === 'primaryArrow' || type === 'secondaryArrow') && (
+              <IconArrowLeft size="23px" />
+            ))
+          }
+        >
+          {title}
+          <Box
+            component="span"
+            bg={
               type === 'primaryOutline' ||
               type === 'primaryOutlineArrow' ||
               type === 'secondary'
-                ? 'outline'
-                : 'filled'
+                ? 'primary.7'
+                : 'white'
             }
-            rightIcon={
-              rightIcon ??
-              ((type === 'primaryArrow' || type === 'secondaryArrow') && (
-                <IconArrowLeft size="23px" />
-              ))
+            className={classes.span}
+          ></Box>
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
             }
-          >
-            {title}
-            <Box
-              component="span"
-              bg={
-                type === 'primaryOutline' ||
-                type === 'primaryOutlineArrow' ||
-                type === 'secondary'
-                  ? 'primary.7'
-                  : 'white'
-              }
-              className={classes.span}
-            ></Box>
-            <Box
-              component="span"
-              bg={
-                type === 'primaryOutline' ||
-                type === 'primaryOutlineArrow' ||
-                type === 'secondary'
-                  ? 'primary.7'
-                  : 'white'
-              }
-              className={classes.span}
-            ></Box>{' '}
-            <Box
-              component="span"
-              bg={
-                type === 'primaryOutline' ||
-                type === 'primaryOutlineArrow' ||
-                type === 'secondary'
-                  ? 'primary.7'
-                  : 'white'
-              }
-              className={classes.span}
-            ></Box>
-            <Box
-              component="span"
-              bg={
-                type === 'primaryOutline' ||
-                type === 'primaryOutlineArrow' ||
-                type === 'secondary'
-                  ? 'primary.7'
-                  : 'white'
-              }
-              className={classes.span}
-            ></Box>
-          </Button>
-        </Link>
+            className={classes.span}
+          ></Box>{' '}
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>
+          <Box
+            component="span"
+            bg={
+              type === 'primaryOutline' ||
+              type === 'primaryOutlineArrow' ||
+              type === 'secondary'
+                ? 'primary.7'
+                : 'white'
+            }
+            className={classes.span}
+          ></Box>
+        </Button>
       ) : (
         <Button
           ml={ml}

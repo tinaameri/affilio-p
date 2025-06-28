@@ -7,7 +7,7 @@ import Heading from '@/components/Heading';
 // import RequestDemo from '@/components/RequestDemo';
 import Social from '@/components/Social';
 import { IMAGES_BASE_UR } from '@/api/clinet';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { pages } from 'public/assets/contentJson';
 
 export default function ContactInfo({ content }) {
@@ -97,7 +97,7 @@ export default function ContactInfo({ content }) {
           order={smallerLgScreen && 1}
         >
           {content?.lottie_image_animation === true ? (
-            <DotLottiePlayer
+            <DotLottieReact
               autoplay
               loop
               mode="normal"

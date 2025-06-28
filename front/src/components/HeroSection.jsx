@@ -6,7 +6,7 @@ import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
 import Image from 'next/image';
 // import LoaderHeroSection from './LoaderHeroSection';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 // import { ColoredText, textColorSplitter, textSplitter } from '@/utils/helpers';
 // import ReactMarkdown from 'react-markdown'
 import Markdown from '@/components/Markdown';
@@ -193,7 +193,7 @@ export default function HeroSection(props) {
             className="flex-align-center"
           >
             {lottie === true ? (
-              <DotLottiePlayer
+              <DotLottieReact
                 autoplay
                 loop
                 mode="normal"

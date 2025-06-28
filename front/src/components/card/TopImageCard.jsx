@@ -6,7 +6,7 @@ import ButtonComponent from '../button/Button';
 import Heading from '../Heading';
 import Bubble from './Bubble';
 import classes from '@/components/card/card.module.scss';
-import { DotLottiePlayer } from '@dotlottie/react-player';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
@@ -63,7 +63,7 @@ export default function TopImageCard(props) {
             {media && lottie ? (
               <>
                 <Box pos="relative" h="195px" w="100%">
-                  <DotLottiePlayer
+                  <DotLottieReact
                     autoplay
                     loop
                     mode="normal"
@@ -94,7 +94,7 @@ export default function TopImageCard(props) {
                 {media ? (
                   <Image
                     src={media}
-                    height={!step_number && three_column ? '300px' : '300px'}
+                    height={!step_number && three_column ? 50 : 300}
                     width={500}
                     fit="contain"
                     alt={title}
