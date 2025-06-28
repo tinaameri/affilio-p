@@ -17,7 +17,7 @@ import Link from 'next/link';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import DynamicPage from '@/components/DynamicPage';
 import { pages } from 'public/assets/contentJson';
-import BlogSection from '@/components/blog/BlogSection';
+//import BlogSection from '@/components/blog/BlogSection';
 import PostSeo from '@/components/blog/PostSeo';
 
 export async function getStaticPaths() {
@@ -45,7 +45,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   const slug = params.post;
   const response = await getSinglePost(slug);
-  const allPostsResponse = await requestAllPosts({});
+  // const allPostsResponse = await requestAllPosts({});
 
   if (!response?.post) {
     return {
@@ -55,7 +55,7 @@ export async function getStaticProps({ params }) {
 
   return {
     props: {
-      allPosts: allPostsResponse?.blogPosts?.data,
+      //allPosts: allPostsResponse?.blogPosts?.data,
       post: response?.post?.attributes,
       config: response?.config?.data?.attributes,
     },
@@ -63,7 +63,7 @@ export async function getStaticProps({ params }) {
   };
 }
 
-export default function Post({ post, allPosts, config }) {
+export default function Post({ post, config }) {
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
   // const largerLgScreen = useMediaQuery('(min-width: 75em)');
@@ -86,14 +86,14 @@ export default function Post({ post, allPosts, config }) {
   let options = { year: 'numeric', month: 'long', day: 'numeric' };
   let postDate = new Date(post?.date).toLocaleDateString('fa-IR', options);
 
-  let relatedPosts = allPosts?.filter(
-    (item) =>
-      item?.attributes?.categories?.data[0]?.attributes?.slug ===
-      currentCategory?.attributes?.slug,
-  );
-  let relatedPostsData = relatedPosts?.filter(
-    (item) => item?.attributes?.slug !== post?.slug,
-  );
+  // let relatedPosts = allPosts?.filter(
+  //   (item) =>
+  //     item?.attributes?.categories?.data[0]?.attributes?.slug ===
+  //     currentCategory?.attributes?.slug,
+  // );
+  // let relatedPostsData = relatedPosts?.filter(
+  //   (item) => item?.attributes?.slug !== post?.slug,
+  // );
 
   return (
     <>
@@ -229,7 +229,7 @@ export default function Post({ post, allPosts, config }) {
           //posts={posts}
         />
       </article>
-      {relatedPostsData?.length > 0 && (
+      {/* {relatedPostsData?.length > 0 && (
         <BlogSection
           background="primary.6"
           posts={relatedPostsData}
@@ -239,7 +239,7 @@ export default function Post({ post, allPosts, config }) {
           //button={section?.button}
           withButton={false}
         />
-      )}
+      )} */}
     </>
   );
 }
