@@ -27,13 +27,13 @@ export const content = {
     //company_placeholder: 'E.g., ABC Company',
     company_email: {
       title: 'ایمیل سازمانی',
-      placeholder: 'example@gmail.com',
-      validate: 'ایمیل خود را درست وارد کنید',
+      placeholder: 'you@example.com',
+      validate: 'ایمیل خود را به صورت صحیح وارد کنید',
     },
 
     contact_number: {
       title: 'شماره تماس *',
-      validate: 'شماره همراه خود را وارد کنید',
+      validate: 'شماره تماس خود را به صورت صحیح وارد کنید',
     },
     industry: {
       title: 'صنعت',
@@ -223,13 +223,13 @@ export const pages = {
           //company_placeholder: 'E.g., ABC Company',
           company_email: {
             title: 'ایمیل ',
-            placeholder: 'example@gmail.com',
-            validate: 'ایمیل خود را درست وارد کنید',
+            placeholder: 'you@example.com',
+            validate: 'ایمیل خود را به صورت صحیح وارد کنید',
           },
 
           contact_number: {
             title: 'شماره تماس',
-            validate: 'شماره همراه خود را وارد کنید',
+            validate: 'شماره تماس خود را به صورت صحیح وارد کنید',
           },
           industry: {
             title: 'صنعت',

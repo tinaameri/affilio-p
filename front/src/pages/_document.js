@@ -33,28 +33,28 @@ export default class _Document extends Document {
           />
           <link
             rel="preload"
-            href="/assets/fonts/yekan bakh en 04 regular.woff2"
+            href="/assets/fonts/yekan-bakh-en-04-regular.woff2"
             as="font"
             crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
-            href="/assets/fonts/yekan bakh en 05 medium.woff"
+            href="/assets/fonts/yekan-bakh-en-05-medium.woff"
             as="font"
             crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
-            href="/assets/fonts/yekan bakh en 06 bold.woff2"
+            href="/assets/fonts/yekan-bakh-en-06-bold.woff2"
             as="font"
             crossOrigin="anonymous"
             type="font/woff2"
           />
           <link
             rel="preload"
-            href="/assets/fonts/yekan bakh en 07 heavy.woff2"
+            href="/assets/fonts/yekan-bakh-en-07-heavy.woff2"
             as="font"
             crossOrigin="anonymous"
             type="font/woff2"

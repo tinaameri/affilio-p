@@ -10,7 +10,7 @@ export function CustomFonts() {
             fontStyle: 'normal',
             fontWeight: 'normal',
             lineHeight: 'normal',
-            src: `url('/assets/fonts/yekan bakh en 04 regular.woff2') format('woff2')`,
+            src: `url('/assets/fonts/yekan-bakh-en-04-regular.woff2') format('woff2')`,
           },
         },
         {
@@ -20,7 +20,7 @@ export function CustomFonts() {
             fontStyle: 'normal',
             fontWeight: 700,
             lineHeight: 'normal',
-            src: `url('/assets/fonts/yekan bakh en 05 medium.woff2') format('woff2')`,
+            src: `url('/assets/fonts/yekan-bakh-en-05-medium.woff') format('woff')`,
           },
         },
         {
@@ -30,7 +30,7 @@ export function CustomFonts() {
             fontStyle: 'normal',
             fontWeight: 900,
             lineHeight: 'normal',
-            src: `url('/assets/fonts/yekan bakh en 06 bold.woff2') format('woff2')`,
+            src: `url('/assets/fonts/yekan-bakh-en-06-bold.woff2') format('woff2')`,
           },
         },
         {
@@ -40,7 +40,7 @@ export function CustomFonts() {
             fontStyle: 'normal',
             fontWeight: 'bold',
             lineHeight: 'normal',
-            src: `url('/assets/fonts/yekan bakh en 07 heavy.woff2') format('woff2')`,
+            src: `url('/assets/fonts/yekan-bakh-en-07-heavy.woff2') format('woff2')`,
           },
         },
       ]}

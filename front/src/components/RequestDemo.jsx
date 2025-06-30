@@ -1,13 +1,13 @@
 import React, { useContext } from 'react';
 import Layout from '@/components/LayoutComponent';
 import { useForm } from '@mantine/form';
-import { useId } from '@mantine/hooks';
+//import { useId } from '@mantine/hooks';
 import { ModalWithReducer } from '@/context/ModalProvider';
 import {
   Grid,
   //Title,
   //Text,
-  Input,
+  //Input,
   TextInput,
   Box,
   //Select,
@@ -17,7 +17,6 @@ import {
 //import 'react-phone-input-2/lib/style.css';
 //import { Fade } from 'react-reveal';
 // import { IconArrowLeft } from '@tabler/icons-react';
-import { IMaskInput } from 'react-imask';
 import ButtonComponent from '@/components/button/Button';
 //import Markdown from '@/components/Markdown';
 import Heading from './Heading';
@@ -47,7 +46,7 @@ export default function RequestDemo({
   const { dispatch } = useContext(ModalWithReducer);
   const { sendEvent, login, isInitialized } = useInTrackSDK();
 
-  const id = useId();
+  //const id = useId();
 
   const form = useForm({
     initialValues: {
@@ -115,7 +114,6 @@ export default function RequestDemo({
     dispatch({ type: 'SUCCESS' });
     form.reset();
   };
-
   return (
     <Box
       bg={bg}
@@ -142,22 +140,12 @@ export default function RequestDemo({
                   />
                 </Grid.Col>
                 <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
-                  <Input.Wrapper
-                    id={id}
+                  <TextInput
                     label={demo?.contact_number?.title}
-                    error={form.getInputProps('contactNumber').error}
-                    required
-                  >
-                    <Input
-                      dir="ltr"
-                      component={IMaskInput}
-                      mask="***********"
-                      //mask="{\0}**********"
-                      skipInvalid={false}
-                      {...form.getInputProps('contactNumber')}
-                      id={id}
-                    />
-                  </Input.Wrapper>
+                    //placeholder="شماره همراه خود را وارد کنید"
+                    withAsterisk
+                    {...form.getInputProps('contactNumber')}
+                  />
                 </Grid.Col>
                 <Grid.Col xs={12} sm={12} md={6} lg={4} xl={4}>
                   <TextInput
