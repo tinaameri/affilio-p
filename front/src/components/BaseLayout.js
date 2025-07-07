@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 // import GDPR from '@/components/modal/GDPR';
 import dynamic from 'next/dynamic';
 import { NextSeo } from 'next-seo';
+import { useInTrackSDK } from '@/hooks/useInTrackSDK';
 // import LineScrollAnimation from './LineScrollAnimation';
 const RequestDemoModal = dynamic(
   () => import('@/components/modal/RequestDemoModal'),
@@ -18,44 +19,53 @@ const SuccessModal = dynamic(() => import('@/components/modal/SuccessModal'), {
 });
 const GDPR = dynamic(() => import('@/components/modal/GDPR'), { ssr: false });
 const initIntrack = () => {
-  // تابع بارگذاری InTrack
-  const loadIntrackScript = () => {
-    (function (i, n, t, r, a, c, k) {
-      let o = (i['InTrack'] = i['InTrack'] || {});
-      i[a] =
-        i[a] ||
-        function () {
-          (o.q = o.q || []).push(arguments);
+  return new Promise((resolve) => {
+    // تابع بارگذاری InTrack
+    const loadIntrackScript = () => {
+      (function (i, n, t, r, a, c, k) {
+        let o = (i['InTrack'] = i['InTrack'] || {});
+        i[a] =
+          i[a] ||
+          function () {
+            (o.q = o.q || []).push(arguments);
+          };
+        let s = n.createElement(t);
+        s.async = true;
+        s.src = r;
+        s.onload = function () {
+          o.init && o.init(c);
+          // پس از بارگذاری کامل، resolve می‌کنیم
+          setTimeout(() => resolve(), 500);
         };
-      let s = n.createElement(t);
-      s.async = true;
-      s.src = r;
-      s.onload = function () {
-        o.init && o.init(c);
-      };
-      let e = n.getElementsByTagName(t)[0];
-      e.parentNode.insertBefore(s, k);
-    })(
-      window,
-      document,
-      'script',
-      '//static1.intrack.ir/api/web/download/sdk/v1/inTrack.min.js',
-      'Intk',
-      {
-        app_key: 'AAAAGg',
-        auth_key: 'a8cf0ed4-d915-44bf-9645-2b72a349036c',
-        public_key:
-          'BPbiuDzDiduVxrx4pxSZynQ9ianfmIYD7oC_GJ-Mg7bQvyzkAf8NuPDHuBicjRVkMPkwmg-xurke8kgC12TRLD4=',
-        yektanet_syncing: true,
-        mediaad_syncing: true,
-      },
-    );
-    window?.Intk('initOnSiteMessaging', {});
-  };
+        let e = n.getElementsByTagName(t)[0];
+        e.parentNode.insertBefore(s, k);
+      })(
+        window,
+        document,
+        'script',
+        '//static1.intrack.ir/api/web/download/sdk/v1/inTrack.min.js',
+        'Intk',
+        {
+          app_key: 'AAAAGg',
+          auth_key: 'a8cf0ed4-d915-44bf-9645-2b72a349036c',
+          public_key:
+            'BPbiuDzDiduVxrx4pxSZynQ9ianfmIYD7oC_GJ-Mg7bQvyzkAf8NuPDHuBicjRVkMPkwmg-xurke8kgC12TRLD4=',
+          yektanet_syncing: true,
+          mediaad_syncing: true,
+          // اضافه کردن تنظیمات برای کاهش خطاهای شبکه
+          retry_attempts: 3,
+          retry_delay: 1000,
+          connection_timeout: 10000,
+        },
+      );
+      // حذف فراخوانی مستقیم initOnSiteMessaging
+    };
 
-  // اضافه کردن به مدیر third party scripts
-  thirdPartyScriptManager.addScript('intrack', loadIntrackScript, 'low');
+    // اضافه کردن به مدیر third party scripts
+    thirdPartyScriptManager.addScript('intrack', loadIntrackScript, 'low');
+  });
 };
+
 const initAnalytics = () => {
   (function (w, d, s, l, i) {
     w[l] = w[l] || [];
@@ -157,6 +167,7 @@ export default function BaseLayout({ config, children, slug }) {
   const { modalOpenState } = useContext(ModalWithReducer);
   const router = useRouter();
   const shouldHideGDPR = router.pathname.startsWith('/users');
+  const { callIntk, handleNetworkError } = useInTrackSDK();
 
   useEffect(() => {
     const storageStateOption = JSON.parse(localStorage?.getItem('option'));
@@ -175,32 +186,71 @@ export default function BaseLayout({ config, children, slug }) {
     // شروع بارگذاری scriptهای third party
     thirdPartyScriptManager.loadScripts();
 
-    if (!visited) {
-      localStorage.setItem('visited', 'true');
-      // این کد پس از بارگذاری InTrack اجرا خواهد شد
-      setTimeout(() => {
-        window?.Intk('updateProfile', {
-          attributes: {
-            visites_affilio: true,
-          },
-        });
-      }, 1000);
-    }
+    // انتظار برای آماده شدن InTrack و سپس فراخوانی متدها
+    const initializeIntkFeatures = async () => {
+      try {
+        if (!visited) {
+          localStorage.setItem('visited', 'true');
+          try {
+            await callIntk('updateProfile', {
+              attributes: {
+                visites_affilio: true,
+              },
+            });
+          } catch (error) {
+            if (handleNetworkError(error)) {
+              // اگر خطای شبکه است، دوباره تلاش می‌کنیم
+              setTimeout(async () => {
+                try {
+                  await callIntk('updateProfile', {
+                    attributes: {
+                      visites_affilio: true,
+                    },
+                  });
+                } catch (retryError) {
+                  console.error('Retry failed for updateProfile:', retryError);
+                }
+              }, 2000);
+            }
+          }
+        }
 
-    if (storageStateOption !== null) {
-      // این کد نیز پس از بارگذاری InTrack اجرا خواهد شد
-      setTimeout(() => {
-        window?.Intk('InitWebPush', {
-          isRTL: true,
-          widget: {
-            enable: true,
-          },
-        });
-      }, 1000);
-    }
+        if (storageStateOption !== null) {
+          try {
+            await callIntk('InitWebPush', {
+              isRTL: true,
+              widget: {
+                enable: true,
+              },
+            });
+          } catch (error) {
+            if (handleNetworkError(error)) {
+              // اگر خطای شبکه است، دوباره تلاش می‌کنیم
+              setTimeout(async () => {
+                try {
+                  await callIntk('InitWebPush', {
+                    isRTL: true,
+                    widget: {
+                      enable: true,
+                    },
+                  });
+                } catch (retryError) {
+                  console.error('Retry failed for InitWebPush:', retryError);
+                }
+              }, 3000);
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Failed to initialize Intk features:', error);
+      }
+    };
+
+    // شروع فرآیند انتظار
+    initializeIntkFeatures();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [modalOpenState?.showModalGpdr]);
+  }, [modalOpenState?.showModalGpdr, callIntk]);
 
   // const [show, setShow] = useState(true);
 

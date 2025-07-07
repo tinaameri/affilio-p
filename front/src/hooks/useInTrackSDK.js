@@ -1,120 +1,150 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useRef, useCallback } from 'react';
+import {
+  handleIntrackError,
+  checkNetworkStatus,
+} from '@/utils/intrackErrorHandler';
+
+// تابع کمکی برای فراخوانی ایمن متدهای Intk
+const safeIntkCall = (method, params) => {
+  if (
+    typeof window !== 'undefined' &&
+    window.Intk &&
+    typeof window.Intk === 'function'
+  ) {
+    try {
+      // برای متدهای حساس به شبکه، retry logic اضافه می‌کنیم
+      if (method === 'initOnSiteMessaging' || method === 'InitWebPush') {
+        let retryCount = 0;
+        const maxRetries = 3;
+
+        const attemptCall = () => {
+          try {
+            window.Intk(method, params);
+            return true;
+          } catch (error) {
+            retryCount++;
+            if (retryCount < maxRetries) {
+              console.warn(`Retry ${retryCount} for ${method}...`);
+              setTimeout(attemptCall, 1000 * retryCount);
+              return false;
+            } else {
+              console.error(
+                `Error calling Intk.${method} after ${maxRetries} retries:`,
+                error,
+              );
+              return false;
+            }
+          }
+        };
+
+        return attemptCall();
+      } else {
+        window.Intk(method, params);
+        return true;
+      }
+    } catch (error) {
+      console.error(`Error calling Intk.${method}:`, error);
+      return false;
+    }
+  } else {
+    console.warn(`Intk is not ready yet. Method: ${method}`);
+    return false;
+  }
+};
+
+// تابع کمکی برای انتظار تا آماده شدن Intk
+const waitForIntk = (maxWaitTime = 5000) => {
+  return new Promise((resolve, reject) => {
+    const startTime = Date.now();
+
+    const checkIntk = () => {
+      if (
+        typeof window !== 'undefined' &&
+        window.Intk &&
+        typeof window.Intk === 'function'
+      ) {
+        resolve();
+      } else if (Date.now() - startTime > maxWaitTime) {
+        reject(new Error('Intk failed to load within timeout'));
+      } else {
+        setTimeout(checkIntk, 100);
+      }
+    };
+
+    checkIntk();
+  });
+};
 
 export const useInTrackSDK = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [error, setError] = useState(null);
+  const isInitialized = useRef(false);
 
-  // تابع برای بررسی وضعیت SDK
-  const checkSDKStatus = useCallback(() => {
-    return {
-      isLoaded: typeof window !== 'undefined' && window.InTrack,
-      isIntk: typeof window !== 'undefined' && window.Intk,
-      isReady: typeof window !== 'undefined' && window.InTrack && window.Intk,
-    };
+  // تابع کمکی برای فراخوانی متدهای Intk
+  const callIntk = useCallback(async (method, params) => {
+    try {
+      // بررسی وضعیت شبکه
+      if (!checkNetworkStatus()) {
+        console.warn('Network is offline, skipping Intk call');
+        return false;
+      }
+
+      if (!isInitialized.current) {
+        await waitForIntk();
+        isInitialized.current = true;
+
+        // فراخوانی ایمن initOnSiteMessaging پس از آماده شدن SDK
+        if (method !== 'initOnSiteMessaging') {
+          try {
+            safeIntkCall('initOnSiteMessaging', {});
+          } catch (error) {
+            console.warn(
+              'Failed to initialize messaging, continuing...',
+              error,
+            );
+          }
+        }
+      }
+      return safeIntkCall(method, params);
+    } catch (error) {
+      console.error(`Failed to call Intk.${method}:`, error);
+      return false;
+    }
   }, []);
 
-  // تابع برای ارسال رویداد
-  const sendEvent = useCallback(
-    (eventName, eventData = {}) => {
-      if (!isInitialized || typeof window === 'undefined' || !window.Intk) {
-        console.warn('InTrack SDK not ready for sending events');
-        return false;
-      }
+  // تابع کمکی برای فراخوانی متدهای Intk بدون انتظار
+  const callIntkSync = useCallback((method, params) => {
+    return safeIntkCall(method, params);
+  }, []);
 
-      try {
-        window.Intk('sendEvent', {
-          eventName,
-          eventData: {
-            ...eventData,
-            source: 'affilio',
-            timestamp: new Date().toISOString(),
-          },
-        });
-        return true;
-      } catch (err) {
-        console.error('Error sending InTrack event:', err);
-        setError(err);
-        return false;
-      }
-    },
-    [isInitialized],
-  );
+  // تابع برای بررسی آماده بودن SDK
+  const isReady = useCallback(() => {
+    return (
+      typeof window !== 'undefined' &&
+      window.Intk &&
+      typeof window.Intk === 'function'
+    );
+  }, []);
 
-  // تابع برای به‌روزرسانی پروفایل کاربر
-  const updateProfile = useCallback(
-    (userDetails) => {
-      if (!isInitialized || typeof window === 'undefined' || !window.Intk) {
-        console.warn('InTrack SDK not ready for profile update');
-        return false;
-      }
+  // تابع برای انتظار تا آماده شدن SDK
+  const waitForReady = useCallback(async () => {
+    if (!isInitialized.current) {
+      await waitForIntk();
+      isInitialized.current = true;
+    }
+    return true;
+  }, []);
 
-      try {
-        window.Intk('updateProfile', userDetails);
-        return true;
-      } catch (err) {
-        console.error('Error updating InTrack profile:', err);
-        setError(err);
-        return false;
-      }
-    },
-    [isInitialized],
-  );
-
-  // تابع برای ورود کاربر
-  const login = useCallback(
-    (userDetails) => {
-      if (!isInitialized || typeof window === 'undefined' || !window.Intk) {
-        console.warn('InTrack SDK not ready for login');
-        return false;
-      }
-
-      try {
-        window.Intk('login', userDetails);
-        return true;
-      } catch (err) {
-        console.error('Error with InTrack login:', err);
-        setError(err);
-        return false;
-      }
-    },
-    [isInitialized],
-  );
-
-  // مانیتور کردن وضعیت SDK
-  useEffect(() => {
-    const checkInterval = setInterval(() => {
-      const status = checkSDKStatus();
-
-      if (status.isReady && !isLoaded) {
-        setIsLoaded(true);
-        setIsInitialized(true);
-        console.log('InTrack SDK is ready');
-        clearInterval(checkInterval);
-      }
-    }, 100);
-
-    // تمیز کردن interval بعد از 10 ثانیه
-    const timeout = setTimeout(() => {
-      clearInterval(checkInterval);
-      if (!isLoaded) {
-        setError(new Error('InTrack SDK failed to load within timeout'));
-      }
-    }, 10000);
-
-    return () => {
-      clearInterval(checkInterval);
-      clearTimeout(timeout);
-    };
-  }, [isLoaded, checkSDKStatus]);
+  // تابع کمکی برای مدیریت خطاهای شبکه
+  const handleNetworkError = useCallback((error) => {
+    const errorHandler = handleIntrackError(error, 'unknown', 0);
+    return errorHandler.shouldRetry;
+  }, []);
 
   return {
-    isLoaded,
-    isInitialized,
-    error,
-    sendEvent,
-    updateProfile,
-    login,
-    checkSDKStatus,
+    callIntk,
+    callIntkSync,
+    isReady,
+    waitForReady,
+    handleNetworkError,
+    isInitialized: isInitialized.current,
   };
 };

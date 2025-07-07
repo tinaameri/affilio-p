@@ -34,6 +34,7 @@ export default function Logo({ position, logo }) {
               fit="contain"
               width={130}
               height={48}
+              priority
             />
           )}
         </Link>

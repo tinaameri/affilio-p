@@ -73,7 +73,7 @@ export default function CustomersCarousel({
                     <Image
                       src={`${IMAGES_BASE_UR}${item?.attributes?.url}`}
                       style={{ objectFit: 'contain' }}
-                      alt={item?.attributes?.alt}
+                      alt={item?.attributes?.alt || 'logo'}
                       height={45}
                       width={100}
                     />

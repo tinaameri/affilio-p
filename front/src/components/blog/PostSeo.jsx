@@ -43,14 +43,16 @@ export default function PostSeo({ post, seo, config }) {
   return (
     <>
       {seo?.structuredData !== null && (
-        <Head>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(seo?.structuredData),
-            }}
-          />
-        </Head>
+        <>
+          <Head>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(seo?.structuredData),
+              }}
+            />
+          </Head>
+        </>
       )}
       <Head>
         <link rel="preload" href={currentPostImage} as="image" />
