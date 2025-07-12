@@ -6,7 +6,7 @@ import {
   Box,
   Grid,
   Loader,
-  Center,
+  //Center,
   AspectRatio,
 } from '@mantine/core';
 import Link from 'next/link';
@@ -30,7 +30,7 @@ export default function BlogCard(props) {
     latestTxt,
     latestImg,
     imgHeight,
-    imgWidth,
+    //imgWidth,
     orderImg,
     imgAlign,
     dateDisplay,
@@ -85,7 +85,7 @@ export default function BlogCard(props) {
             mb="17px"
           >
             <AspectRatio
-              ratio={16/9}
+              ratio={16 / 9}
               mb="20px"
               sx={{
                 overflow: 'hidden',

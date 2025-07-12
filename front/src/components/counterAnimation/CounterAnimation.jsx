@@ -14,7 +14,7 @@ const CounterAnimation = ({ content }) => {
     enableScrollSpy: true,
     scrollSpyDelay: 1000,
   });
-  
+
   const homeColorArray = ['social.5', 'social.3', 'social.4', 'social.2'];
   const colorArray = ['social.2', 'social.3', 'social.4'];
   const router = useRouter();

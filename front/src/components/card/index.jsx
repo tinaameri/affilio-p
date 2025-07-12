@@ -6,7 +6,7 @@ import {
   Flex,
   createStyles,
   Skeleton,
-  AspectRatio,
+  //AspectRatio,
 } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 
@@ -123,7 +123,10 @@ export function CardItem(props) {
         //         lg={btns?.length < 2 ? 6 : 5}
         //          xl={btns?.length < 2 ? 6 : 5}
       >
-        <Box className="responsive-img" style={{ minHeight: '300px', position: 'relative' }}>
+        <Box
+          className="responsive-img"
+          style={{ minHeight: '300px', position: 'relative' }}
+        >
           {media && lottie === true ? (
             <DotLottieReact
               autoplay

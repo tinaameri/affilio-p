@@ -1,6 +1,14 @@
 import React from 'react';
 import Layout from '@/components/LayoutComponent';
-import { Text, Title, Grid, Flex, Box, Skeleton, AspectRatio } from '@mantine/core';
+import {
+  Text,
+  Title,
+  Grid,
+  Flex,
+  Box,
+  Skeleton,
+  AspectRatio,
+} from '@mantine/core';
 import { IMAGES_BASE_UR } from '@/api/clinet';
 import ButtonComponent from '../button/Button';
 import Heading from '../Heading';
@@ -60,9 +68,12 @@ export default function TopImageCard(props) {
             m="auto"
             align="center"
           >
-            <AspectRatio ratio={!step_number && three_column ? 16/9 : 4/3} className={
-              !step_number && three_column && 'back-mini-img flex-center'
-            }>
+            <AspectRatio
+              ratio={!step_number && three_column ? 16 / 9 : 4 / 3}
+              className={
+                !step_number && three_column && 'back-mini-img flex-center'
+              }
+            >
               {media && lottie ? (
                 <DotLottieReact
                   autoplay

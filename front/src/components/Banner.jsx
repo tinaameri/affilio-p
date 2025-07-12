@@ -138,7 +138,7 @@ export default function Banner({
                   mx="auto"
                   mt={largerScreen && '100px'}
                 >
-                  <AspectRatio ratio={4/3} h={imgHeight ?? '538px'} w="100%">
+                  <AspectRatio ratio={4 / 3} h={imgHeight ?? '538px'} w="100%">
                     <Image
                       src={image}
                       fill

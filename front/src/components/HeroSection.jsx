@@ -180,8 +180,8 @@ export default function HeroSection(props) {
           //mx='auto'
           pb="0"
         >
-          <AspectRatio 
-            ratio={largerLgScreen ? 4/3 : 16/9} 
+          <AspectRatio
+            ratio={largerLgScreen ? 4 / 3 : 16 / 9}
             mx={midScreen ? 'auto' : '0'}
             w={midScreen ? '440px' : '100%'}
             className="flex-align-center"

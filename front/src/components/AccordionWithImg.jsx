@@ -35,7 +35,7 @@ export default function AccordionWithImg({
           />
         </Grid.Col>
         <Grid.Col xs={12} sm={12} md={12} lg={6} ta="center">
-          <AspectRatio ratio={3/2}>
+          <AspectRatio ratio={3 / 2}>
             <Image src={img} alt={alt} fill style={{ objectFit: 'contain' }} />
           </AspectRatio>
         </Grid.Col>
