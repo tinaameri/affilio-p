@@ -7,6 +7,7 @@ import {
   createStyles,
   Container,
   BackgroundImage,
+  AspectRatio,
 } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useContext } from 'react';
@@ -137,14 +138,14 @@ export default function Banner({
                   mx="auto"
                   mt={largerScreen && '100px'}
                 >
-                  <Box pos="relative" h={imgHeight ?? '538px'} w="100%">
+                  <AspectRatio ratio={4/3} h={imgHeight ?? '538px'} w="100%">
                     <Image
-                      layout="fill"
-                      style={{ objectFit: 'contain' }}
                       src={image}
+                      fill
+                      style={{ objectFit: 'contain' }}
                       alt={title}
                     />
-                  </Box>
+                  </AspectRatio>
                 </Grid.Col>
               )}
             </Layout>

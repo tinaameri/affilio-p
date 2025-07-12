@@ -1,5 +1,5 @@
 //import { useContext, useState, useEffect } from 'react';
-import { Text, Grid, Box, Flex } from '@mantine/core';
+import { Text, Grid, Box, Flex, AspectRatio } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 //import { ModalWithReducer } from '@/context/ModalProvider';
 // import { IconArrowLeft } from '@tabler/icons-react';
@@ -180,16 +180,10 @@ export default function HeroSection(props) {
           //mx='auto'
           pb="0"
         >
-          <Box
-            //pos={{ lg: 'absolute' }}
-            //style={{zIndex:10}}
-            pos="relative"
-            bottom={{ lg: '1' }}
-            right={{ lg: '0' }}
-            //sx={{ zIndex: -1 }}
+          <AspectRatio 
+            ratio={largerLgScreen ? 4/3 : 16/9} 
             mx={midScreen ? 'auto' : '0'}
-            mih={largerMidScreen ? '100%' : smallerXsScreen ? '400px' : '443px'}
-            w={midScreen ? '440px' : 'unset'}
+            w={midScreen ? '440px' : '100%'}
             className="flex-align-center"
           >
             {lottie === true ? (
@@ -202,22 +196,15 @@ export default function HeroSection(props) {
               />
             ) : (
               <Image
-                width="100%"
-                height={largerLgScreen ? '500px' : '350px'}
-                fit="contain"
                 src={src}
+                fill
+                style={{ objectFit: 'contain' }}
                 alt={title}
                 priority
                 className="flex-align-selft-center-img"
               />
-              //   <Image
-              //     layout='fill'
-              //     objectFit='contain'
-              //     src={src}
-              //     alt={title}
-              // />
             )}
-          </Box>
+          </AspectRatio>
         </Grid.Col>
       </Layout>
     </Box>

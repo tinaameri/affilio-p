@@ -50,9 +50,9 @@ export default function LatestPost({ posts }) {
       fluid
     >
       <Grid.Col xs={12} sm={12} md={6} lg={7} xl={7} mt="xl">
-        {posts?.slice(0, 1)?.map((post, index) => (
+        {posts?.slice(0, 1)?.map((post) => (
           <BlogCardItem
-            key={index}
+            key={post?.attributes?.slug}
             post={post.attributes}
             imgHeight={400}
             imgWidth={520}

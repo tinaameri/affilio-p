@@ -97,6 +97,7 @@ export default function Post({ post, config }) {
 
   return (
     <>
+      {/* {console.log(post.seo,'post???????....')} */}
       <PostSeo
         seo={post?.seo}
         config={config}

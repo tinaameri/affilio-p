@@ -1,3 +1,4 @@
+// CounterAnimation.js (نسخه ساده بدون Skeleton)
 import CountUp, { useCountUp } from 'react-countup';
 import Layout from '@/components/LayoutComponent';
 import { Box, Flex, Grid, Text } from '@mantine/core';
@@ -13,10 +14,17 @@ const CounterAnimation = ({ content }) => {
     enableScrollSpy: true,
     scrollSpyDelay: 1000,
   });
+  
   const homeColorArray = ['social.5', 'social.3', 'social.4', 'social.2'];
   const colorArray = ['social.2', 'social.3', 'social.4'];
   const router = useRouter();
   const home = router.asPath === '/';
+
+  // اگر content وجود نداشته باشد، چیزی نمایش نده
+  if (!content || content.length === 0) {
+    return null;
+  }
+
   return (
     <>
       <Layout
@@ -27,7 +35,7 @@ const CounterAnimation = ({ content }) => {
         bgLayout={home && pages?.counter_bg}
         py="30px"
       >
-        {content?.map((item, index) => (
+        {content.map((item, index) => (
           <Grid.Col
             xs={12}
             md={6}
@@ -39,7 +47,7 @@ const CounterAnimation = ({ content }) => {
               width: '100%',
             }}
           >
-            <Box>
+            <Box className={classes.counterBox}>
               <Flex
                 fw="900"
                 fz="36px"
@@ -50,24 +58,47 @@ const CounterAnimation = ({ content }) => {
                     ? homeColorArray[index % homeColorArray.length]
                     : colorArray[index % colorArray.length]
                 }
+                className={classes.counterValue}
+                align="center"
+                justify="flex-start"
               >
-                <Text component="span" fw="600">
+                <Text
+                  component="span"
+                  fw="600"
+                  className={classes.counterPrefix}
+                >
                   +
                 </Text>
-                <Text component="span" fw="600">
+                <Text component="span" fw="600" className={classes.counterUnit}>
                   {item?.unit}
                 </Text>
-                <Text component="span" fw="600">
-                  <CountUp end={item?.count || 0} enableScrollSpy />
+                <Text
+                  component="span"
+                  fw="600"
+                  className={classes.counterNumber}
+                  style={{
+                    minWidth: '80px',
+                    textAlign: 'right',
+                    display: 'inline-block',
+                  }}
+                >
+                  <CountUp
+                    end={item?.count || 0}
+                    enableScrollSpy
+                    preserveValue
+                    delay={0.2}
+                    // ✅ شروع از 0 برای جلوگیری از layout shift
+                    start={0}
+                  />
                 </Text>
               </Flex>
-
               <Text
                 component="p"
                 fw="500"
                 fz="sm"
                 c={home ? 'white' : 'primary.4'}
                 pr="xl"
+                className={classes.counterTitle}
               >
                 {item?.title}
               </Text>

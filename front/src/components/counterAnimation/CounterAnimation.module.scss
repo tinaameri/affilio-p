@@ -1,105 +1,131 @@
+// CounterAnimation.module.scss
 .homeContainer {
+  // ✅ تعیین transform اولیه
   transform: translateY(-80px);
   padding: 13px 13px 0 13px;
   height: 232px;
-
+  // ✅ اضافه کردن will-change
+  will-change: transform;
+  
   @media (max-width: 64em) {
     height: 350px;
   }
-
   @media screen and (max-width: 37.5em) {
     height: 580px;
   }
-
   @media screen and (max-width: 22.5625em) {
     height: 678px;
   }
-
 }
 
 .wrapper {
-  background: url('/assets/images/bg/bg-left-circle.svg') no-repeat left bottom, url('/assets/images/bg/bg-right-circle.svg') no-repeat right top;
+  background: url('/assets/images/bg/bg-left-circle.svg') no-repeat left bottom, 
+              url('/assets/images/bg/bg-right-circle.svg') no-repeat right top;
   padding: 53px 70px 30px 50px;
   margin: -12px -11px !important;
   height: 230px;
-
+  // ✅ تعیین contain برای بهینه‌سازی
+  contain: layout style;
+  
   .counterItem {
     height: 150px;
+    // ✅ تعیین سایز ثابت
+    min-height: 150px;
   }
-
+  
   @media (max-width: 64em) {
     height: 348px;
     .counterItem {
       height: 120px;
+      min-height: 120px;
     }
   }
-
+  
   @media screen and (max-width: 37.5em) {
     height: 578px;
     .counterItem {
       height: 100px;
+      min-height: 100px;
     }
   }
-
+  
   @media screen and (max-width: 22.5625em) {
     height: 675px;
   }
-
-  .circle {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    animation: moveAround 4s linear infinite;
-    transform-style: preserve-3d;
-    transform: translateZ(0);
-    perspective: 150% 50%;
-    width: 57px;
-    height: 57px;
-    top: 100px;
-    left: 17%;
-    background-color: #173465;
-    opacity: 0.5;
-
-  }
-
-  @keyframes moveAround {
-    0% {
-      transform: 'translate(0, 0)',
-    }
-
-    25% {
-      transform: 'translate(10px, 0)',
-    }
-
-    50% {
-      transform: 'translate(10px, 10px)',
-    }
-
-    75% {
-      transform: 'translate(0, 10px)',
-    }
-
-    100% {
-      transform: 'translate(0, 0)',
-    }
-  }
 }
 
-.counterAnimation {
-  width: 200px;
-  height: 50px;
-  background-color: lightblue;
+// ✅ بهینه‌سازی counter box
+.counterBox {
+  // تعیین سایز ثابت برای container
+  min-height: 80px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  font-size: 20px;
-  font-weight: bold;
-  border-radius: 5px;
-  overflow: hidden;
 }
 
 .counterValue {
-  transition: width 0.3s ease-in-out;
-  /* You can customize the transition properties */
+  // ✅ جلوگیری از تغییر سایز
   overflow: hidden;
+  // تعیین font-feature-settings برای اعداد
+  font-feature-settings: 'tnum' 1;
+  // استفاده از monospace برای اعداد
+  font-variant-numeric: tabular-nums;
+}
+
+.counterNumber {
+  // ✅ تعیین سایز ثابت برای اعداد
+  min-width: 30px;
+  display: inline-block;
+  text-align: right;
+  // استفاده از font monospace برای اعداد
+  //font-family: 'Courier New', monospace;
+  font-feature-settings: 'tnum' 1;
+}
+
+.counterPrefix,
+.counterUnit {
+  // ✅ تعیین سایز ثابت برای prefix و unit
+  flex-shrink: 0;
+}
+
+.counterTitle {
+  // ✅ تعیین حداکثر ارتفاع برای title
+  min-height: 20px;
+  line-height: 1.4;
+}
+
+// ✅ بهبود animation
+.circle {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  animation: moveAround 4s linear infinite;
+  transform-style: preserve-3d;
+  // ✅ تعیین transform اولیه
+  transform: translateZ(0) translate(0, 0);
+  will-change: transform;
+  width: 57px;
+  height: 57px;
+  top: 100px;
+  left: 17%;
+  background-color: #173465;
+  opacity: 0.5;
+}
+
+@keyframes moveAround {
+  0% {
+    transform: translateZ(0) translate(0, 0);
+  }
+  25% {
+    transform: translateZ(0) translate(10px, 0);
+  }
+  50% {
+    transform: translateZ(0) translate(10px, 10px);
+  }
+  75% {
+    transform: translateZ(0) translate(0, 10px);
+  }
+  100% {
+    transform: translateZ(0) translate(0, 0);
+  }
 }

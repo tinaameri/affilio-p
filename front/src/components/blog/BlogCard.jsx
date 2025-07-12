@@ -7,6 +7,7 @@ import {
   Grid,
   Loader,
   Center,
+  AspectRatio,
 } from '@mantine/core';
 import Link from 'next/link';
 import { ImageLoader, TxtLoader } from '@/components/blog/Loader';
@@ -83,15 +84,14 @@ export default function BlogCard(props) {
             h={imgHeight ?? '175px'}
             mb="17px"
           >
-            <Center
+            <AspectRatio
+              ratio={16/9}
               mb="20px"
-              h="100%"
               sx={{
                 overflow: 'hidden',
                 borderRadius: '10px',
                 boxShadow: '1px 1px 16px 2px rgba(27, 82, 176, 0.12)',
               }}
-              //className='object-fit-blog-card'
             >
               {loadingPost && (
                 <Loader
@@ -109,14 +109,14 @@ export default function BlogCard(props) {
                 <Image
                   src={`${IMAGES_BASE_UR}${img}`}
                   alt={title}
+                  fill
+                  style={{ objectFit: 'cover' }}
                   className="img-responsive"
-                  width={imgWidth ?? 300}
-                  height={imgHeight ?? 210}
                 />
               ) : (
-                <ImageLoader imgHeight={200} />
+                <ImageLoader imgHeight="100%" />
               )}
-            </Center>
+            </AspectRatio>
           </Grid.Col>
           <Grid.Col
             xs={12}

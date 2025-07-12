@@ -1,6 +1,6 @@
 import { BLOG_POSTS_SECTION } from './blogPosts';
 import { CONFIG_QUERY, SEO_QUERY } from './shared';
-import { strapiClient, gql } from '@/api/clinet';
+import { cachedStrapiClient, gql } from '@/api/clinet';
 export async function getPagesSlugs() {
   const PAGE_SLUG = gql`
     {
@@ -15,7 +15,14 @@ export async function getPagesSlugs() {
       }
     }
   `;
-  const response = await strapiClient.request(PAGE_SLUG);
+  const response = await cachedStrapiClient.request(
+    PAGE_SLUG,
+    {},
+    {
+      cacheTime: 3600, // کش برای 1 ساعت (slugs کم تغییر می‌کنند)
+      tags: ['static-pages', 'slugs'],
+    },
+  );
   const slugs = response?.staticPages?.data;
   return slugs;
 }
@@ -84,7 +91,14 @@ export async function getContactUs() {
   `;
   let response;
   try {
-    response = await strapiClient.request(CONTACT_US);
+    response = await cachedStrapiClient.request(
+      CONTACT_US,
+      {},
+      {
+        cacheTime: 1800, // کش برای 30 دقیقه
+        tags: ['contact-us'],
+      },
+    );
   } catch (error) {
     console.error('error contact-us');
   }
@@ -444,7 +458,14 @@ lottie_image_animation
   `;
   let response;
   try {
-    response = await strapiClient.request(SINGLE_PAGE);
+    response = await cachedStrapiClient.request(
+      SINGLE_PAGE,
+      {},
+      {
+        cacheTime: 600, // کش برای 10 دقیقه
+        tags: ['static-pages', `page-${slug}`],
+      },
+    );
   } catch (error) {
     console.error('>>>>>', slug);
     console.error('>>>>>error', error);

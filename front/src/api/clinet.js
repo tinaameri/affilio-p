@@ -15,6 +15,58 @@ export const BASE_URL = 'https://affilio.ir';
 export const strapiClient = new GraphQLClient(GRAPHQL_STRAPI_ENDPOINT, {
   headers: {},
 });
+// api/client.js - بهبود یافته
+export const CACHE_TIMES = {
+  STATIC_PAGES: 3600, // 1 ساعت
+  BLOG_POSTS: 300, // 5 دقیقه
+  CONTACT_US: 1800, // 30 دقیقه
+  CONFIG: 7200, // 2 ساعت
+  SLUGS: 3600, // 1 ساعت
+};
+
+export const cachedStrapiClient = {
+  request: async (query, variables = {}, options = {}) => {
+    // تشخیص نوع query برای تعیین زمان کش
+    let cacheTime = options.cacheTime || 300;
+
+    if (query.includes('staticPages')) {
+      cacheTime = CACHE_TIMES.STATIC_PAGES;
+    } else if (query.includes('blogPosts')) {
+      cacheTime = CACHE_TIMES.BLOG_POSTS;
+    } else if (query.includes('contactUs')) {
+      cacheTime = CACHE_TIMES.CONTACT_US;
+    } else if (query.includes('config')) {
+      cacheTime = CACHE_TIMES.CONFIG;
+    }
+
+    const response = await fetch(GRAPHQL_STRAPI_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        query,
+        variables,
+      }),
+      next: {
+        revalidate: cacheTime,
+        tags: options.tags || ['strapi'],
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (data.errors) {
+      throw new Error(data.errors[0].message);
+    }
+
+    return data.data;
+  },
+};
 
 export const gql = _gql;
 

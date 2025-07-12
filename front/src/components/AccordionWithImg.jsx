@@ -1,7 +1,7 @@
 import Accordion from '@/components/Accordion';
 import Heading from '@/components/Heading';
 import Layout from '@/components/LayoutComponent';
-import { Grid, Box } from '@mantine/core';
+import { Grid, Box, AspectRatio } from '@mantine/core';
 import Image from 'next/image';
 export default function AccordionWithImg({
   img,
@@ -35,7 +35,9 @@ export default function AccordionWithImg({
           />
         </Grid.Col>
         <Grid.Col xs={12} sm={12} md={12} lg={6} ta="center">
-          <Image width={480} height={319} src={img} alt={alt} />
+          <AspectRatio ratio={3/2}>
+            <Image src={img} alt={alt} fill style={{ objectFit: 'contain' }} />
+          </AspectRatio>
         </Grid.Col>
       </Layout>
     </Box>

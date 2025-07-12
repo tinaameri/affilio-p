@@ -42,7 +42,8 @@ export default function PostSeo({ post, seo, config }) {
 
   return (
     <>
-      {seo?.structuredData !== null && (
+      {(JSON.stringify(seo?.structuredData) !== null ||
+        JSON.stringify(seo?.structuredData) !== undefined) && (
         <>
           <Head>
             <script

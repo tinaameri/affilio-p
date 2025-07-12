@@ -19,7 +19,7 @@
 const nextConfig = {
   compress: true,
   experimental: {
-    // optimizeCss در Next.js 14 دیگر پشتیبانی نمی‌شود - حذف شد
+    optimizePackageImports: ['lucide-react', 'date-fns'],
   },
   reactStrictMode: true,
 
@@ -27,6 +27,9 @@ const nextConfig = {
 
   // تنظیمات مربوط به تصاویر - domains deprecated شده، از remotePatterns استفاده می‌کنیم
   images: {
+    formats: ['image/webp', 'image/avif'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
         protocol: 'http',
@@ -46,7 +49,13 @@ const nextConfig = {
       },
     ],
   },
+  optimizeFonts: true,
+  optimizeCss: true,
+  // حذف کدهای غیرضروری
+  swcMinify: true,
 
+  // فعال کردن Static Generation
+  output: 'standalone', // اگر deploy میکنید
   // تنظیمات Sass (اگر SCSS استفاده می‌کنید)
   sassOptions: {
     prependData: `@import "@/styles/_mantine.scss";`,
@@ -61,7 +70,7 @@ const nextConfig = {
     // ۲) اضافه کردن fallback برای buffer
     config.resolve.fallback = {
       ...(config.resolve.fallback || {}),
-      buffer: require.resolve('buffer/'),  // ← این خط جدید
+      buffer: require.resolve('buffer/'), // ← این خط جدید
     };
 
     return config;
