@@ -19,7 +19,7 @@ export async function getPagesSlugs() {
     PAGE_SLUG,
     {},
     {
-      cacheTime: 3600, // کش برای 1 ساعت (slugs کم تغییر می‌کنند)
+      cacheTime: 3600 * 24, // کش برای 1 ساعت (slugs کم تغییر می‌کنند)
       tags: ['static-pages', 'slugs'],
     },
   );
@@ -462,7 +462,7 @@ lottie_image_animation
       SINGLE_PAGE,
       {},
       {
-        cacheTime: 600, // کش برای 10 دقیقه
+        cacheTime: 600 * 60, // کش برای 10 دقیقه
         tags: ['static-pages', `page-${slug}`],
       },
     );

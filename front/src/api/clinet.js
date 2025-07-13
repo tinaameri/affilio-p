@@ -17,11 +17,11 @@ export const strapiClient = new GraphQLClient(GRAPHQL_STRAPI_ENDPOINT, {
 });
 // api/client.js - بهبود یافته
 export const CACHE_TIMES = {
-  STATIC_PAGES: 3600, // 1 ساعت
-  BLOG_POSTS: 300, // 5 دقیقه
-  CONTACT_US: 1800, // 30 دقیقه
-  CONFIG: 7200, // 2 ساعت
-  SLUGS: 3600, // 1 ساعت
+  STATIC_PAGES: 3600 * 24, // 1 ساعت
+  BLOG_POSTS: 300 * 24, // 5 دقیقه
+  CONTACT_US: 1800 * 24, // 30 دقیقه
+  CONFIG: 7200 * 24, // 2 ساعت
+  SLUGS: 3600 * 24, // 1 ساعت
 };
 
 export const cachedStrapiClient = {
@@ -70,7 +70,7 @@ export const cachedStrapiClient = {
 
 export const gql = _gql;
 
-export const REVALIDATE_RATE = 5;
+export const REVALIDATE_RATE = 3600 * 60;
 
 // eslint-disable-next-line no-undef
 // export const GRAPHQL_ENDPOINT = process.browser
