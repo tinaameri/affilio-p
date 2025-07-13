@@ -49,9 +49,7 @@ const nextConfig = {
       },
     ],
   },
-  optimizeFonts: true,
-  optimizeCss: true,
-  // حذف کدهای غیرضروری
+  optimizeFonts: true,  // حذف کدهای غیرضروری
   swcMinify: true,
 
   // فعال کردن Static Generation
