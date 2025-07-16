@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "analyze": "ANALYZE=true next build",
     "sitemap": "next-sitemap --config next-sitemap.config.js",
     "export": "next build && next export",
     "start": "PORT=1351 next start",
