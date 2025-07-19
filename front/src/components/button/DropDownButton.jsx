@@ -1,17 +1,8 @@
 import { Menu } from '@mantine/core';
 import ButtonComponent from '@/components/button/Button';
 export default function DropDownButton({ button }) {
-  const handleLoginClick = () => {
-    console.log('handle');
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'login',
-      method: 'password',
-    });
-  };
-
   return (
-    <Menu shadow="md" width={150} position="bottom" onOpen={handleLoginClick}>
+    <Menu shadow="md" width={150} position="bottom">
       <Menu.Target>
         <ButtonComponent
           type={button?.login_button?.type}
