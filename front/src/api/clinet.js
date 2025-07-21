@@ -70,7 +70,7 @@ export const cachedStrapiClient = {
 
 export const gql = _gql;
 
-export const REVALIDATE_RATE = 3600 * 60;
+export const REVALIDATE_RATE = 3600;
 
 // eslint-disable-next-line no-undef
 // export const GRAPHQL_ENDPOINT = process.browser
