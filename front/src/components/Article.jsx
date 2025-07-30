@@ -18,7 +18,7 @@ export default function Article({ content, inFooter }) {
             sx={(theme) => ({
               '::before': {
                 content: "''",
-                height: '300px',
+                height: '150px',
                 position: 'absolute',
                 width: '100%',
                 background: `linear-gradient(180deg, hsla(0, 100%, 100%, 0) 50%, #11284f)`,

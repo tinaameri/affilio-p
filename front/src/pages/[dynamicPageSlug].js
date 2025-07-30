@@ -42,25 +42,39 @@ import { getPagesSlugs, getSinglePage } from '@/api//query/staticPages';
 import DynamicPage from '@/components/DynamicPage';
 import { REVALIDATE_RATE } from '@/api/clinet';
 import { useRouter } from 'next/router';
+export async function getStaticProps({ params, res }) {
+  const resData = await getSinglePage(params.dynamicPageSlug);
 
-export async function getStaticProps({ params }) {
-  const res = await getSinglePage(params.dynamicPageSlug);
-
-  if (!res?.pageData) {
+  if (!resData?.pageData) {
     return {
       notFound: true,
     };
   }
+
   try {
+    // اگر می‌خوای هدر cache-control رو هم ست کنی (مثلا روی سرور custom)
+    if (res) {
+      res.setHeader(
+        'Cache-Control',
+        'public, max-age=0, s-maxage=' +
+          REVALIDATE_RATE +
+          ', stale-while-revalidate=59',
+      );
+    }
+
     return {
       props: {
-        ...res,
+        ...resData,
       },
       revalidate: REVALIDATE_RATE,
     };
   } catch (error) {
+    // بهتره ارور رو console.log یا گزارش بدی
+    console.error('Error in getStaticProps:', error);
+
     return {
       props: {},
+      revalidate: REVALIDATE_RATE,
     };
   }
 }

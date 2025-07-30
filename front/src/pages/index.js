@@ -4,16 +4,26 @@ import DynamicPage from '@/components/DynamicPage';
 import { getSinglePage } from '@/api/query/staticPages';
 import { REVALIDATE_RATE } from '@/api/clinet';
 
-export async function getStaticProps() {
-  const res = await getSinglePage('home');
-  if (!res?.pageData) {
-    return {
-      notFound: true,
-    };
+export async function getStaticProps({ res }) {
+  const data = await getSinglePage('home');
+
+  if (!data?.pageData) {
+    return { notFound: true };
   }
+
+  // تنظیم هدر Cache-Control
+  if (res) {
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=0, s-maxage=' +
+        REVALIDATE_RATE +
+        ', stale-while-revalidate=59',
+    );
+  }
+
   return {
     props: {
-      ...res,
+      ...data,
     },
     revalidate: REVALIDATE_RATE,
   };

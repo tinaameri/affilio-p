@@ -98,7 +98,7 @@ export default function HeroSection(props) {
             justify="space-between"
             gap={{ base: 'xl', lg: '2rem' }}
           >
-            <Box className={classes.content} w={{ base: '100%', lg: '50%' }}>
+            <Box className={classes.content}>
               {topTitle && (
                 <Text
                   className={classes.animateSlideUp}
@@ -175,20 +175,19 @@ export default function HeroSection(props) {
             <Box
               className={classes.animateFadeIn}
               style={{ animationDelay: '0.6s' }}
-              w={{ base: '100%', lg: '50%' }}
             >
               {image === undefined ? (
-                <Skeleton height="400px" radius="lg" />
+                <Skeleton height="600px" width="50%" radius="lg" />
               ) : media && lottie === true ? (
-                <Box h={smallerLgScreen ? '400px' : '506px'}>
-                  <DotLottieReact
-                    autoplay
-                    loop
-                    src={media}
-                    style={{ height: '100%', width: '100%', zIndex: '999' }}
-                  />
-                </Box>
-              ) : media ? (
+                //<Box h={smallerLgScreen ? '400px' : '506px'}>
+                <DotLottieReact
+                  autoplay
+                  loop
+                  src={media}
+                  style={{ height: '100%', width: '100%', zIndex: '999' }}
+                />
+              ) : //</Box>
+              media ? (
                 <Box className={classes.imageWrapper}>
                   <Image
                     width={400}
@@ -203,7 +202,7 @@ export default function HeroSection(props) {
                   />
                 </Box>
               ) : (
-                <Skeleton height="400px" radius="lg" />
+                <Skeleton height="400px" width="50%" radius="lg" />
               )}
             </Box>
           </Flex>

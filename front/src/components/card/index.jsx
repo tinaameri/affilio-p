@@ -6,6 +6,7 @@ import {
   Flex,
   createStyles,
   Skeleton,
+  AspectRatio,
   //AspectRatio,
 } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
@@ -123,7 +124,29 @@ export function CardItem(props) {
         //         lg={btns?.length < 2 ? 6 : 5}
         //          xl={btns?.length < 2 ? 6 : 5}
       >
-        <Box
+        <Box>
+          <AspectRatio ratio={16 / 9}>
+            {media && lottie === true ? (
+              <DotLottieReact
+                autoplay
+                loop
+                mode="normal"
+                src={media}
+                style={{ height: '100%', width: '100%', zIndex: '999' }}
+              />
+            ) : media ? (
+              <Image
+                src={media}
+                fill
+                style={{ objectFit: 'contain' }}
+                alt={altTitle}
+              />
+            ) : (
+              <Skeleton height="100%" radius="lg" />
+            )}
+          </AspectRatio>
+        </Box>
+        {/* <Box
           className="responsive-img"
           style={{ minHeight: '300px', position: 'relative' }}
         >
@@ -145,7 +168,7 @@ export function CardItem(props) {
           ) : (
             <Skeleton height="100%" radius="lg" />
           )}
-        </Box>
+        </Box> */}
       </Grid.Col>
 
       <Grid.Col

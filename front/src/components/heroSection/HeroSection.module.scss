@@ -1,5 +1,5 @@
 .wrapper {
-    min-height: 720px;
+    min-height: 620px;
     height: auto;
     display: flex;
     align-items: center;
@@ -73,6 +73,7 @@
         align-items: flex-start;
         justify-content: center;
         min-height: 400px;
+        width: 50%;
 
         .title {
             min-height: 128px;
@@ -88,6 +89,7 @@
             align-items: center;
             justify-content: center;
             //margin-bottom: 30px;
+            width: 100%;
 
             * {
                 text-align: center;
@@ -119,7 +121,7 @@
     border-radius: 20px;
     overflow: hidden;
     transition: transform 0.3s ease;
-    height: 600px !important;
+    height: 600px;
     width: 100%;
     display: flex;
     align-items: center;
@@ -172,8 +174,15 @@
 }
 
 .animateFadeIn {
+    width: 50%;
+    height: 400px!important;
     opacity: 0;
     animation: fadeIn 0.8s ease forwards;
+    @media (max-width: 75em) {
+        width: fit-content;
+        //height: 500px!important;
+
+    }
 }
 
 .heroImage {

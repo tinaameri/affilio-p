@@ -19,7 +19,7 @@ export default function ContactUs({
   // const contact = content?.contact_us_component
   // const button = content?.contact_us_component?.button[0]
   const largerScreen = useMediaQuery('(min-width:64em)');
-  const midScreen = useMediaQuery('(max-width: 64em) and (min-width: 37.5em)');
+  //const midScreen = useMediaQuery('(max-width: 64em) and (min-width: 37.5em)');
 
   //const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   //const smallerLgScreen = useMediaQuery('(max-width: 75em)');
@@ -31,34 +31,30 @@ export default function ContactUs({
         lg={5}
         orderXs={1}
         orderLg={0}
+        sx={{ position: 'relative' }}
         //pb="0"
 
         //h={!largerScreen ? '281px' :'145%'}
         //</Layout>h={!largerScreen && '250px'  }
       >
         <Box
-          pos={{ lg: 'absolute' }}
-          sx={{ transform: 'translateY(1px)' }}
-          bottom="-1px"
-          right={!largerScreen ? 'calc(50% - 87px) ' : 'unset'}
-          left={!largerScreen ? 'unset' : '0'}
-          //h={!largerScreen ? '300px' :'145%'}
+          //pos={{ lg: 'absolute' }}
+          w="100%"
+          sx={{
+            transform: 'scale(1.7)',
+            marginBottom: '54px',
+            '@media (max-width: 64em)': {
+              transform: 'scale(1)',
+              marginBottom: '0px',
+            },
+          }}
         >
-          {/* <Image
-              src={img}
-              width="100%"
-              height={largerScreen ? '300px' : '194px'}
-              alt="contact-us"
-              fit="contain"
-            /> */}
           <DotLottieReact
             autoplay
             loop
             mode="normal"
             src={img}
             style={{
-              height: '100%',
-              width: largerScreen ? '115%' : midScreen ? '50%' : '70%',
               margin: '0 auto',
               zIndex: '999',
             }}
