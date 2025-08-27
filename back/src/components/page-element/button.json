@@ -31,6 +31,9 @@
         "primaryOutline",
         "primaryOutlineArrow"
       ]
+    },
+    "analyticsEventId": {
+      "type": "string"
     }
   }
 }

@@ -75,6 +75,7 @@ export interface PageElementButton extends Schema.Component {
         'primaryOutlineArrow'
       ]
     >;
+    analyticsEventId: Attribute.String;
   };
 }
 
