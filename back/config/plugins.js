@@ -3,17 +3,17 @@ module.exports = ({ env }) => ({
     enabled: true,
   },
   ckeditor: {
-    enabled: true,
-    resolve: "./src/plugins/strapi-plugin-ckeditor-fork"
-    ,
+    enabled: true, // فعال باشه
+    // resolve رو فقط وقتی لازم داری، NPM خودش مسیر رو می‌شناسه
+    // resolve: "@ckeditor/strapi-plugin-ckeditor", 
   },
   upload: {
     config: {
       providerOptions: {
         localServer: {
-          maxage: 300000
+          maxage: 300000,
         },
       },
     },
-  },  
-})
+  },
+});

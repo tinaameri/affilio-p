@@ -7,9 +7,6 @@
   "author": {
     "name": "Smartech"
   },
-  "workspaces": [
-    "./src/plugins/strapi-plugin-ckeditor-fork"
-  ],
   "scripts": {
     "build": "strapi build",
     "develop": "strapi develop",
