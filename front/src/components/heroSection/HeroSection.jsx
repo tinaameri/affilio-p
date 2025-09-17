@@ -2,29 +2,26 @@ import { useState, useEffect } from 'react';
 import {
   Text,
   Box,
-  //Col,
   Flex,
   Skeleton,
   Title,
   Container,
+  Center,
+  AspectRatio,
 } from '@mantine/core';
 import Layout from '@/components/LayoutComponent';
 import { useMediaQuery } from '@mantine/hooks';
-//import Image from 'next/image';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import Markdown from '@/components/Markdown';
 import ButtonComponent from '@/components/button/Button';
-//import { ModalWithReducer } from '@/context/ModalProvider';
 import classes from '@/components/heroSection/HeroSection.module.scss';
-// import Bubble from '@/components/heroSection/Bubble';
-// import DarkBubble from '@/components/heroSection/DarkBubble';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { cleanAlt } from '@/utils/helpers';
 import dynamic from 'next/dynamic';
+
 const DarkBubble = dynamic(() => import('@/components/heroSection/DarkBubble'));
 const Bubble = dynamic(() => import('@/components/heroSection/Bubble'));
-// const DotLottiePlayer = dynamic(() => import('@dotlottie/react-player').then((module) => module.DotLottiePlayer));
 
 export default function HeroSection(props) {
   const {
@@ -35,26 +32,19 @@ export default function HeroSection(props) {
     button,
     src,
     image,
-    // href,
     topTitleColor,
     bg,
-    // pyContent,
     lottie,
     color,
     type,
-    // beforeSymbol,
-    // afterSymbol,
   } = props;
-  //   const xLargerScreen = useMediaQuery('(min-width: 88em)');
-  // const largerLgScreen = useMediaQuery('(min-width: 90.1em)');
-  //const largerMidScreen = useMediaQuery('(min-width: 64em)');
+
   const largerSmallScreen = useMediaQuery('(min-width: 37.5em)');
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
-  //const midScreen = useMediaQuery('(max-width: 64em) and (min-width: 37.5em)');
+  const mediumScreen = useMediaQuery('(max-width: 64em)');
 
-  // eslint-disable-next-line no-unused-vars
-  const [showComponent, setShowComponent] = useState(true);
+  // const [showComponent, setShowComponent] = useState(true);
   const [media, setMedia] = useState(src || null);
 
   useEffect(() => {
@@ -65,21 +55,32 @@ export default function HeroSection(props) {
       }, 500);
     }
   }, [src, media]);
-  useEffect(() => {
-    const handleResize = () => {
-      setShowComponent(window.innerHeight >= 500);
-    };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-  //const { dispatch } = useContext(ModalWithReducer);
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     setShowComponent(window.innerHeight >= 500);
+  //   };
+  //   window.addEventListener('resize', handleResize);
+  //   return () => window.removeEventListener('resize', handleResize);
+  // }, []);
+
   const router = useRouter();
   const home = router.pathname === '/';
 
-  // const openDemoRequest = () => {
-  //   dispatch({ type: 'DEMO' });
-  // };
+  // تابع برای محاسبه ابعاد تصویر بر اساس سایز صفحه
+  const getImageDimensions = () => {
+    if (smallerXsScreen) {
+      return { width: 240, height: 290 };
+    } else if (mediumScreen) {
+      return { width: 320, height: 386 };
+    } else if (smallerLgScreen) {
+      return { width: 360, height: 435 };
+    }
+    return { width: 480, height: 579 };
+  };
+
+  const { width, height } = getImageDimensions();
+
   return (
     <>
       <Layout
@@ -91,7 +92,7 @@ export default function HeroSection(props) {
         ptFluid="xl"
         pbFluid={home ? '100px' : '50px'}
       >
-        <Container size="xl">
+        <Container w="100%" size="xl">
           <Flex
             direction={{ base: 'column', lg: 'row' }}
             align="center"
@@ -119,7 +120,6 @@ export default function HeroSection(props) {
                   <Markdown text={title} />
                 </Title>
               </Box>
-
               {top_subtitle && (
                 <Text
                   className={classes.animateSlideUp}
@@ -171,40 +171,45 @@ export default function HeroSection(props) {
                 )}
               </Box>
             </Box>
-
-            <Box
+            <Center
               className={classes.animateFadeIn}
               style={{ animationDelay: '0.6s' }}
+              w="100%"
             >
               {image === undefined ? (
                 <Skeleton height="600px" width="50%" radius="lg" />
               ) : media && lottie === true ? (
-                //<Box h={smallerLgScreen ? '400px' : '506px'}>
                 <DotLottieReact
                   autoplay
                   loop
                   src={media}
                   style={{ height: '100%', width: '100%', zIndex: '999' }}
                 />
-              ) : //</Box>
-              media ? (
-                <Box className={classes.imageWrapper}>
-                  <Image
-                    width={400}
-                    height={600}
-                    style={{ objectFit: 'contain' }}
-                    src={media}
-                    alt={cleanAlt(title)}
-                    priority
-                    loading="eager"
-                    quality={80}
-                    className={classes.heroImage}
-                  />
-                </Box>
+              ) : media ? (
+                <Center w="100%">
+                  <AspectRatio ratio={1} className={classes.imageWrapper}>
+                    <Image
+                      src={media}
+                      alt={cleanAlt(title)}
+                      width={width}
+                      height={height}
+                      sizes="(max-width: 360px) 240px, (max-width: 768px) 320px, (max-width: 1200px) 360px, 480px"
+                      priority
+                      quality={75}
+                      className={classes.heroImage}
+                      style={{
+                        width: '100%',
+                        height: 'auto',
+                        margin: '0 auto',
+                        maxWidth: `${width}px`,
+                      }}
+                    />
+                  </AspectRatio>
+                </Center>
               ) : (
                 <Skeleton height="400px" width="50%" radius="lg" />
               )}
-            </Box>
+            </Center>
           </Flex>
         </Container>
       </Layout>

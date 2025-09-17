@@ -5,16 +5,17 @@
     align-items: center;
     position: relative;
     overflow: hidden;
-
+    
     @media (max-width: 90em) {
         min-height: 620px;
     }
-
+    
     @media (max-width: 64em) {
         margin: 0;
         padding: 0;
+        min-height: auto; // اجازه انعطاف در موبایل
     }
-
+    
     @media (max-width: 64em) and (min-width: 37.5em) {
         margin-right: 5% !important;
     }
@@ -25,204 +26,103 @@
     z-index: 1;
     width: 100%;
     height: 100%;
-
+    
     @media (max-width: 64em) {
         margin: 0;
         padding: 0;
     }
+}
 
-    .image {
-        position: relative;
-        height: 500px;
-        // height: 450px;
-        // background-size: contain;
-        // background-repeat: no-repeat;
-
-        img {
-            position: absolute;
-            //max-width: 100%;
-            max-height: 500px;
-            max-width: 100%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-    }
-
-    // .wrapperImage {
-    //     position: relative;
-    //     height: 500px;
-
-    //     .image {
-    //         position: absolute;
-    //         height: 500px;
-    //         background-size: contain;
-    //         background-repeat: no-repeat;
-
-    //     }
-
-    // }
-
-    .content {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: column;
-        align-items: flex-start;
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 50%;
+    flex-shrink: 0; // جلوگیری از کوچک شدن
+    
+    @media (max-width: 64em) {
+        align-items: center;
         justify-content: center;
-        min-height: 400px;
-        width: 50%;
-
-        .title {
-            min-height: 128px;
-            width: 470px;
-        }
-
-        .subtitle {
-            min-height: 136px;
-            width: 470px;
-        }
-
-        @media (max-width: 64em) {
-            align-items: center;
-            justify-content: center;
-            //margin-bottom: 30px;
-            width: 100%;
-
-            * {
-                text-align: center;
-            }
-
-            .title,
-            .subtitle {
-                width: 100%;
-            }
-
-            .button {
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                height: 120px !important;
-                width: 100%;
-            }
-        }
+        width: 100%;
+        text-align: center;
+        margin-bottom: 2rem;
     }
 }
 
-// .heroGradient {
-//     background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-//     backdrop-filter: blur(10px);
-// }
-
-.imageWrapper {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    transition: transform 0.3s ease;
-    height: 600px;
+.topTitleContainer {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 1rem;
-
+    transition: all 0.3s ease;
+    
     @media (max-width: 64em) {
-        padding: 0.5rem;
-
-    }
-
-    @media (max-width: 48em) {
-        height: 550px !important;
-
-    }
-
-    @media (max-width: 37.5em) {
-        height: 490px !important;
-
-    }
-
-    @media (max-width: 30em) {
-        height: 500px !important;
-    }
-
-    &:hover {
-        transform: translateY(-5px);
+        justify-content: center;
     }
 }
 
-.button {
-    position: relative;
-    z-index: 2;
-    height: 50px !important;
-
-}
-
-.animateSlideUp {
-    opacity: 0;
+.title {
     width: 100%;
-    transform: translateY(30px);
-    animation: slideUp 0.6s ease forwards;
+    max-width: 470px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    
+    h1 {
+        margin: 0;
+        line-height: 1.2;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+    
+    @media (max-width: 64em) {
+        max-width: 100%;
+        justify-content: center;
+        text-align: center;
+        
+        h1 {
+            text-align: center;
+        }
+    }
+}
+
+.topSubtitleContainer {
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    
+    @media (max-width: 64em) {
+        max-width: 100%;
+        justify-content: center;
+    }
+}
+
+.subtitle {
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    
+    @media (max-width: 64em) {
+        max-width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    // height: 600px!important;
+    // @media (max-width: 64em) {
+    //     height: 400px!important;
+    // }
+    display: flex;
     justify-content: center;
     align-items: center;
-
-}
-
-.animateSlideUp:is(h1) {
-    min-height: 110px;
-}
-
-.animateFadeIn {
-    width: 50%;
-    height: 400px!important;
-    opacity: 0;
-    animation: fadeIn 0.8s ease forwards;
-    @media (max-width: 75em) {
-        width: fit-content;
-        //height: 500px!important;
-
-    }
-}
-
-.heroImage {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: 15px;
-
-    @media (max-width: 64em) {
-        max-height: 500px;
-    }
-
-    @media (max-width: 48em) {
-        max-height: 400px;
-    }
-
-    &:hover {
-        transform: scale(1.02);
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
 }

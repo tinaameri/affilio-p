@@ -52,6 +52,9 @@ const Campaign = dynamic(() => import('@/components/Campaign'));
 const Carousel = dynamic(() => import('@/components/CustomersCarousel'));
 const ImageCarousel = dynamic(
   () => import('@/components/carousel/CustomersImageCarousel'),
+  {
+    ssr: false,
+  },
 );
 const CardBanner = dynamic(() => import('@/components/card/CardBanner'));
 const TimelineComponent = dynamic(

@@ -1,6 +1,7 @@
 import { useContext, useEffect } from 'react';
 import Header from '@/components/GeneralHeader';
-import Footer from '@/components/GeneralFooter';
+//import Footer from '@/components/GeneralFooter';
+const Footer = dynamic(() => import('@/components/GeneralFooter'));
 import { ModalWithReducer } from '@/context/ModalProvider';
 import { useRouter } from 'next/router';
 // import RequestDemoModal from '@/components/modal/RequestDemoModal';
@@ -88,6 +89,26 @@ const initAnalytics = () => {
   //   //** r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
   //   //**  a.appendChild(r);
   //   //**})(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+};
+
+const initDigitiesAnalytics = () => {
+  (function () {
+    var d = new Date();
+    var v =
+      d.getFullYear() +
+      String(d.getMonth() + 1).padStart(2, '0') +
+      String(d.getDate()).padStart(2, '0') +
+      String(d.getHours()).padStart(2, '0');
+    var s = document.createElement('script');
+    s.defer = true;
+    s.setAttribute('data-enable-inspector', 'true');
+    s.setAttribute('data-api', 'https://event-analytics.digities.io/api/event');
+    s.setAttribute('data-domain', 'affilio.ir');
+    s.src =
+      'https://analytics-sdk.digities.io/analytics-sdk/scripts/v1/f754c33c-bd86-47e6-b390-2f2013594d79.js?v=' +
+      v;
+    document.head.appendChild(s);
+  })();
 };
 
 // مدیریت کلی third party scripts برای بهینه‌سازی پرفورمنس
@@ -178,6 +199,12 @@ export default function BaseLayout({ config, children, slug }) {
     // اضافه کردن scriptها به مدیر
     if (analytics === true) {
       thirdPartyScriptManager.addScript('analytics', initAnalytics, 'low');
+      // اضافه کردن Digities Analytics
+      thirdPartyScriptManager.addScript(
+        'digities-analytics',
+        initDigitiesAnalytics,
+        'low',
+      );
     }
 
     // اضافه کردن InTrack
