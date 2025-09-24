@@ -28,10 +28,10 @@ import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import NavItem from './NavItem';
 import Logo from '@/components/Logo';
 //import { content } from 'public/assets/contentJson';
-import { IMAGES_BASE_UR } from '@/api/clinet';
-import TopBanner from './TopBanner';
+import { BASE_URL, IMAGES_BASE_UR } from '@/api/clinet';
+import TopBanner from '@/components/TopBanner';
 import DropDownButton from '@/components/button/DropDownButton';
-
+import { useRouter } from 'next/router';
 const useStyles = createStyles((theme) => ({
   //  wrapperHeader : {
 
@@ -224,6 +224,8 @@ export default function GeneralHeader({
   const handleClose = () => {
     closeDrawer();
   };
+  const router = useRouter();
+  const pathname = router.asPath;
 
   return (
     <>
@@ -237,8 +239,10 @@ export default function GeneralHeader({
         height={!top_banner && smallerXsScreen ? '66px' : '85px'}
         pos="fixed"
       >
-        {top_banner && (
-          <TopBanner content={top_banner} header={topBannerHeight} />
+        {top_banner && BASE_URL + pathname !== top_banner.link && (
+          <>
+            <TopBanner content={top_banner} header={topBannerHeight} />
+          </>
         )}
 
         <Box

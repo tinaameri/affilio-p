@@ -13,6 +13,7 @@ config {
                 url
                 caption
                 height
+                width
               }
             }
           }

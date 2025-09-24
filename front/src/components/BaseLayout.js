@@ -10,6 +10,7 @@ import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { NextSeo } from 'next-seo';
 import { useInTrackSDK } from '@/hooks/useInTrackSDK';
+import { useMediaQuery } from '@mantine/hooks';
 // import LineScrollAnimation from './LineScrollAnimation';
 const RequestDemoModal = dynamic(
   () => import('@/components/modal/RequestDemoModal'),
@@ -331,6 +332,8 @@ export default function BaseLayout({ config, children, slug }) {
   //     document.removeEventListener('scroll', handleScroll);
   //   };
   // }, []);
+  const pathname = router.asPath;
+  const largerXlScreen = useMediaQuery('(min-width: 1920px)');
   return (
     <>
       <NextSeo titleTemplate="%s - افیلیو" />
@@ -343,7 +346,14 @@ export default function BaseLayout({ config, children, slug }) {
       />
       <main
         className={`main-box fixed-pattern `}
-        style={{ marginTop: config?.top_banner ? '182px' : 'unset' }}
+        style={{
+          marginTop:
+            config?.top_banner &&
+            config?.top_banner?.link !== pathname &&
+            largerXlScreen
+              ? '170px'
+              : '80px',
+        }}
       >
         {/* <LineScrollAnimation/> */}
         {children}

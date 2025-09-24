@@ -83,7 +83,7 @@ export async function getStaticPaths() {
   const data = {
     paths: pageSlugs?.map((s) => ({
       params: {
-        dynamicPageSlug: s.id,
+        dynamicPageSlug: s.attributes.slug,
       },
     })),
 

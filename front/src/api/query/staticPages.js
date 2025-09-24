@@ -133,6 +133,8 @@ export async function getSinglePage(slug) {
                     attributes{
                       url
                       caption
+                      height
+                      width
                     }
                   
                   }
