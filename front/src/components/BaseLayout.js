@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import Header from '@/components/GeneralHeader';
-//import Footer from '@/components/GeneralFooter';
-const Footer = dynamic(() => import('@/components/GeneralFooter'));
+import Footer from '@/components/GeneralFooter';
+//const Footer = dynamic(() => import('@/components/GeneralFooter'));
 import { ModalWithReducer } from '@/context/ModalProvider';
 import { useRouter } from 'next/router';
 // import RequestDemoModal from '@/components/modal/RequestDemoModal';
@@ -10,7 +10,6 @@ import { useRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { NextSeo } from 'next-seo';
 import { useInTrackSDK } from '@/hooks/useInTrackSDK';
-import { useMediaQuery } from '@mantine/hooks';
 // import LineScrollAnimation from './LineScrollAnimation';
 const RequestDemoModal = dynamic(
   () => import('@/components/modal/RequestDemoModal'),
@@ -163,26 +162,26 @@ const thirdPartyScriptManager = {
   },
 
   // بارگذاری lazy با Intersection Observer
-  loadOnScroll: function (scriptName) {
-    const script = this.scripts.find((s) => s.name === scriptName);
-    if (!script || script.loaded) return;
+  // loadOnScroll: function (scriptName) {
+  //   const script = this.scripts.find((s) => s.name === scriptName);
+  //   if (!script || script.loaded) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          script.loadFunction();
-          script.loaded = true;
-          observer.disconnect();
-        }
-      });
-    });
+  //   const observer = new IntersectionObserver((entries) => {
+  //     entries.forEach((entry) => {
+  //       if (entry.isIntersecting) {
+  //         script.loadFunction();
+  //         script.loaded = true;
+  //         observer.disconnect();
+  //       }
+  //     });
+  //   });
 
-    // مشاهده footer یا هر element مناسب
-    const footer = document.querySelector('footer') || document.body;
-    if (footer) {
-      observer.observe(footer);
-    }
-  },
+  //   // مشاهده footer یا هر element مناسب
+  //   const footer = document.querySelector('footer') || document.body;
+  //   if (footer) {
+  //     observer.observe(footer);
+  //   }
+  // },
 };
 
 export default function BaseLayout({ config, children, slug }) {
@@ -332,8 +331,6 @@ export default function BaseLayout({ config, children, slug }) {
   //     document.removeEventListener('scroll', handleScroll);
   //   };
   // }, []);
-  const pathname = router.asPath;
-  const largerXlScreen = useMediaQuery('(min-width: 1920px)');
   return (
     <>
       <NextSeo titleTemplate="%s - افیلیو" />
@@ -346,14 +343,7 @@ export default function BaseLayout({ config, children, slug }) {
       />
       <main
         className={`main-box fixed-pattern `}
-        style={{
-          marginTop:
-            config?.top_banner &&
-            config?.top_banner?.link !== pathname &&
-            largerXlScreen
-              ? '170px'
-              : '80px',
-        }}
+        style={{ marginTop: config?.top_banner ? '182px' : 'unset' }}
       >
         {/* <LineScrollAnimation/> */}
         {children}

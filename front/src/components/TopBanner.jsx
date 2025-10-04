@@ -38,7 +38,6 @@ export default function TopBanner({ content, headerHeight }) {
               width: '100%',
               height: '100%',
               zIndex: '1000',
-              
             }}
             href={content.link}
             target="_blank"

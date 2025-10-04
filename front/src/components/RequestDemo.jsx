@@ -20,7 +20,6 @@ import {
 import ButtonComponent from '@/components/button/Button';
 //import Markdown from '@/components/Markdown';
 import Heading from './Heading';
-import { useInTrackSDK } from '@/hooks/useInTrackSDK';
 
 //import Image from 'next/image';
 
@@ -44,10 +43,6 @@ export default function RequestDemo({
   form_description,
 }) {
   const { dispatch } = useContext(ModalWithReducer);
-  const { sendEvent, login, isInitialized } = useInTrackSDK();
-
-  //const id = useId();
-
   const form = useForm({
     initialValues: {
       fullName: '',
@@ -77,10 +72,18 @@ export default function RequestDemo({
         return null;
       },
       contactNumber: (value) => {
-        return value?.length !== 11 ||
-          convertNumbers2English(value)?.match(/[^$,.\d]/)
-          ? demo?.contact_number?.validate
-          : null;
+        if (!value) {
+          return demo?.contact_number?.validate;
+        }
+        const englishNumber = convertNumbers2English(value);
+
+        const iranMobileRegex =
+          /^(?:\+98|0098|0)?(9(0[1-5]|1[0-9]|2[0-3]|30|3[1-9]|90|91|92|93|94|98|99)\d{7})$/;
+
+        if (!iranMobileRegex.test(englishNumber)) {
+          return demo?.contact_number?.validate;
+        }
+        return null;
       },
     },
   });
@@ -100,17 +103,22 @@ export default function RequestDemo({
         affilio: true,
       },
     };
-
-    if (isInitialized) {
-      login(userDetails);
-      sendEvent('contactUs-message', {
-        message: values?.message,
-        'site-position': source,
-      });
+    if (window?.Intk && typeof window.Intk === 'function') {
+      try {
+        window.Intk('login', userDetails);
+        window.Intk('sendEvent', {
+          eventName: 'contact-us-affilio',
+          eventData: {
+            'site-position': source,
+            source: 'affilio',
+          },
+        });
+      } catch (error) {
+        console.warn('Intk SDK calls failed:', error);
+      }
     } else {
-      console.warn('InTrack SDK not ready, skipping tracking');
+      console.log('Intk SDK not available or analytics not consented');
     }
-
     dispatch({ type: 'SUCCESS' });
     form.reset();
   };
