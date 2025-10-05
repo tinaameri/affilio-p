@@ -124,8 +124,13 @@ export function CardItem(props) {
         //         lg={btns?.length < 2 ? 6 : 5}
         //          xl={btns?.length < 2 ? 6 : 5}
       >
-        <Box>
-          <AspectRatio ratio={16 / 9}>
+        <Box
+          style={{
+            minHeight: smallerScreen ? '200px' : '400px',
+            position: 'relative',
+          }}
+        >
+          <AspectRatio ratio={4 / 3}>
             {media && lottie === true ? (
               <DotLottieReact
                 autoplay

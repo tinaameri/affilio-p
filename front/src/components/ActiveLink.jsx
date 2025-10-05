@@ -5,7 +5,7 @@ import React, { Children } from 'react';
 
 const ActiveLink = ({ children, activeClassName, as, ...props }) => {
   const router = useRouter();
-  const child = Children.only(children);
+  const child = Children?.only(children);
   const childClassName = child.props.className || '';
   const className =
     router.asPath === props.href ||

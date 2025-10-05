@@ -16,9 +16,9 @@ export const HERO_BACKGROUNDS = {
   blue: 'radial-gradient(51.57% 51.71% at 50% 48.57%, #1B3D76 0%, #11264B 100%);',
 };
 export const CARD_BACKGROUNDS = {
-  blueRightBgBlueBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left no-repeat,#F2F6FE`,
+  blueRightBgBlueBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left/contain no-repeat,#F2F6FE`,
   blueLeftBlur: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat,#F2F6FE`,
-  blueRightBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left no-repeat,#FFF`,
+  blueRightBlur: `url(${IMAGES}/bg/bg-blur-right-white.webp) left/contain no-repeat,#FFF`,
   blueRightBottomBlur: `url(${IMAGES}/bg/blueRightBottomBlur.svg)  bottom left/contain no-repeat,#FFF`,
   orangeLeftBlur: `url(${IMAGES}/bg/orangeLeftBlur.svg)  right/contain no-repeat,#FFF`,
 };

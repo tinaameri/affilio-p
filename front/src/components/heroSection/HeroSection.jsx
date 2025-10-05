@@ -42,19 +42,32 @@ export default function HeroSection(props) {
   const largerSmallScreen = useMediaQuery('(min-width: 37.5em)');
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
-  const mediumScreen = useMediaQuery('(max-width: 64em)');
+  const largerLgScreen = useMediaQuery('(min-width: 75.1em)');
+
+  const largerMidScreen = useMediaQuery('(min-width: 64.1em)');
+  const smallerMidScreen = useMediaQuery('(max-width: 37.4em)');
+  const mediumScreen = useMediaQuery(
+    '(max-width: 64em) and (min-width: 37.5em)',
+  );
 
   // const [showComponent, setShowComponent] = useState(true);
   const [media, setMedia] = useState(src || null);
+  const [lottieError, setLottieError] = useState(false);
 
   useEffect(() => {
     if (src && src !== media) {
       setMedia(null);
+      setLottieError(false);
       setTimeout(() => {
         setMedia(src);
       }, 500);
     }
   }, [src, media]);
+
+  // Reset error state when media changes
+  useEffect(() => {
+    setLottieError(false);
+  }, [media]);
 
   // useEffect(() => {
   //   const handleResize = () => {
@@ -69,17 +82,30 @@ export default function HeroSection(props) {
 
   // تابع برای محاسبه ابعاد تصویر بر اساس سایز صفحه
   const getImageDimensions = () => {
-    if (smallerXsScreen) {
-      return { width: 240, height: 290 };
+    if (smallerMidScreen) {
+      return { width: 200, height: 290 };
     } else if (mediumScreen) {
-      return { width: 320, height: 386 };
-    } else if (smallerLgScreen) {
-      return { width: 360, height: 435 };
+      return { width: 266, height: 386 };
+    } else if (largerMidScreen) {
+      return { width: 300, height: 400 };
     }
-    return { width: 480, height: 579 };
+    return { width: 350, height: 579 };
+  };
+
+  // تابع برای محاسبه ابعاد انیمیشن لاتیو بر اساس سایز صفحه
+  const getLottieDimensions = () => {
+    if (smallerMidScreen) {
+      return { width: 200, height: 200 };
+    } else if (mediumScreen) {
+      return { width: 300, height: 300 };
+    } else if (largerMidScreen) {
+      return { width: 400, height: 400 };
+    }
+    return { width: 450, height: 450 };
   };
 
   const { width, height } = getImageDimensions();
+  const { width: lottieWidth, height: lottieHeight } = getLottieDimensions();
 
   return (
     <>
@@ -173,21 +199,55 @@ export default function HeroSection(props) {
             </Box>
             <Center
               className={classes.animateFadeIn}
-              style={{ animationDelay: '0.6s' }}
+              style={{ animationDelay: '0.6s', position: 'relative' }}
+              h="auto"
               w="100%"
+              mih={`${lottieHeight + 50}px`}
             >
               {image === undefined ? (
                 <Skeleton height="600px" width="50%" radius="lg" />
               ) : media && lottie === true ? (
-                <DotLottieReact
-                  autoplay
-                  loop
-                  src={media}
-                  style={{ height: '100%', width: '100%', zIndex: '999' }}
-                />
+                <Box
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    minHeight: `${lottieHeight}px`,
+                    position: 'relative',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
+                  {lottieError || image === undefined ? (
+                    <Skeleton
+                      height={`${lottieHeight}px`}
+                      width="100%"
+                      radius="lg"
+                    />
+                  ) : (
+                    <DotLottieReact
+                      autoplay
+                      loop
+                      src={media}
+                      style={{
+                        height: `${lottieHeight}px`,
+                        width: `${lottieWidth}px`,
+                        minHeight: `${lottieHeight}px`,
+                        minWidth: `${lottieWidth}px`,
+                      }}
+                      onError={(error) => {
+                        console.error('Lottie animation error:', error);
+                        setLottieError(true);
+                      }}
+                    />
+                  )}
+                </Box>
               ) : media ? (
                 <Center w="100%">
-                  <AspectRatio ratio={1} className={classes.imageWrapper}>
+                  <AspectRatio
+                    ratio={largerLgScreen ? 4 / 3 : 16 / 9}
+                    className={classes.imageWrapper}
+                  >
                     <Image
                       src={media}
                       alt={cleanAlt(title)}

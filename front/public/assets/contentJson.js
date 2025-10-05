@@ -102,7 +102,7 @@ export const pages = {
   header_blog: `url(${IMAGES}/bg/bg-blur-header-blog.svg) top/100% 
   no-repeat`,
   blur_left: `url(${IMAGES}/bg/bg-blur-left-blue.svg)  no-repeat`,
-  blog_section_bg: `url('${IMAGES}/bg/bg-blur-right-white.webp') left no-repeat`,
+  blog_section_bg: `url('${IMAGES}/bg/bg-blur-right-white.webp') left/contain no-repeat`,
   counter_bg: `radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)`,
   blue_gradient_bg:
     'radial-gradient(50% 50% at 50% 50%, #173466 0%, #11264B 100%)',

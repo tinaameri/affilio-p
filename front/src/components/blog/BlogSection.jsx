@@ -13,7 +13,7 @@ export default function BlogSection({
 }) {
   return (
     <>
-      <Layout pb="100px" fluid bgFluid={background}>
+      <Layout mt="sm" pb="100px" fluid bgFluid={background}>
         <Heading title={title} color="primary.1" />
         {posts?.slice(0, 3).map((post) => (
           <Grid.Col

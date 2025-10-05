@@ -94,7 +94,7 @@ const CounterAnimation = ({ content }) => {
               </Flex>
               <Text
                 component="p"
-                fw="500"
+                fw="700"
                 fz="sm"
                 c={home ? 'white' : 'primary.4'}
                 pr="xl"

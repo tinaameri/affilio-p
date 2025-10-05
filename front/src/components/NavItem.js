@@ -218,7 +218,7 @@ export default function NavbarItem({ links, slug }) {
                     className="link-section"
                     style={{ justifyContent: 'flex-start' }}
                   >
-                    {item?.title}
+                    {item?.title} {console.log(item?.link)}
                   </span>
                 </ActiveLink>
               )}

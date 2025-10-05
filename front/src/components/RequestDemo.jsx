@@ -88,7 +88,11 @@ export default function RequestDemo({
     },
   });
 
-  const handleSubmit = (values) => {
+  const handleSubmit = async (values) => {
+    const submittedAt = new Intl.DateTimeFormat('fa-IR', {
+      dateStyle: 'short',
+      timeStyle: 'short',
+    }).format(new Date());
     const userId = convertNumbers2English(values?.contactNumber)?.replace(
       0,
       '',
@@ -101,6 +105,7 @@ export default function RequestDemo({
       attributes: {
         message: values?.message,
         affilio: true,
+        submittedAt: submittedAt,
       },
     };
     if (window?.Intk && typeof window.Intk === 'function') {
@@ -118,6 +123,22 @@ export default function RequestDemo({
       }
     } else {
       console.log('Intk SDK not available or analytics not consented');
+    }
+
+    const response = await fetch(
+      `https://n8n.smartech.ir/webhook/affilio-contact-us`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userDetails),
+      },
+    );
+    if (response.ok) {
+      console.log('User details sent to InTrack successfully');
+    } else {
+      console.error('Failed to send user details to InTrack');
     }
     dispatch({ type: 'SUCCESS' });
     form.reset();

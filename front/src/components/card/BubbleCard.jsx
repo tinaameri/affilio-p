@@ -14,7 +14,7 @@ const useStyles = createStyles((theme) => ({
       top: '80%',
       backgroundColor: theme.colors.secondary[0],
       opacity: '0.15',
-      left: '-20%',
+      right: '-10%',
     },
     '&:nth-of-type(2)': {
       width: '75px',
@@ -22,7 +22,7 @@ const useStyles = createStyles((theme) => ({
       top: '20%',
       backgroundColor: theme.colors.primary[0],
       opacity: '0.15',
-      left: '-30%',
+      right: '-20%',
     },
 
     '@keyframes moveAround': {
