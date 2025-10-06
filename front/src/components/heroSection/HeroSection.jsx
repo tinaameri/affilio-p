@@ -242,7 +242,7 @@ export default function HeroSection(props) {
                     />
                   )}
                 </Box>
-              ) : media || image !== undefined ? (
+              ) : media ? (
                 <Center w="100%">
                   <AspectRatio
                     ratio={largerLgScreen ? 4 / 3 : 16 / 9}
