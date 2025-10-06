@@ -205,7 +205,7 @@ export default function HeroSection(props) {
               mih={`${lottieHeight + 50}px`}
             >
               {image === undefined ? (
-                <Skeleton height="600px" width="50%" radius="lg" />
+                <Skeleton height="600px" width="100%" radius="lg" />
               ) : media && lottie === true ? (
                 <Box
                   style={{
@@ -242,7 +242,7 @@ export default function HeroSection(props) {
                     />
                   )}
                 </Box>
-              ) : media ? (
+              ) : media || image !== undefined ? (
                 <Center w="100%">
                   <AspectRatio
                     ratio={largerLgScreen ? 4 / 3 : 16 / 9}
@@ -267,7 +267,7 @@ export default function HeroSection(props) {
                   </AspectRatio>
                 </Center>
               ) : (
-                <Skeleton height="400px" width="50%" radius="lg" />
+                <Skeleton height="400px" width="100%" radius="lg" />
               )}
             </Center>
           </Flex>
