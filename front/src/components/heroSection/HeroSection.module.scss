@@ -28,7 +28,7 @@
     height: 100%;
     
     @media (max-width: 64em) {
-        margin: 0;
+        margin: 10px;
         padding: 0;
     }
 }
@@ -127,4 +127,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
+   img{
+    max-width: 300px;
+    @media (max-width: 64.1em) {
+        max-width: 278px;
+    }
+    @media (max-width: 37.5em) {
+        max-width: 200px;
+    }
+    @media (max-width: 22.5em) {
+        max-width: 180px;
+    }
+   }
+   
+}
+
+// .heroImage{
+//     @media (max-width: 37.5em) {
+//         max-width: 150px;
+
+//     }    
+// }
+.buttonContainer{
+    @media (max-width: 37.5em) {
+        flex-direction: column;
+    }
 }

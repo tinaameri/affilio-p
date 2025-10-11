@@ -2,7 +2,6 @@ import {
   Card,
   Flex,
   Text,
-  Title,
   Box,
   Grid,
   Loader,
@@ -35,6 +34,8 @@ export default function BlogCard(props) {
     imgAlign,
     dateDisplay,
     categorySlug,
+    contentHeight,
+    mb,
   } = props;
   let options = { year: 'numeric', month: 'long', day: 'numeric' };
   let postDate = new Date(date).toLocaleDateString('fa-IR', options);
@@ -46,10 +47,10 @@ export default function BlogCard(props) {
   };
   return (
     <Card
-      padding="24px 17px 5px 17px"
+      padding="24px 17px 0px 17px"
       bg="white"
       radius="20px"
-      mt="md"
+      mb={mb ?? '0'}
       onClick={() => toggleLoader()}
       shadow="10px 10px 25px 0px rgba(27, 82, 176, 0.12)"
       sx={(theme) => ({
@@ -85,7 +86,7 @@ export default function BlogCard(props) {
             mb="17px"
           >
             <AspectRatio
-              ratio={16 / 9}
+              ratio={4 / 3}
               mb="20px"
               sx={{
                 overflow: 'hidden',
@@ -110,7 +111,7 @@ export default function BlogCard(props) {
                   src={`${IMAGES_BASE_UR}${img}`}
                   alt={title}
                   fill
-                  style={{ objectFit: 'cover' }}
+                  style={{ objectFit: 'fill' }}
                   className="img-responsive"
                 />
               ) : (
@@ -128,12 +129,22 @@ export default function BlogCard(props) {
             py="0"
             pos="relative"
           >
-            <Box mih="133px" sx={{ overflow: 'hidden' }}>
+            <Box
+              mih={contentHeight ?? '140px'}
+              mt={contentHeight ? '0' : '30px'}
+              sx={{ overflow: 'hidden' }}
+            >
               {title ? (
                 <>
-                  <Title order={4} lineClamp={3} c="rgba(0, 0, 0, 0.87)">
+                  <Text
+                    component="strong"
+                    fw="900"
+                    fz="16px"
+                    lineClamp={3}
+                    c="rgba(0, 0, 0, 0.87)"
+                  >
                     {title}
-                  </Title>
+                  </Text>
 
                   <Box pos="absolute" bottom="20px" w="95%" left="3%">
                     <Flex justify="space-between" mt="md" w="100%">

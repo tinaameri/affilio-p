@@ -16,6 +16,7 @@ const BlogCardItem = ({
   imgHeightLoader,
   marginLeftImg,
   marginRightImg,
+  mb,
 }) => (
   <BlogCard
     title={post?.title}
@@ -35,6 +36,8 @@ const BlogCardItem = ({
     imgHeightLoader={imgHeightLoader}
     marginLeftImg={marginLeftImg}
     marginRightImg={marginRightImg}
+    contentHeight="100px"
+    mb={mb}
   />
 );
 
@@ -81,6 +84,7 @@ export default function LatestPost({ posts }) {
             imgHeightLoader="90px"
             marginLeftImg="auto"
             marginRightImg="0"
+            mb="md"
           />
         ))}
       </Grid.Col>

@@ -768,6 +768,12 @@ export default function ThemeProvider(props) {
                         transition: 'all 0.4s ease-in-out',
 
                         color: `${theme.colors.secondary[0]}!important`,
+                        '&:before': {
+                          bottom: '-38px',
+                        },
+                        '&:after': {
+                          bottom: '-34px',
+                        },
                       },
                     },
                   },
@@ -1393,6 +1399,7 @@ export default function ThemeProvider(props) {
                     border: '1px solid  #EAEEF6',
                     opacity: '0.93',
                     background: 'white',
+                    padding: '0 15px',
                     boxShadow: '-15px 15px 25px -15px rgba(27, 82, 176, 0.12)',
                     [theme.fn.smallerThan('lg')]: {
                       width: '190px',

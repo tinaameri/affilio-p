@@ -40,13 +40,13 @@ export default function CustomersCarousel({
               pauseOnMouseEnter: true,
             }}
             breakpoints={{
-              400: {
-                slidesPerView: 2,
+              0: {
+                slidesPerView: 3,
                 spaceBetween: 40,
               },
 
               660: {
-                slidesPerView: 3,
+                slidesPerView: 4,
                 //spaceBetween: 40,
               },
               991: {
@@ -75,7 +75,7 @@ export default function CustomersCarousel({
                       style={{ objectFit: 'contain' }}
                       alt={item?.attributes?.alt || 'logo'}
                       height={45}
-                      width={100}
+                      width={80}
                     />
                   </Box>
                   {/* <figure

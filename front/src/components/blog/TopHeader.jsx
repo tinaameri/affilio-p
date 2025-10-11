@@ -16,7 +16,7 @@ export default function TopHeader({
   const header_bg = pages?.header_blog;
   return (
     <>
-      <Container fluid bg={header_bg} pb={smallerLgScreen ? '30px' : '80px'}>
+      <Container fluid bg={header_bg} pb={smallerLgScreen ? '30px' : '40px'}>
         <Layout
           mt={smallerXsScreen ? '66px' : smallerLgScreen ? '80px' : '70px'}
           pt={smallerLgScreen ? '40px' : '60px'}

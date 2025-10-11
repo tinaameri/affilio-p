@@ -30,7 +30,7 @@ export default function ButtonComponent({
           target={targetBlank ? '_blank' : '_self'}
           type={actionType}
           onClick={onClick}
-          p={size === 'sm' ? '21px 24px' : '21px 32px'}
+          p={'21px 24px'}
           h={size === 'sm' && '42px'}
           radius={
             type === 'primary' && size === 'sm'

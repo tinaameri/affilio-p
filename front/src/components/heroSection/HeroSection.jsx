@@ -42,7 +42,7 @@ export default function HeroSection(props) {
   const largerSmallScreen = useMediaQuery('(min-width: 37.5em)');
   const smallerXsScreen = useMediaQuery('(max-width: 22.5em)');
   const smallerLgScreen = useMediaQuery('(max-width: 75em)');
-  const largerLgScreen = useMediaQuery('(min-width: 75.1em)');
+  //const largerLgScreen = useMediaQuery('(min-width: 75.1em)');
 
   const largerMidScreen = useMediaQuery('(min-width: 64.1em)');
   const smallerMidScreen = useMediaQuery('(max-width: 37.4em)');
@@ -114,7 +114,7 @@ export default function HeroSection(props) {
         className={`${classes.innerWrapper} ${classes.heroGradient}`}
         fluid
         bgFluid={bg}
-        mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '80px' : '85px'}
+        mtFluid={smallerXsScreen ? '78px' : smallerLgScreen ? '85px' : '85px'}
         ptFluid="xl"
         pbFluid={home ? '100px' : '50px'}
       >
@@ -178,7 +178,7 @@ export default function HeroSection(props) {
               <Box className={classes.button}>
                 {button && (
                   <Flex
-                    className={`${classes.animateSlideUp}`}
+                    className={`${classes.buttonContainer}`}
                     style={{ animationDelay: '0.5s' }}
                     gap="md"
                     wrap="wrap"
@@ -244,10 +244,7 @@ export default function HeroSection(props) {
                 </Box>
               ) : media ? (
                 <Center w="100%">
-                  <AspectRatio
-                    ratio={largerLgScreen ? 4 / 3 : 16 / 9}
-                    className={classes.imageWrapper}
-                  >
+                  <AspectRatio ratio={4 / 3} className={classes.imageWrapper}>
                     <Image
                       src={media}
                       alt={cleanAlt(title)}
@@ -261,7 +258,8 @@ export default function HeroSection(props) {
                         width: '100%',
                         height: 'auto',
                         margin: '0 auto',
-                        maxWidth: `${width}px`,
+                        //maxWidth: `${width}px`,
+                        //maxWidth: '300px',
                       }}
                     />
                   </AspectRatio>
