@@ -33,7 +33,7 @@ export default function Article({ content, inFooter }) {
             })}
           >
             <Box pb={'lg'} color={'#fff'}>
-              <article className="article-post">
+              <article className="article-post article-footer">
                 {article?.body ? (
                   <Markdown text={replaceBaseUrlsInMarkdown(article?.body)} />
                 ) : null}

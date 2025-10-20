@@ -1243,6 +1243,14 @@ export default function ThemeProvider(props) {
                       color: theme.colors.primary[2],
                     },
                   },
+                  '.article-footer': {
+                    '*': {
+                      fontFamily: 'Yekan Bakh,sans-serif !important',
+                    },
+                    'p:has(>span) > span': {
+                      color: 'white!important',
+                    },
+                  },
 
                   '.article-post h2': {
                     fontSize: '32px!important',
