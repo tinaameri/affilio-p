@@ -11,19 +11,20 @@ export default function Article({ content, inFooter }) {
         content?.map((article, index) => (
           <Spoiler
             key={index}
-            maxHeight={280}
+            maxHeight={210}
             showLabel="مشاهده بیشتر"
             hideLabel="بستن"
             px="sm"
             sx={(theme) => ({
               '::before': {
                 content: "''",
-                height: '150px',
+                height: '74px',
                 position: 'absolute',
                 width: '100%',
-                background: `linear-gradient(180deg, hsla(0, 100%, 100%, 0) 50%, #11284f)`,
+                background: '#112950cc',
+                //background: `linear-gradient(180deg, hsl(216.99deg 64.6% 22.16% / 38%) 50%, #11284f)`,
                 zIndex: 1,
-                bottom: '50px',
+                bottom: '42px',
               },
               color: '#fff',
               '& .mantine-rtl-Spoiler-control': {

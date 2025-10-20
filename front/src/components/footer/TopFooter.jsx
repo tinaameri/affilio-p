@@ -20,7 +20,12 @@ export default function TopFooter({ links, trust, logo, newsletter, article }) {
     (item) => item.title !== 'سیاست‌های سایت',
   );
   return (
-    <Box bg={pages?.blue_gradient_bg} pt="80px" mih="400px">
+    <Box
+      //bg={pages?.blue_gradient_bg }
+      bg="#12284f"
+      pt="80px"
+      mih="400px"
+    >
       <Container size="1344px">
         <Grid spacing="48px">
           <Grid.Col style={{ minHeight: '50px' }} xs={12} md={12} lg={8} xl={9}>
